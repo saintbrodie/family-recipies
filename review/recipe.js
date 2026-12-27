@@ -1,20 +1,43 @@
 const modal=document.querySelector('dialog');
-modal.addEventListener('click',()=>modal.close());
+const modalImg=modal.querySelector('img');
+const modalPrev=document.getElementById('dialog-prev');
+const modalNext=document.getElementById('dialog-next');
+const modalCount=document.getElementById('dialog-count');
+const modalClose=document.getElementById('dialog-close');
+const photos=[...document.querySelectorAll('figure img')].map(img=>({src:img.src,alt:img.alt}));
+let activePhoto=0;
+function showModalPhoto(index){
+ if(!photos.length)return;
+ activePhoto=(index+photos.length)%photos.length;
+ modalImg.src=photos[activePhoto].src;
+ modalImg.alt=photos[activePhoto].alt;
+ const multi=photos.length>1;
+ if(modalPrev)modalPrev.hidden=!multi;
+ if(modalNext)modalNext.hidden=!multi;
+ if(modalCount)modalCount.textContent=multi?`Card ${activePhoto+1} of ${photos.length}`:'Original card';
+ if(!modal.open)modal.showModal();
+}
+if(modalPrev)modalPrev.onclick=e=>{e.stopPropagation();showModalPhoto(activePhoto-1)};
+if(modalNext)modalNext.onclick=e=>{e.stopPropagation();showModalPhoto(activePhoto+1)};
+if(modalClose)modalClose.onclick=e=>{e.stopPropagation();modal.close()};
+modal.addEventListener('click',e=>{if(e.target===modal||e.target===modalImg)modal.close()});
+modal.addEventListener('keydown',e=>{
+ if(photos.length>1&&e.key==='ArrowLeft'){e.preventDefault();showModalPhoto(activePhoto-1)}
+ if(photos.length>1&&e.key==='ArrowRight'){e.preventDefault();showModalPhoto(activePhoto+1)}
+});
 for (const peek of document.querySelectorAll('.card-peek')) {
- peek.onclick=()=>{modal.querySelector('img').src=peek.dataset.src;modal.showModal()};
+ peek.onclick=()=>showModalPhoto(Number(peek.dataset.index)||0);
 }
 for (const link of document.querySelectorAll('.open-sources')) {
  link.onclick=()=>{const d=document.getElementById('original-sources');if(d)d.open=true};
 }
-for (const fig of document.querySelectorAll('figure')) {
- const img=fig.querySelector('img');
-
+[...document.querySelectorAll('figure')].forEach((fig,idx)=>{
  fig.tabIndex=0;
  fig.setAttribute('role','button');
  fig.setAttribute('aria-label','Enlarge photo '+fig.dataset.photo);
- fig.onclick=()=>{modal.querySelector('img').src=img.src;modal.showModal()};
+ fig.onclick=()=>showModalPhoto(idx);
  fig.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fig.click()}};
-}
+});
 function showLines(ids) {
  document.querySelectorAll('.hit').forEach(row=>row.classList.remove('hit'));
  document.querySelectorAll('figure i').forEach(box=>box.remove());
@@ -34,10 +57,35 @@ function showLines(ids) {
 for(const b of document.querySelectorAll('[data-refs]'))b.onclick=()=>showLines(b.dataset.refs.split(' '));
 for(const line of document.querySelectorAll('[data-box]'))line.onclick=()=>showLines([line.id.slice(5)]);
 for(const li of document.querySelectorAll('article .grid ul li')){
- li.addEventListener('click',e=>{if(!e.target.closest('a,button'))li.classList.toggle('checked')});
+ li.setAttribute('role','checkbox');
+ li.setAttribute('aria-checked','false');
+ li.tabIndex=0;
+ const toggle=()=>{
+  const next=!li.classList.contains('checked');
+  li.classList.toggle('checked',next);
+  li.setAttribute('aria-checked',String(next));
+ };
+ li.addEventListener('click',e=>{if(!e.target.closest('a,button'))toggle()});
+ li.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.target.closest('a,button')){e.preventDefault();toggle()}});
 }
 const printBtn=document.getElementById('print-recipe');
 if(printBtn)printBtn.onclick=()=>window.print();
+const shareBtn=document.getElementById('share-recipe');
+if(shareBtn){
+ shareBtn.onclick=async()=>{
+  const statusEl=document.getElementById('favorite-status');
+  try{
+   if(navigator.share){
+    await navigator.share({title:document.title,url:location.href});
+    return;
+   }
+   await navigator.clipboard.writeText(location.href);
+   if(statusEl)statusEl.textContent='Link copied — paste it into a text or email.';
+  }catch(e){
+   if(e?.name!=='AbortError'&&statusEl)statusEl.textContent='Copy the web address at the top of your browser to share.';
+  }
+ };
+}
 
 const previous=new URLSearchParams(location.search).get('from');
 if(previous && document.querySelector('.back')){
@@ -68,11 +116,16 @@ async function setupFeedback(){
  function openNote(){
   if(window.location.hash==='#family-feedback')details.open=true;
  }
- document.getElementById('open-feedback').addEventListener('click',()=>{details.open=true});
+ document.getElementById('open-feedback').addEventListener('click',e=>{
+  e.preventDefault();
+  details.open=true;
+  details.scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(()=>form.elements.context?.focus(),120);
+ });
  window.addEventListener('hashchange',openNote);
  openNote();
  locationLabel.textContent=feedback.hosted?
-  'Saved privately for the family archive keeper (not shown to other visitors). You can edit your note here in this same browser.':
+  'Your note is sent privately to the archive keeper (not shown publicly on this page). You can edit it here anytime from this browser.':
   feedback.local?'Your note is saved in the private archive.':'Your note is saved in this browser.';
  try{
   personal=await feedback.load();
@@ -134,14 +187,16 @@ async function setupFeedback(){
    if(feedback.hosted){
     const saved=await feedback.hostedNote(recipe,{contributor,context,revision});
     revision=saved.revision;
-    status.textContent='Note saved. You can edit it here anytime.';
+    status.className='by status-saved';
+    status.textContent='Saved! Thank you — your note was sent to the family archive. You can edit it here anytime from this device.';
    }else{
     const note={id:personal.notes[recipe]?.id||crypto.randomUUID(),recipe,contributor,
      context,writer:'',credit:''};
     personal=await feedback.update({type:'note',note});
-    status.textContent=feedback.local?'Note saved in the private archive.':'Note saved in this browser.';
+    status.className='by status-saved';
+    status.textContent=feedback.local?'Saved! Your note is in the private archive.':'Saved! Your note is stored in this browser.';
    }
-  }catch(error){status.textContent=error.message||'Could not save the note.'}
+  }catch(error){status.className='by';status.textContent=error.message||'Could not save the note.'}
   finally{fieldset.disabled=false}
  }
  form.addEventListener('submit',event=>{event.preventDefault();saveNote()});

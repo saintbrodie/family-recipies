@@ -9,6 +9,9 @@ rm -rf -- "$output"
 mkdir -p "$output/assets" "$output/recipes"
 cp "$source/Fairmont.html" "$source/Authors.html" "$source/Story.html" "$output/"
 cp "$source/Fairmont.html" "$output/index.html"
+if [ -f "$source/_redirects" ]; then
+    cp "$source/_redirects" "$output/_redirects"
+fi
 for page in "$source"/recipes/*.html; do
     sed 's|<a class="local-photo" href="\.\./\.\./\.\./photos/IMG_[0-9][0-9][0-9][0-9]\.JPG" target="_blank" rel="noreferrer">Full original photo ↗</a>||g' "$page" > "$output/recipes/$(basename "$page")"
 done

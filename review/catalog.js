@@ -1,10 +1,27 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const {rows,other}=JSON.parse($('data').textContent);
+const {rows,other,aliases={}}=JSON.parse($('data').textContent);
 const fields=['q','person','category','format','sort'];
 const size=12;
 const norm=text=>text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const matches=rows.map(d=>({...d,search:norm(d.text)}));
+const categoryCounts=new Map();
+for(const d of rows)categoryCounts.set(d.category,(categoryCounts.get(d.category)||0)+1);
+const pillContainer=$('category-pills');
+if(pillContainer){
+ const ordered=[...categoryCounts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+ const items=[['',`All (${rows.length})`],...ordered.map(([c,n])=>[c,`${c} (${n})`])];
+ for(const [val,label] of items){
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='pill';
+  btn.dataset.category=val;
+  btn.textContent=label;
+  btn.setAttribute('aria-pressed','false');
+  btn.addEventListener('click',()=>{$('category').value=val;update()});
+  pillContainer.append(btn);
+ }
+}
 if(!feedback.hosted)$('revision-notes').hidden=false;
 let personal=feedback.empty();
 const titles=new Map(rows.map(row=>[row.id,row.title]));
@@ -23,12 +40,21 @@ function readFilters(){
 }
 function show(){
  const hash=location.hash.slice(1);
+ if(aliases[hash]){
+  location.replace('recipes/'+aliases[hash]+'.html');
+  return;
+ }
  if(rows.some(d=>d.id===hash)||other.includes(hash)){
   location.replace('recipes/'+hash+'.html');
   return;
  }
  const state=new URLSearchParams(hash);
  for(const key of fields)$(key).value=state.get(key)||'';
+ const activeCat=$('category').value;
+ if(pillContainer){
+  for(const btn of pillContainer.querySelectorAll('.pill'))
+   btn.setAttribute('aria-pressed',String(btn.dataset.category===activeCat));
+ }
  const onlyFavorites=state.get('favorites')==='1';
  const onlyHelp=state.get('help')==='1';
  $('favorites').setAttribute('aria-pressed',String(onlyFavorites));

@@ -1,7 +1,15 @@
 """Build provisional cooking drafts from production transcriptions and explicit source groups."""
-import re
+import re, unicodedata
 from collections import Counter
 from references import read, latest, review_ids, ids, clean_text
+
+def slugify(title):
+    text = unicodedata.normalize('NFKD', title).encode('ascii', 'ignore').decode('ascii')
+    text = re.sub(r"[’'`]+", '', text.lower())
+    slug = re.sub(r'[^a-z0-9]+', '-', text).strip('-')
+    if len(slug) > 64:
+        slug = slug[:64].rsplit('-', 1)[0] or slug[:64]
+    return slug or 'recipe'
 
 NUMBER = r'(?:\d+\s+)?\d+/\d+|(?:\d+\s+)?[¼½¾⅛⅜⅝⅞⅓⅔]|\d+(?:\.\d+)?'
 AMOUNT = re.compile(rf'^({NUMBER}(?:\s*(?:to|[–-])\s*(?:{NUMBER}))?)\s*(.*)',re.I)
@@ -343,6 +351,23 @@ def collect(book,pages,companions):
                         raise ValueError('Trace without a source in '+doc['id'])
     if set(completion)-applied:
         raise ValueError('Unmatched completion edits: '+str(set(completion)-applied))
+    used_slugs={d['id'] for d in book['recipes']+book['ephemera'] if not d.get('production')}
+    aliases={}
+    for doc in book['recipes']+book['ephemera']:
+        if not doc.get('production'):continue
+        legacy=doc['id']
+        base=slugify(doc['title'])
+        slug=base
+        n=2
+        while slug in used_slugs:
+            slug=f'{base}-{n}'
+            n+=1
+        used_slugs.add(slug)
+        doc['legacy_id']=legacy
+        doc['id']=slug
+        if legacy!=slug:
+            aliases[legacy]=slug
+    book['aliases']=aliases
     book['catalog_sources']=extra_sources
     book['batches']['production-drafts']=len(production)
     pages.update(production)

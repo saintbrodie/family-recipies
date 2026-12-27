@@ -14,7 +14,8 @@
 <body>
 {{nav}}
 <main>{{body}}</main>
-<dialog aria-label="Enlarged original"><button type="button">Close ×</button><img alt="Enlarged source photograph"></dialog>
+<dialog aria-label="Enlarged original"><div class="dialog-bar"><button type="button" class="dialog-nav" id="dialog-prev" hidden>← Previous card</button><span id="dialog-count" class="dialog-count"></span><button type="button" class="dialog-nav" id="dialog-next" hidden>Next card →</button><button type="button" id="dialog-close">Close ×</button></div><img alt="Enlarged source photograph"></dialog>
+<script src="{{prefix}}assets/feedback.js"></script>
 {{script}}
 </body>
 </html>

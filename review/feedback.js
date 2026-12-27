@@ -89,3 +89,25 @@ const feedback = (() => {
 
  return {load, update, local, hosted, hostedNote, download, readFile, empty};
 })();
+
+(() => {
+ const sizeKey = 'fairmont-text-size';
+ const btn = document.getElementById('text-size');
+ function apply(large) {
+  document.documentElement.classList.toggle('large-text', large);
+  if (btn) {
+   btn.setAttribute('aria-pressed', String(large));
+   btn.textContent = large ? 'Normal text' : 'Larger text';
+  }
+ }
+ let large = false;
+ try { large = localStorage.getItem(sizeKey) === 'large'; } catch {}
+ apply(large);
+ if (btn) {
+  btn.addEventListener('click', () => {
+   large = !large;
+   apply(large);
+   try { localStorage.setItem(sizeKey, large ? 'large' : 'normal'); } catch {}
+  });
+ }
+})();

@@ -54,6 +54,8 @@ class KitchenTest(unittest.TestCase):
             return
         full=compile_book(include_production=True)
         self.assertGreaterEqual(len(full['recipes']),190)
+        self.assertFalse(any(r['id'].startswith('img-') for r in full['recipes']))
+        self.assertGreaterEqual(len(full.get('aliases',{})),170)
         linked=sum(1 for r in full['recipes'] if r['people'])
         self.assertGreaterEqual(linked,30)
         for r in full['recipes']:
