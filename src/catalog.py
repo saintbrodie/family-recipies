@@ -98,7 +98,7 @@ def index_html(book):
     body=template('collection.html',categories=options([(c,c) for c in categories]),people=options(people),
                   extras=''.join(f'<a href="recipes/{d["id"]}.html">{h(d["title"])} ↗</a>' for d in book['ephemera']))
     payload=json.dumps({'rows':rows,'other':[d['id'] for d in book['ephemera']]} ,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-    script=f'<script type="application/json" id="data">{payload}</script><script src="assets/catalog.js"></script>'
+    script=f'<script type="application/json" id="data">{payload}</script><script src="assets/feedback.js"></script><script src="assets/catalog.js"></script>'
     return page('Recipes','Fairmont',body,script=script),page('Authors & sources','Authors',directory_html(book,rows))
 
 def thumbnail(doc,jpeg):

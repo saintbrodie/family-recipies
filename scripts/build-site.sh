@@ -11,7 +11,7 @@ cp "$source/Fairmont.html" "$source/Authors.html" "$source/Story.html" "$output/
 cp "$source/Fairmont.html" "$output/index.html"
 cp "$source"/recipes/*.html "$output/recipes/"
 cp "$source"/assets/*.jpg "$source/assets/kitchen.css" \
-    "$source/assets/catalog.js" "$source/assets/recipe.js" "$output/assets/"
+    "$source/assets/catalog.js" "$source/assets/recipe.js" "$source/assets/feedback.js" "$output/assets/"
 
 cat > "$output/_headers" <<'EOF'
 /*

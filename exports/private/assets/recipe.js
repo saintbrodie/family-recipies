@@ -34,3 +34,86 @@ if(previous && document.querySelector('.back')){
  back.href='../Fairmont.html#'+new URLSearchParams(previous).toString();
  back.textContent='← Back to results';
 }
+
+async function setupFeedback(){
+ const favorite=document.getElementById('favorite');
+ if(!favorite)return;
+ const recipe=document.querySelector('article').id;
+ const details=document.getElementById('family-feedback');
+ const form=document.getElementById('revision-form');
+ const status=document.getElementById('feedback-status');
+ const favoriteStatus=document.getElementById('favorite-status');
+ const locationLabel=document.getElementById('note-location');
+ const received=document.getElementById('received-notes');
+ let personal=feedback.empty();
+
+ function drawFavorite(){
+  const selected=personal.favorites.includes(recipe);
+  favorite.setAttribute('aria-pressed',String(selected));
+  favorite.textContent=selected?'★ Favorited':'☆ Favorite';
+ }
+ function openNote(){
+  if(window.location.hash==='#family-feedback')details.open=true;
+ }
+ document.getElementById('open-feedback').addEventListener('click',()=>{details.open=true});
+ window.addEventListener('hashchange',openNote);
+ openNote();
+ locationLabel.textContent=feedback.local?
+  'Saved in your private archive. Download a copy if you want to share it.':
+  'Saved in this browser. Download and send the file to share it with the family archive.';
+ favorite.disabled=true;
+ try{
+  personal=await feedback.load();
+  drawFavorite();
+  favorite.disabled=false;
+  const note=personal.notes[recipe];
+  for(const field of Object.keys(feedback.fields)){
+   if(note&&form.elements[field])form.elements[field].value=note[field];
+  }
+  for(const note of personal.received.filter(n=>n.recipe===recipe)){
+   const entry=document.createElement('div');
+   entry.className='received-note';
+   const text=[note.contributor||'Family note',
+    note.writer&&'Card writer suggested: '+note.writer,
+    note.credit&&'Recipe contributor suggested: '+note.credit,note.context];
+   entry.textContent=text.filter(Boolean).join('\n');
+   received.append(entry);
+  }
+ }catch{
+  favoriteStatus.textContent='Saved favorites are unavailable.';
+ }
+ favorite.addEventListener('click',async()=>{
+  favorite.disabled=true;
+  try{
+   personal=await feedback.update({type:'favorite',recipe,selected:!personal.favorites.includes(recipe)});
+   drawFavorite();
+   favoriteStatus.textContent=personal.favorites.includes(recipe)?'Added to Favorites.':'Removed from Favorites.';
+  }catch{favoriteStatus.textContent='Could not save your favorite.'}
+  finally{favorite.disabled=false}
+ });
+ function formNote(){
+  const note={id:personal.notes[recipe]?.id||crypto.randomUUID(),recipe};
+  for(const field of Object.keys(feedback.fields))note[field]=(form.elements[field]?.value||'').trim();
+  if(!feedback.validNote(note))throw Error('Add a writer, recipe contributor, or note.');
+  return note;
+ }
+ async function saveNote(share){
+  for(const button of form.querySelectorAll('button'))button.disabled=true;
+  let note;
+  try{
+   note=formNote();
+   personal=await feedback.update({type:'note',note});
+   if(share){
+    feedback.download([note],recipe+'-revision-note');
+    status.textContent='Note downloaded. Send the file to share it.';
+    return;
+   }
+   status.textContent=feedback.local?'Saved in the private archive.':'Saved in this browser.';
+  }catch(error){status.textContent=error.message||'Could not save the note.'}
+  finally{for(const button of form.querySelectorAll('button'))button.disabled=false}
+ }
+ form.addEventListener('submit',event=>{event.preventDefault();saveNote(false)});
+ document.getElementById('share-note').addEventListener('click',()=>saveNote(true));
+}
+
+setupFeedback();

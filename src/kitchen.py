@@ -137,6 +137,10 @@ def recipe_html(book,doc,edges):
         chip=f'{label} <a href="../Authors.html#{key}">{h(name)}</a>'
         if chip not in chips:chips.append(chip)
     if chips:parts.append('<div class="people">'+' · '.join(chips)+'</div>')
+    if doc['format']=='Handwritten' and not any(link['role']=='writer' for link in doc['people']):
+        parts.append('<p class="by">Card writer unconfirmed</p>')
+    if doc in book['recipes']:
+        parts.append('<div class="feedback-actions recipe-actions"><button class="action" id="favorite" type="button" aria-pressed="false">☆ Favorite</button><a class="action" href="#family-feedback" id="open-feedback">Leave a note</a><span class="by" id="favorite-status" role="status"></span></div>')
     caption=' · '.join(h(doc[k]) for k in ('credit','yield') if k in doc and (k!='credit' or not chips or doc.get('status')=='provisional' or doc['format']=='Printed'))
     if caption:parts.append(f'<div class="by">{caption}</div>')
     parts.append('<p class="story">'+h(doc['story'])+'</p>')
@@ -156,9 +160,13 @@ def recipe_html(book,doc,edges):
         label=('Unreviewed · '+other['title']) if other else 'Reviewed transcription'
         lines=other['segments'] if other else [r for r in doc['original'] if r['id'][:4]==key]
         parts.append(f'<h3>IMG_{key} · {h(label)}</h3><div class="source"><figure data-photo="{key}" data-edge="{edges[asset]}"><img src="../assets/{asset}.jpg" alt="Source photograph {key}"></figure><div class="transcript">{originals(lines)}</div></div>')
-    parts.append('</details></article>')
+    parts.append('</details>')
+    if doc in book['recipes']:
+        writer='<label>Who wrote the card? <span>(optional)</span><input name="writer" maxlength="120"></label>' if doc['format']=='Handwritten' else ''
+        parts.append(catalog.template('feedback-form.html',writer=writer))
+    parts.append('</article>')
     parts.append('<footer>Private family edition · US measures · Cooking drafts have not been kitchen-tested. Select ↗ for the source, or an amber label for an editorial note.</footer>')
-    return catalog.page(doc['title'],'Fairmont',''.join(parts),'../','<script src="../assets/recipe.js"></script>')
+    return catalog.page(doc['title'],'Fairmont',''.join(parts),'../','<script src="../assets/feedback.js"></script><script src="../assets/recipe.js"></script>')
 
 def publish_local(book,folder):
     assets=folder/'assets'
@@ -175,7 +183,7 @@ def publish_local(book,folder):
         asset='companion-'+key
         edges[asset],jpeg=preview(key,book,companion=True)
         catalog.write(assets/f'{asset}.jpg',jpeg)
-    for name in ['kitchen.css','catalog.js','recipe.js']:
+    for name in ['kitchen.css','catalog.js','recipe.js','feedback.js']:
         catalog.write(assets/name,Path('review',name).read_bytes())
     for doc in docs:
         catalog.write(folder/'recipes'/(doc['id']+'.html'),recipe_html(book,doc,edges))

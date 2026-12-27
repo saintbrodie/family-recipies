@@ -5,6 +5,8 @@ const fields=['q','person','category','format','sort'];
 const size=12;
 const norm=text=>text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const matches=rows.map(d=>({...d,search:norm(d.text)}));
+let personal=feedback.empty();
+const titles=new Map(rows.map(row=>[row.id,row.title]));
 function element(tag,cls,text){
  const e=document.createElement(tag);
  if(cls)e.className=cls;
@@ -14,6 +16,7 @@ function element(tag,cls,text){
 function readFilters(){
  const filter=new URLSearchParams();
  for(const name of fields)if($(name).value)filter.set(name,$(name).value);
+ if($('favorites').getAttribute('aria-pressed')==='true')filter.set('favorites','1');
  return filter;
 }
 function show(){
@@ -24,22 +27,26 @@ function show(){
  }
  const state=new URLSearchParams(hash);
  for(const key of fields)$(key).value=state.get(key)||'';
+ const onlyFavorites=state.get('favorites')==='1';
+ $('favorites').setAttribute('aria-pressed',String(onlyFavorites));
+ const favorites=new Set(personal.favorites);
  const filter=readFilters(), person=$('person').value, category=$('category').value, format=$('format').value, sort=$('sort').value;
  const terms=norm($('q').value).split(' ').filter(Boolean);
  const result=matches.filter(d=>
-  (!category||category===d.category)&&(!format||format===d.format)&&
+  (!onlyFavorites||favorites.has(d.id))&&(!category||category===d.category)&&(!format||format===d.format)&&
   (!person||(person==='unknown'?!d.people.length:d.people.includes(person)))&&terms.every(t=>d.search.includes(t)));
  result.sort((a,b)=>(sort==='category'&&a.category.localeCompare(b.category))||(sort==='desc'?-1:1)*a.title.localeCompare(b.title));
  const pages=Math.max(1,Math.ceil(result.length/size));
  const page=Math.min(pages,Math.max(1,parseInt(state.get('page'),10)||1));
  const start=(page-1)*size;
  if(page>1)filter.set('page',String(page));
- $('clear').hidden=!fields.some(k=>k!=='sort'&&$(k).value);
+ $('clear').hidden=!onlyFavorites&&!fields.some(k=>k!=='sort'&&$(k).value);
  $('count').textContent=(pages>1?(start+1)+'–'+Math.min(start+size,result.length)+' of ':'')+result.length+(result.length===1?' recipe':' recipes');
  $('results').replaceChildren();
  if(!result.length){
   const empty=element('section','empty');
-  empty.append(element('h2','','No recipes found'),element('p','','Try another ingredient or clear your filters.'));
+  empty.append(element('h2','','No recipes found'),element('p','',onlyFavorites&&!favorites.size?
+   'Open a recipe and select Favorite to add it here.':'Try another ingredient or clear your filters.'));
   $('results').append(empty);
  }
  for(const d of result.slice(start,start+size)){
@@ -49,6 +56,7 @@ function show(){
   img.src='assets/thumb-'+d.id+'.jpg';img.alt='';img.loading='lazy';
   const copy=element('div','copy');
   copy.append(element('small','',d.category),element('h2','',d.title),element('span','caption',d.caption));
+  if(favorites.has(d.id))copy.append(element('span','saved-star','★ Favorite'));
   card.append(img,copy);$('results').append(card);
  }
  $('pager').replaceChildren();
@@ -73,6 +81,62 @@ function update(){
  show();
 }
 for(const key of fields)$(key).addEventListener(key==='q'?'input':'change',update);
-$('clear').onclick=()=>{for(const name of fields)$(name).value='';update();$('q').focus()};
+$('clear').onclick=()=>{
+ for(const name of fields)$(name).value='';
+ $('favorites').setAttribute('aria-pressed','false');
+ update();$('q').focus();
+};
+$('favorites').onclick=()=>{
+ $('favorites').setAttribute('aria-pressed',String($('favorites').getAttribute('aria-pressed')!=='true'));
+ update();
+};
+
+function allNotes(){
+ return [...Object.values(personal.notes),...personal.received];
+}
+function updateNotes(){
+ const notes=allNotes().sort((a,b)=>(titles.get(a.recipe)||a.recipe).localeCompare(titles.get(b.recipe)||b.recipe));
+ $('notes-list').replaceChildren(...notes.map(note=>{
+  const item=element('li');
+  if(titles.has(note.recipe)){
+   const link=element('a','',titles.get(note.recipe));
+   link.href='recipes/'+note.recipe+'.html#family-feedback';
+   item.append(link);
+  }else{
+   item.append(element('span','',note.recipe));
+  }
+  if(note.contributor)item.append(element('span','by',' · '+note.contributor));
+  return item;
+ }));
+ $('download-notes').disabled=!notes.length&&!personal.favorites.length;
+}
+$('download-notes').onclick=()=>feedback.download(allNotes(),'fairmont-feedback',personal.favorites);
+$('import-notes').onclick=()=>$('note-files').click();
+$('note-files').onchange=async()=>{
+ const files=[...$('note-files').files];
+ $('note-files').value='';
+ if(!files.length)return;
+ try{
+  if(files.reduce((sum,file)=>sum+file.size,0)>1_000_000)throw Error('Import up to 1 MB of notes at a time.');
+  const packages=await Promise.all(files.map(async file=>feedback.readFile(await file.text())));
+  const before=personal.received.length;
+  const priorFavorites=personal.favorites.length;
+  personal=await feedback.update({type:'import',notes:packages.flatMap(file=>file.notes),
+   favorites:packages.flatMap(file=>file.favorites).filter(id=>titles.has(id))});
+  const added=personal.received.length-before;
+  const saved=personal.favorites.length-priorFavorites;
+  show();
+  updateNotes();
+  $('notes-status').textContent=added||saved?`${added} notes and ${saved} favorites imported.`:'Nothing new to import.';
+ }catch(error){$('notes-status').textContent=error.message}
+};
+async function refresh(){
+ try{personal=await feedback.load()}
+ catch{$('notes-status').textContent='Saved favorites and notes are unavailable in this browser.'}
+ show();
+ updateNotes();
+}
 window.addEventListener('hashchange',show);
-show();
+window.addEventListener('pageshow',event=>{if(event.persisted)refresh()});
+window.addEventListener('storage',refresh);
+refresh();

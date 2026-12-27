@@ -6,7 +6,19 @@
 <select id="format" aria-label="Source format"><option value="">All formats</option><option>Handwritten</option><option>Printed</option></select>
 </div>
 <div class="tools"><span id="count" role="status"></span><button id="clear" hidden>Clear filters</button>
+<button id="favorites" class="action" type="button" aria-pressed="false">Favorites</button>
 <select id="sort" aria-label="Sort recipes"><option value="">Title A–Z</option><option value="desc">Title Z–A</option><option value="category">Category</option></select></div>
 <div id="results"></div>
 <nav id="pager" aria-label="Recipe pages"></nav>
 <footer class="extras"><span>Also in the archive</span>{{extras}}</footer>
+<details id="revision-notes" class="feedback">
+<summary>Revision notes</summary>
+<p>Open a recipe to leave a note. Import notes from relatives here, or download a copy of your notes and favorites.</p>
+<div class="feedback-actions">
+<button type="button" class="action" id="download-notes">Download notes and favorites</button>
+<button type="button" class="action" id="import-notes">Import notes</button>
+<input type="file" id="note-files" accept=".json,application/json" multiple hidden>
+</div>
+<p id="notes-status" class="by" role="status"></p>
+<ul id="notes-list"></ul>
+</details>

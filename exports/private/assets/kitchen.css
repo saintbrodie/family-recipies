@@ -89,6 +89,24 @@ select,button{cursor:pointer}
 .opening{padding:2.25rem 0;border-top:1px solid var(--line);align-items:center;gap:3.5rem}
 .opening p{margin-top:1rem}
 .sheet{display:block;width:100%;max-height:460px;object-fit:contain;filter:drop-shadow(2px 5px 6px #402d1725)}
+.action{display:inline-block;border:1px solid #b6beaa;border-radius:6px;background:var(--paper);color:var(--ink);padding:.45rem .75rem;font:600 .88rem/1.4 system-ui,sans-serif;text-decoration:none}
+.action:hover{border-color:var(--ink)}
+.action:disabled{opacity:.6;cursor:default}
+.action.primary,.action[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.recipe-actions{margin-top:1rem}
+.feedback-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.feedback{margin-top:1.5rem;padding-bottom:.5rem}
+.feedback>p,.feedback form,.feedback ul,.received-note{margin-top:.8rem}
+.feedback form{max-width:44rem}
+.feedback-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:0 .8rem}
+.feedback label{display:block;font:600 .9rem/1.5 system-ui,sans-serif;margin-bottom:.85rem}
+.feedback label span{font-weight:400}
+.feedback label :is(input,textarea){display:block;width:100%;padding:.55rem;border:1px solid #b6beaa;border-radius:6px;background:var(--paper);color:var(--ink);font:400 1rem/1.4 system-ui,sans-serif;margin-top:.25rem}
+.feedback label input:focus,.feedback label textarea:focus{outline:2px solid var(--ink)}
+.feedback textarea{resize:vertical}
+.feedback .by{margin-top:.55rem}
+.received-note{background:#f4ecd9;padding:.6rem .8rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.saved-star{margin-top:.35rem;color:var(--rust);font:600 .83rem/1.4 system-ui,sans-serif}
 @media(max-width:1000px){
 #filters{grid-template-columns:repeat(3,1fr)}.search{grid-column:1/-1}
 #results,.profiles{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -110,6 +128,6 @@ article{padding:1.25rem}
 @media(max-width:545px){#results,.profiles{grid-template-columns:1fr}.copy h2{font-size:1.65rem}}
 @media print{
 body,article{background:white;color:black;font-size:11pt}article{border:0;padding:0}
-.trace,.crumb,.mast nav,.tag,details,dialog,#filters,.tools,#pager{display:none}header,main{max-width:none;padding:0}
+.trace,.crumb,.mast nav,.tag,details,dialog,#filters,.tools,#pager,.recipe-actions{display:none}header,main{max-width:none;padding:0}
 .grid{display:block}h2,h3{break-after:avoid}li,aside,.card{break-inside:avoid}
 }

@@ -10,9 +10,15 @@ Run `.venv/bin/python src/kitchen.py` to rebuild the offline reader and structur
 
 Ignore struck-through writing without adding placeholders. Keep clipped and unreadable passages visible. Preserve the original words and distinguish family credits from the identity of the writer. Record uncertain modern amounts as estimates with evidence, giving priority to other family copies. Neither inferred measurements nor personal commentary belong in the transcription or benchmark reference. Public export is a separate explicit selection.
 
+On a recipe page, use **Favorite** to shortlist it and **Leave a note** to suggest who wrote the card, who contributed the recipe, or what should change. Use **Favorites** at the top of the catalog to see the shortlist. Suggestions stay separate from the recipe, the original wording, and confirmed authorship.
+
+For archive-backed storage, start `.venv/bin/python src/server.py --port 8799` and open [the local family reader](http://127.0.0.1:8799/family/). This reader saves to `data/family-feedback.json`, which is included in archive backups. If you open the offline HTML directly, your browser holds the edits. Use **Revision notes** at the bottom of the catalog to download notes and favorites or import those files into the archive-backed reader.
+
 ## Host the recipe reader
 
-Cloudflare Pages builds from `main` with `sh scripts/build-site.sh` and serves `site-dist`. To update the hosted reader, regenerate the catalog locally, then commit the HTML and assets under `exports/private` and push them to `main`. The deployed reader includes the source images shown on recipe pages. The OCR workspace, raw JSON exports, and backup ZIPs stay local.
+Cloudflare Pages builds from `main` with `sh scripts/build-site.sh` and serves `site-dist` at [the family site](https://family-recipies.logansmith.me/). The hosted selection includes its recipe-card photos and is accessible by link without sign-in. Keep the set of pages and images in the deployment under editorial control. The complete local archive, raw JSON, archive feedback file, and backups stay on the Mac.
+
+On the hosted site, relatives can open a recipe, choose **Leave a note**, and use **Download note to share**. They can send that file to the archive keeper, who can use **Revision notes → Import notes** in the local reader. Hosted favorites and saved notes are specific to the browser. The publishable JSON export described below is a separate selection of approved text.
 
 ## Add another batch
 
