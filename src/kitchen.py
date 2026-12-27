@@ -140,7 +140,7 @@ def recipe_html(book,doc,edges):
     if doc['format']=='Handwritten' and not any(link['role']=='writer' for link in doc['people']):
         parts.append('<p class="by">Card writer unconfirmed</p>')
     if doc in book['recipes']:
-        parts.append('<div class="feedback-actions recipe-actions"><button class="action" id="favorite" type="button" aria-pressed="false">☆ Favorite</button><a class="action" href="#family-feedback" id="open-feedback">Leave a note</a><span class="by" id="favorite-status" role="status"></span></div>')
+        parts.append('<div class="feedback-actions recipe-actions"><button class="action" id="favorite" type="button" aria-pressed="false" disabled>☆ Favorite</button><a class="action" href="#family-feedback" id="open-feedback">Leave a note</a><span class="by" id="favorite-status" role="status"></span></div>')
     caption=' · '.join(h(doc[k]) for k in ('credit','yield') if k in doc and (k!='credit' or not chips or doc.get('status')=='provisional' or doc['format']=='Printed'))
     if caption:parts.append(f'<div class="by">{caption}</div>')
     parts.append('<p class="story">'+h(doc['story'])+'</p>')

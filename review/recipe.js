@@ -61,7 +61,6 @@ async function setupFeedback(){
  locationLabel.textContent=feedback.local?
   'Saved in your private archive. Download a copy if you want to share it.':
   'Saved in this browser. Download and send the file to share it with the family archive.';
- favorite.disabled=true;
  try{
   personal=await feedback.load();
   drawFavorite();
@@ -114,6 +113,7 @@ async function setupFeedback(){
  }
  form.addEventListener('submit',event=>{event.preventDefault();saveNote(false)});
  document.getElementById('share-note').addEventListener('click',()=>saveNote(true));
+ for(const button of form.querySelectorAll('button'))button.disabled=false;
 }
 
 setupFeedback();
