@@ -1,0 +1,71 @@
+// Offline browser check. Run with Playwright installed or with its folder on NODE_PATH.
+const {chromium}=require('playwright');
+const {pathToFileURL}=require('node:url');
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+  const site=pathToFileURL(process.cwd()+'/exports/private/').href;
+  const page=await browser.newPage({viewport:{width:1320,height:950}});
+  page.setDefaultTimeout(4000);
+  let errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('requestfailed',r=>errors.push([r.url(),r.failure()]));
+  await page.route('https://**/*',r=>r.abort());
+  const open=path=>page.goto(site+path);
+  const width=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),page.url());
+  await open('Fairmont.html');
+  await page.screenshot({path:'cache/catalog-desktop.png'});
+  assert.equal(await page.locator('.card').count(),12);
+  await page.locator('#pager a').last().click();
+  await page.waitForSelector('#results .card:nth-child(8)',{state:'detached'});
+  assert.equal(await page.locator('.card').count(),7);
+  await page.locator('#q').fill('oleo');
+  assert.equal(await page.locator('.card').count(),1);
+  await page.locator('.card').first().click();
+  assert(await page.locator('#icing').isVisible());
+  await page.locator('.back').click();
+  assert.equal(await page.locator('#q').inputValue(),'oleo');
+  await page.locator('#q').fill('Dorothy Preston');
+  assert.equal(await page.locator('.card').count(),2);
+  await page.selectOption('#category','Desserts');
+  assert.equal(await page.locator('.card h2').textContent(),'Rose Ann’s Bakeless Cake');
+  await page.locator('#clear').click();
+  await page.selectOption('#format','Printed');
+  assert.equal(await page.locator('.card').count(),4);
+  await page.selectOption('#person','rose-ann');
+  assert(await page.locator('.empty').isVisible());
+  await page.locator('#clear').click();
+  await page.locator('nav a[href="Authors.html"]').click();
+  await page.screenshot({path:'cache/catalog-authors.png'});
+  await page.locator('#dorothy-preston a').click();
+  assert.equal(await page.locator('.card').count(),2);
+  await page.locator('a[href*="sloppy-joes"]').click();
+  await page.locator('[data-refs="0518-06"]').click();
+  assert(await page.locator('#line-0518-06.hit').isVisible());
+  await page.locator('figure[data-photo="0518"]').click();assert(await page.locator('dialog').isVisible());
+  await page.locator('dialog img').evaluate(img=>img.decode());
+  await page.keyboard.press('Escape');
+  await open('Fairmont.html#cheese-ball');await page.waitForSelector('#cheese-ball');
+  await page.setViewportSize({width:375,height:800});
+  for(const path of ['Fairmont.html','Authors.html','Story.html']){
+   await open(path);await width();
+   if(path==='Fairmont.html')await page.screenshot({path:'cache/catalog-mobile.png'});
+  }
+  let count=0;
+  for(const name of fs.readdirSync('exports/private/recipes').filter(n=>n.endsWith('.html'))){
+   await open('recipes/'+name);await width();
+   await page.evaluate(()=>Promise.all([...document.querySelectorAll('figure img')].map(img=>img.decode())));
+   count+=await page.evaluate(()=>{
+    for(const b of document.querySelectorAll('[data-refs]')){
+     b.click();const n=b.dataset.refs.split(' ').length;
+     if(document.querySelectorAll('.hit').length!==n||document.querySelectorAll('figure i').length!==n)throw Error(b.dataset.refs);
+    }
+    return document.querySelectorAll('[data-refs]').length
+   });
+   await width();
+  }
+  assert.deepEqual(errors,[]);console.log('Catalog passed, '+count+' source links checked.');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

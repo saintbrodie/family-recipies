@@ -1,0 +1,9 @@
+{
+  "primary": "gemma",
+  "verification": "q4",
+  "gate": {
+    "min_schema_rate": 0.95,
+    "max_primary_word_error": 0.35,
+    "max_best_number_error": 0.35
+  }
+}
