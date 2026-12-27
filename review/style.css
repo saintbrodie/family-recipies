@@ -10,3 +10,12 @@ main{display:grid;grid-template-columns:54% 46%;height:calc(100dvh - 72px)}.phot
  .photo.detail .label{font-size:10px;text-align:center}.tools{gap:3px}
 }
 @media(max-width:440px){.brand{font-size:16px}#browse span{display:none}#save{max-width:85px}#imgid{font-size:10px}.tools button{font-size:11px;padding:6px 4px}.rowtop button{font-size:11px}.rowtop select{max-width:90px}footer b{font-size:11px}}
+#quick{background:var(--leaf);border-color:var(--leaf);color:white}
+#quick:hover{background:#193b2d}
+.compare{padding:8px 10px;margin:4px 0 0;border-left:2px solid #c99a72;background:#f5efe2}
+.compare-label{font-size:11px;color:#834220;font-weight:650}
+.compare p{margin:4px 0 0;color:var(--ink);font-size:13px;white-space:pre-wrap}
+#inside input[type=search]{width:calc(100% - 45px);padding:9px 12px;margin:0 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+#inside button.primary{margin-bottom:12px}
+.quick-progress{margin:12px 0 0}
+@media(max-width:440px){header .brand{display:none}#save{min-width:0}.tabs{gap:10px}.tabs button{font-size:11px}}

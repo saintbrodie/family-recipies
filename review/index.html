@@ -2,10 +2,11 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Family recipes · Pilot review</title>
+<title>Family recipes · Review</title>
 <link rel="stylesheet" href="/style.css">
 <header>
  <div class="brand"><svg viewBox="0 0 38 38" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="10" width="31" height="22" rx="3"/><path d="M6 7h25M10 4h17M9 18h12M9 23h16M9 27h9"/><path d="M28 14q-3-3-4 0q0 2 4 5q4-3 4-5q-1-3-4 0" fill="currentColor" stroke="none"/></svg>Family recipes</div>
+ <button id="quick" hidden>Quick review</button>
  <button id="browse">All photos <span>⌄</span></button>
  <div class="grow"></div><div class="meter"><span id="progress"></span><progress max="24" value="0"></progress></div>
  <span id="save" role="status">Local archive</span><button id="help" aria-label="Review instructions">?</button>
@@ -22,10 +23,10 @@
    <div class="label" id="kind"></div>
    <input id="name" aria-label="Page title">
    <p id="hint"></p>
-   <div class="tabs"><button id="all" class="active">All lines</button><button id="checks">To check</button><div class="grow"></div><button id="add">＋ Add line</button></div>
+   <div class="tabs"><button id="priority" hidden>Quick checks</button><button id="all" class="active">All lines</button><button id="checks">To check</button><div class="grow"></div><button id="add">＋ Add line</button></div>
   </div>
   <div id="lines"></div>
-  <footer><div><b id="pending"></b><div id="hint2"></div></div><div class="grow"></div><button id="notes">Notes</button><button id="approve" class="primary">Approve page</button></footer>
+  <footer><div><b id="pending"></b><div id="hint2"></div></div><div class="grow"></div><button id="notes">Notes</button><button id="finish-quick" hidden class="primary">Finish quick check</button><button id="approve" class="primary">Approve page</button></footer>
  </section>
 </main>
 <dialog id="modal"><button class="close" aria-label="Close">×</button><div id="inside"></div></dialog>

@@ -1,8 +1,27 @@
 from references import *
 import argparse, secrets, threading, mimetypes
+import feedback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
-import feedback
+
+TRIAGE_FILE = Path('data/production/triage.json')
+
+def load_triage():
+    return read(TRIAGE_FILE) if TRIAGE_FILE.is_file() else None
+
+def validate_quick_review(page, triage):
+    version = page.get('quick_review')
+    if version is None:
+        return
+    if not triage or version != triage['version']:
+        raise ValueError('Reload to get the current quick review list')
+    entry = triage['entries'].get(page['id'])
+    if not entry or page['id'] not in triage['starter']:
+        raise ValueError('This photo is outside the quick review list')
+    selected = {c['line'] for c in entry['checks']}
+    if any(s['id'] in selected and (not s['checked'] or s['flagged']) for s in page['segments']):
+        raise ValueError('Verify the selected lines before finishing the quick check')
+
 token=secrets.token_urlsafe(24)
 lock=threading.Lock()
 class Review(BaseHTTPRequestHandler):
@@ -21,7 +40,7 @@ class Review(BaseHTTPRequestHandler):
         if not self.allowed():return self.send_error(403)
         path=urlsplit(self.path).path
         if path=='/api/pages':
-            return self.reply(dict(pages=[latest(i) for i in review_ids()],token=token))
+            return self.reply(dict(pages=[latest(i) for i in review_ids()],token=token,triage=load_triage()))
         if path=='/family/api/feedback':
             return self.reply(feedback.load())
         if path in ['/','/app.js','/style.css']:
@@ -51,7 +70,9 @@ class Review(BaseHTTPRequestHandler):
             if not 0<size<500000:raise ValueError('Unexpected request length')
             p=json.loads(self.rfile.read(size))
             if p['id'] not in review_ids():raise ValueError('Invalid id')
-            with lock:result=commit(p)
+            with lock:
+                validate_quick_review(p, load_triage())
+                result=commit(p)
             self.reply({'revision':result['revision']})
         except FileExistsError as e:self.reply(dict(error=str(e)),409)
         except (ValueError,TypeError,KeyError,IndexError) as e:self.reply(dict(error=str(e)),400)
@@ -72,5 +93,5 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--port',type=int,default=8765)
     port=parser.parse_args().port
-    print(f'Review at http://127.0.0.1:{port}',flush=True)
+    print(f'Review at http://127.0.0.1:{port}/ · Family reader at http://127.0.0.1:{port}/family/',flush=True)
     ThreadingHTTPServer(('127.0.0.1',port),Review).serve_forever()

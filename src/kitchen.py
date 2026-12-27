@@ -5,6 +5,7 @@ from html import escape as h
 import io, re
 from urllib.parse import quote_plus
 import catalog
+from production_catalog import collect
 from PIL import Image, ImageOps
 from references import read, save, sha, digest, ids, cfg, latest, reading_copy, scoped, validate
 
@@ -39,7 +40,7 @@ def companion_pages():
                                     coordinates='normalized after EXIF orientation and rotation'),segments=segments)
     return pages
 
-def compile_book():
+def compile_book(include_production=True):
     book=read('data/kitchen.json')
     pages=reviewed_pages(book)
     companions=companion_pages()
@@ -96,10 +97,13 @@ def compile_book():
         doc['sources']=list(dict.fromkeys(doc.get('sources',[])+[k for note in doc['notes'].values() for k in note['sources']]))
         for ref in doc['sources']:sources[ref]
     if Counter(used)!=Counter(by_id.keys()):raise ValueError('Reconcile group ranges with reviewed lines')
+    if include_production and Path("data/production/recipe-groups.json").is_file():
+        collect(book,pages,companions)
+    sources.update(book.pop("catalog_sources",{}))
     catalog.attribute(book,pages)
     book['bibliography']=sources
     book['companions']=companions
-    book['photos']={k:{f:p[f] for f in ('revision','source','reader')} for k,p in pages.items()}
+    book['photos']={k:{f:p[f] for f in ('revision','source','reader','approved')} for k,p in pages.items()}
     book['editorial']={'editor':'Codex','kitchen_tested':False,'family_context':'Provided by family',
                        'policy':'Reviewed text is separate from estimates, modern equivalents and commentary. Unreviewed companion readings remain provisional.'}
     return book
@@ -125,6 +129,19 @@ def recipe_html(book,doc,edges):
             note=r['note']
             body+=f' <a class="tag" href="#{slug}-{note}">{h(doc["notes"][note]["kind"])}</a>'
         return f'<li>{body} <button class="trace" type="button" data-refs="{" ".join(r["segments"])}" title="Show source lines" aria-label="Show source for {h(r.get("item",r.get("text","")))}">↗</button></li>'
+    def render_rows(rows,tag):
+        output=[]
+        active=None
+        for item in rows:
+            section=item.get('section','')
+            if active!=section:
+                if active is not None:output.append(f'</{tag}>')
+                if section:output.append(f'<h4>{h(section)}</h4>')
+                output.append(f'<{tag}>')
+                active=section
+            output.append(row(item))
+        if active is not None:output.append(f'</{tag}>')
+        return ''.join(output)
     def originals(lines):
         return ''.join(f'<p id="line-{r["id"]}" data-box="{",".join(map(str,r["box"]))}"><small>{r["id"]}</small> {h(r["text"])}</p>' for r in lines)
     parts=[f'<div class="crumb"><a class="back" href="../Fairmont.html">← All recipes</a><a href="../Fairmont.html#category={quote_plus(doc["category"])}">{h(doc["category"])}</a></div>' if doc["status"]!="cover" else '<div class="crumb"><a href="../Fairmont.html">← All recipes</a></div>',
@@ -144,12 +161,27 @@ def recipe_html(book,doc,edges):
     caption=' · '.join(h(doc[k]) for k in ('credit','yield') if k in doc and (k!='credit' or not chips or doc.get('status')=='provisional' or doc['format']=='Printed'))
     if caption:parts.append(f'<div class="by">{caption}</div>')
     parts.append('<p class="story">'+h(doc['story'])+'</p>')
-    if doc['status']=='historical':parts.append('<aside>Historical record · Ingredient list only. The family directions are preserved below. This fermentation method has not been assessed for safety.</aside>')
+    if doc['status']=='historical':
+        message='Historical record. The family directions are preserved below. Use a tested recipe for preservation or fermentation.'
+        parts.append(f'<aside>{message}</aside>')
+    if doc.get('production'):
+        parts.append('<aside>Cooking draft from the transcribed cards. Check any unclear quantities and directions against the sources below.</aside>' if doc['status']=='production draft' else '')
+    if doc.get('pairing'):parts.append('<p class="by">'+h(doc['pairing'])+'</p>')
+    if doc.get('duplicate_photos'):
+        references=', '.join('IMG_'+i for i in doc['duplicate_photos'])
+        parts.append('<p class="by">Additional copies in the sources below · '+h(references)+'</p>')
     if doc['status']=='provisional':parts.append('<aside>Provisional pairing · Check Part I before using these quantities.</aside>')
     parts.append('<div class="grid">')
     for title,field,tag in [('Ingredients','ingredients','ul'),('Directions','steps','ol'),('Variations','variations','ul')]:
-        if doc[field]:parts.append(f'<section><h3>{title}</h3><{tag}>'+''.join(map(row,doc[field]))+f'</{tag}></section>')
+        if doc[field]:parts.append(f'<section><h3>{title}</h3>'+render_rows(doc[field],tag)+'</section>')
     parts.append('</div>')
+    for version in doc.get('versions',[]):
+        label=h(version['title'])
+        refs=', '.join('IMG_'+i for i in version['photo_ids'])
+        parts.append(f'<details><summary>Another version · {label}</summary><p class="by">{refs}</p><div class="grid">')
+        for title,field,tag in [('Ingredients','ingredients','ul'),('Directions','steps','ol')]:
+            if version[field]:parts.append(f'<section><h3>{title}</h3>'+render_rows(version[field],tag)+ '</section>')
+        parts.append('</div></details>')
     for code,note in doc['notes'].items():
         parts.append(f'<aside id="{slug}-{code}"><b>{h(note["kind"])}</b> · {h(note["text"])}</aside>')
     if doc['sources']:parts.append(f'<footer>{catalog.bibliography(book,doc)}</footer>')
@@ -157,9 +189,10 @@ def recipe_html(book,doc,edges):
     for key in doc['photo_ids']+doc.get('related',[]):
         other=book['companions'][key] if key in doc.get('related',[]) else None
         asset='companion-'+key if other else key
-        label=('Unreviewed · '+other['title']) if other else 'Reviewed transcription'
+        label=('Unreviewed · '+other['title']) if other else ('Reviewed transcription' if book['photos'][key]['approved'] else 'Archive transcription draft')
         lines=other['segments'] if other else [r for r in doc['original'] if r['id'][:4]==key]
-        parts.append(f'<h3>IMG_{key} · {h(label)}</h3><div class="source"><figure data-photo="{key}" data-edge="{edges[asset]}"><img src="../assets/{asset}.jpg" alt="Source photograph {key}"></figure><div class="transcript">{originals(lines)}</div></div>')
+        full_photo=f'<a class="local-photo" href="../../../photos/IMG_{key}.JPG" target="_blank" rel="noreferrer">Full original photo ↗</a>' if doc.get('production') else ''
+        parts.append(f'<h3>IMG_{key} · {h(label)}</h3>{full_photo}<div class="source"><figure data-photo="{key}" data-edge="{edges[asset]}"><img src="../assets/{asset}.jpg" alt="Source photograph {key}"></figure><div class="transcript">{originals(lines)}</div></div>')
     parts.append('</details>')
     if doc in book['recipes']:
         parts.append(catalog.template('feedback-form.html'))
@@ -169,23 +202,37 @@ def recipe_html(book,doc,edges):
 
 def publish_local(book,folder):
     assets=folder/'assets'
+    recipes_dir=folder/'recipes'
     docs=book['recipes']+book['ephemera']
     edges={}
     thumbs={}
+    kept_assets={'kitchen.css','catalog.js','recipe.js','feedback.js'}
     for doc in book['recipes']:thumbs.setdefault(doc['photo_ids'][0],[]).append(doc)
     for key in book['photos']:
         edges[key],jpeg=preview(key,book)
         catalog.write(assets/f'{key}.jpg',jpeg)
+        kept_assets.add(f'{key}.jpg')
         for doc in thumbs.get(key,[]):
-            catalog.write(assets/('thumb-'+doc['id']+'.jpg'),catalog.thumbnail(doc,jpeg))
-    for key in book['companions']:
+            name='thumb-'+doc['id']+'.jpg'
+            catalog.write(assets/name,catalog.thumbnail(doc,jpeg))
+            kept_assets.add(name)
+    referenced_companions={key for doc in docs for key in doc.get('related',[])}
+    for key in referenced_companions:
         asset='companion-'+key
         edges[asset],jpeg=preview(key,book,companion=True)
         catalog.write(assets/f'{asset}.jpg',jpeg)
+        kept_assets.add(f'{asset}.jpg')
     for name in ['kitchen.css','catalog.js','recipe.js','feedback.js']:
         catalog.write(assets/name,Path('review',name).read_bytes())
+    kept_recipes=set()
     for doc in docs:
-        catalog.write(folder/'recipes'/(doc['id']+'.html'),recipe_html(book,doc,edges))
+        name=doc['id']+'.html'
+        catalog.write(recipes_dir/name,recipe_html(book,doc,edges))
+        kept_recipes.add(name)
+    for stale in recipes_dir.glob('*.html'):
+        if stale.name not in kept_recipes:stale.unlink()
+    for stale in assets.glob('*.jpg'):
+        if stale.name not in kept_assets:stale.unlink()
     home,directory=catalog.index_html(book)
     story=catalog.template('story.html',subtitle=h(book['subtitle']),intro=h(book['introduction']),context=h(book['context']),
                            writer=h(book['people']['dorothy-preston']['description']),links=catalog.bibliography(book,book))
@@ -197,5 +244,5 @@ def publish_local(book,folder):
 def build():
     book=compile_book()
     publish_local(book,Path('exports/private'))
-    print(len(book['recipes']),'entries,',sum(len(r['original']) for r in book['recipes']+book['ephemera']),'reviewed passages')
+    print(len(book['recipes']),'recipe entries,',len(book['ephemera']),'archive records,',len(book['photos']),'source photos')
 if __name__=='__main__':build()

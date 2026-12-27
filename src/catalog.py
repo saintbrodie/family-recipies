@@ -64,6 +64,8 @@ def search_row(doc,book):
     words += [r['text'] for r in doc['original']]
     words += [r['item'] for r in doc['ingredients']]
     words += [r.get('name','')+' '+r['text'] for r in doc['steps']+doc['variations']]
+    for version in doc.get('versions',[]):
+        words.extend([version['title'],*[r['item'] for r in version['ingredients']],*[r['text'] for r in version['steps']]])
     words += [n['text'] for n in doc['notes'].values()]
     for i in doc.get('related',[]):words.extend(s['text'] for s in book['companions'][i]['segments'])
     words += ['IMG_'+i for i in doc['photo_ids']+doc.get('related',[])]

@@ -9,7 +9,7 @@ from score_pilot import present
 class KitchenTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.book=compile_book()
+        cls.book=compile_book(include_production=False)
         cls.docs={r['id']:r for r in cls.book['recipes']+cls.book['ephemera']}
 
     def test_strikes_are_silent_and_raw_is_unchanged(self):
