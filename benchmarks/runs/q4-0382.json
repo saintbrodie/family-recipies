@@ -1,0 +1,51 @@
+{
+  "cache": "6f1deafede3f58a6af3af63699a15b82e3df369a8accd365fd0a7154c66b8bd1",
+  "id": "0382",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "c62dc2aabbea7cac600b91321b9192f0c66852e0bfb664479306f460f8f30f78",
+    "model": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "fingerprint": "c1aaf74e63486720b8aa2dfe392056f3eb7e195618259f52f4869ced57a4327f",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798393514.258642,
+  "stats": {
+    "start_available": 16025845760,
+    "min_available": 13937754112,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Cheese Ball\", \"2 8oz Cream cheese\", \"2 cups Crushed Walnuts\", \"4 oz Crushed pineapple\", \"Well drained\", \"1 tablespoon Lowary seasoned\", \"salt.\", \"1/4 cup minced green pepper\", \"2 tbsp grated Onion\", \"Mix all ingredients\", \"except 1 cup nuts, refrigerate\"]}",
+  "finish": "stop",
+  "model": "recipes-q4",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 252,
+    "total_tokens": 367,
+    "completion_tokens_details": {
+      "reasoning_tokens": 175
+    }
+  },
+  "seconds": 9.971393625251949
+}

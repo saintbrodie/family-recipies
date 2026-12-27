@@ -1,0 +1,51 @@
+{
+  "cache": "2ca610ef982693215b4df217a2796e553d77a0d680bdd476b88c0d86c80ef1b5",
+  "id": "0620",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "0af900467121790ed08333b85a944a76324bd9f335fdfc1e1cfab5bb59e781bc",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798397513.147897,
+  "stats": {
+    "start_available": 24960761856,
+    "min_available": 23088939008,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Dumplings\", \"Medicin Bowl Flour\", \"Put hole in counter\", \"4 tablespoon Crisco or oil\", \"2 eggs\", \"Salt to taste\", \"1 Tesp Baking powder\", \"Little water to mix\", \"roll out cut in strip\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 57,
+    "total_tokens": 163,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 5.949931708164513
+}

@@ -1,0 +1,51 @@
+{
+  "cache": "f32b628e5dcf36901d0711a469283f5908f5c090ef184e7571148b6459190396",
+  "id": "0467",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "1b7bdfbf36004e4ffe709c809e5d1b3d8bd8fd076dfe310c865fc960719c5b04",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396215.334292,
+  "stats": {
+    "start_available": 24805015552,
+    "min_available": 22873817088,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"& beat well\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 9,
+    "total_tokens": 115,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 3.107968334108591
+}

@@ -1,0 +1,57 @@
+{
+  "file": "photos/IMG_0426.JPG",
+  "rotation_after_exif_ccw": 0,
+  "oriented_source_size": [
+    4032,
+    3024
+  ],
+  "size": [
+    3466,
+    2080
+  ],
+  "cleaned_to_oriented_source": [
+    [
+      0.983835088751386,
+      -0.0067043643667042165,
+      302.3355059608197
+    ],
+    [
+      -0.006831760600067533,
+      0.983513911250943,
+      437.05251633568935
+    ],
+    [
+      -2.266173011960269e-06,
+      -2.820296596799426e-06,
+      0.9980373431330618
+    ]
+  ],
+  "sha256": "c2765909f4ca40bb4769546a9bfa89bfd30a36a88c1f1db1582a73b593fc2da5",
+  "source_sha256": "67e3d757276680af3a3858aafe48f57892d402e431078d1f2a6ec1d9bef6d9ba",
+  "orientation_candidates": [
+    [
+      44.590000007152554,
+      0
+    ],
+    [
+      16.509600010299682,
+      180
+    ],
+    [
+      0.0,
+      270
+    ],
+    [
+      0.0,
+      90
+    ]
+  ],
+  "uncertain_orientation": false,
+  "full_frame": false,
+  "derivatives": {
+    "archive/cleaned/0426.jpg": "c2765909f4ca40bb4769546a9bfa89bfd30a36a88c1f1db1582a73b593fc2da5",
+    "cache/source/0426.jpg": "228ca381858442c250f9614e3228f990c2f83f4fca8227f97e3e7b5ba8b006be",
+    "archive/previews/0426.jpg": "4e1d6f9a798bdd3ca6dec181ba00c916c3d9180a7761a322940117797a8f0d69",
+    "cache/ocr/0426.json": "8833682b74305316394b322b69a237eba5dd6ab954ba5390e85dabfe1f416dac"
+  }
+}

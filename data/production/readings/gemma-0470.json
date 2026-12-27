@@ -1,0 +1,51 @@
+{
+  "cache": "6128f0a38dae6236eea7e10f4ae0fade81842e42e8e8ee403f7b393ca2870abe",
+  "id": "0470",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "ea69a9374d59b161f51420917fe63eb92c167441ff2c97f093ee89dc40973b58",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396238.0384698,
+  "stats": {
+    "start_available": 24812683264,
+    "min_available": 22743580672,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Blackberry Cake\", \"1 1/2 cups berries 3 cup flour\", \"1/2 cup butter 1 teas Cinamon\", \"1 cup sour milk 1 teas Cloves\", \"2 cups sugar 1 teas Nutmeg\", \"2 teaspoons soda 4 eggs\", \"Add butter egg & sugar - Beat\", \"add sour milk - stir good.\", \"Sift all dry ingredients\", \"together & add to the cream\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 95,
+    "total_tokens": 201,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 8.185469208285213
+}

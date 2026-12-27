@@ -1,0 +1,51 @@
+{
+  "cache": "33fbddd4e65740d82de65b02eab9791e9aab10cace0c9b3fc6cf7d1c10192638",
+  "id": "0641",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "cc25036fb51aa25d8d14cd8cb28d60c512122dfc5ca97422d5e99db4541550a3",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798397667.9435468,
+  "stats": {
+    "start_available": 25000935424,
+    "min_available": 23180525568,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Here's what's cookin' Christmas Jello Serves\", \"Recipe from the kitchen of\", \"1 pkg lemon jello\", \"1 \\\" lime jello\", \"1 \\\" cherry jello\", \"1 lg. pkg. Phila cream cheese\", \"2 Tablespoons Mayonnaise\", \"1 cup chopped walnuts\", \"1 med. can pineapple (drained)\", \"1 can redi-whip\", \"Make lemon & lime jello in\", \"(over)\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 103,
+    "total_tokens": 209,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 8.602349957451224
+}

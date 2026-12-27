@@ -1,0 +1,51 @@
+{
+  "cache": "3c301c3f8c5233a5dd1fcc30aab7cb76ea022a74b9a0de6cd7e5dbeeedbf15a5",
+  "id": "0401",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "48d27cf5073d5688ca2f1f4348a488007f3644a745cf49166a286b931a12bde4",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798395574.8651478,
+  "stats": {
+    "start_available": 24052891648,
+    "min_available": 22091235328,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"1 Cup salad oil\", \"2 Tablespoon Hot\", \"water 1 Cup grated carrots\", \"together and add to above\", \"1 1/2 cup flour - 1 1/2 tsp Cinnamon\", \"1 tsp nutmeg - 1 tsp allspices\", \"1/2 tsp soda - 1/2 tsp salt\", \"mix well & fold in 1 Cup nuts\", \"3 egg white Bake in angel's\", \"food pan for 1 hour at 350°\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 110,
+    "total_tokens": 216,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 9.086437250487506
+}

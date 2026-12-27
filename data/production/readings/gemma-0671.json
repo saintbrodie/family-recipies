@@ -1,0 +1,51 @@
+{
+  "cache": "6b99c5c7ac208b1f2b7cce567455becb6ead0602dd162a829044a343a3b982a1",
+  "id": "0671",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "e8cce1e79cae7f6fba736649c3c63ad7e394fe30b27f384fd7265e36f2960922",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798397914.445397,
+  "stats": {
+    "start_available": 25371017216,
+    "min_available": 23408001024,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Yellow Squash Casserole\", \"3 cups of squash sliced\", \"1 onion sliced\", \"1 cup of carrots shredded\", \"1 can of Campbells Cream of Chicken soup\", \"1 8 oz carton of sour cream\", \"1 box stove top stuffing\", \"- Prepare stuffing like you would\", \"if you were going to stuff a bird.\", \"Place 1/2 of prepared stuffing on\", \"the bottom of a 9X13 baking dish.\", \"- Combine the squash, onion, & carrots\", \"and boil until almost fully cooked.\", \"Drain well.\", \"- Mix the can of soup & sour cream\", \"with the squash, onions & carrots,\", \"- Pour into the baking dish. Top\", \"with remaining stuffing mixture.\", \"Cover with foil and bake at 350°\", \"for 1/2 hour then uncover & bake\", \"10 minutes.\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 186,
+    "total_tokens": 292,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 13.6000603325665
+}

@@ -1,0 +1,51 @@
+{
+  "cache": "66885f0227c5cdae58fcf6abdd7c9ba0da19f948fe6a0b1690b14018555eae4f",
+  "id": "0608",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "5544e45ada651d0c2bb642d65a2cdb3cd13d63b9fcb681219be3cd105918dd53",
+    "model": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "fingerprint": "c1aaf74e63486720b8aa2dfe392056f3eb7e195618259f52f4869ced57a4327f",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798394046.0427048,
+  "stats": {
+    "start_available": 17012064256,
+    "min_available": 14139834368,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\n  \"lines\": [\n    \"desired.\",\n    \"The End.\"\n  ]\n}",
+  "finish": "stop",
+  "model": "recipes-q4",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 296,
+    "total_tokens": 411,
+    "completion_tokens_details": {
+      "reasoning_tokens": 271
+    }
+  },
+  "seconds": 10.882725332863629
+}

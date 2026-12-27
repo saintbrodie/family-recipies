@@ -1,0 +1,51 @@
+{
+  "cache": "4949af9f22effc157e4d1ba4844bf7ad6b791ec73898761700ad0671397ae1c9",
+  "id": "0692",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "d63457d1f3f4288851312dd56044f7763ad4c828d3872b77f0f9f17b0021c8c1",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798398076.0877461,
+  "stats": {
+    "start_available": 25031213056,
+    "min_available": 22826811392,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"block of cheese into 1/2 inch cubes use\", \"fork to prick cheese. Place the cheese\", \"in a 1 qt container with a tight\", \"fitting lid; set aside. In a small\", \"saucepan mix, Olive Oil, red\", \"or green sweet pepper, wine vinegar,\", \"crushed red pepper, oregano, pepper\", \"corns, thyme and garlic. Cook and\", \"stir the mixture just till heated\", \"through. Remove from heat and cool. Pour\", \"over the cheese Cover and gently shake\", \"Store in refrig: 2 wks. Let set 1 hr.\", \"in room temp. before serving.\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 144,
+    "total_tokens": 250,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 11.053044125437737
+}

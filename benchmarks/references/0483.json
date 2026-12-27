@@ -1,0 +1,212 @@
+{
+  "id": "0483",
+  "title": "Salt Rising Bread · continuation",
+  "kind": "sheet",
+  "hint": "The directions add soda without a quantity. Check the flour amount and loaf yield.",
+  "comment": "",
+  "segments": [
+    {
+      "id": "0483-01",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.01,
+        0.98,
+        0.09
+      ],
+      "text": "scald milk, add corn meal beat thoroughly cover & let stand in a warm place over night.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0483-02",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.06,
+        0.98,
+        0.08
+      ],
+      "text": "In the morning the mixture should be light spongy & bubbly.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0483-03",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.13,
+        0.98,
+        0.13
+      ],
+      "text": "If the mixture has not been kept sufficiently [crossed out] warm and therefore has not fermented enough, place container in hot water let stand until mixture is full of bubbles",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0483-04",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.25,
+        0.98,
+        0.09
+      ],
+      "text": "about 1 hr to the 2 cups of lukewarm water add soda & about 3 cups of the flour or enough to make a thick batter",
+      "flagged": true,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0483-05",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.34,
+        0.98,
+        0.11
+      ],
+      "text": "add corn meal sponge & beat well, place in a pan of warm (almost hot) water & keep in warm place about 1 hr or until light & full of bubbles, stir down.",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0483-06",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.44,
+        0.98,
+        0.08
+      ],
+      "text": "to the boiling water add the shortening salt & sugar, let stand until lukewarm, add to sponge & mix thoroughly,",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0483-07",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.47,
+        0.98,
+        0.12
+      ],
+      "text": "add enough flour to make stiff dough, turn out on floured board an knead about 10 min or until smooth & satiny",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0483-08",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.54,
+        0.98,
+        0.09
+      ],
+      "text": "divide into three equal portions form into balls & let stand covered 10 mins",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0483-09",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.61,
+        0.98,
+        0.09
+      ],
+      "text": "shape into loaves & place in well greased loaf pans brush with melted shortening",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0483-10",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.65,
+        0.98,
+        0.09
+      ],
+      "text": "let stand in a warm place about 1½ to 2 hrs or until double in bulk",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0483-11",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.72,
+        0.98,
+        0.09
+      ],
+      "text": "Bake in hot oven 400° about 40 to 50 min, brush tops of baked loaves with melted butter",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0483-12",
+      "kind": "note",
+      "box": [
+        0.73,
+        0.74,
+        0.27,
+        0.07
+      ],
+      "text": "makes 3 1½ lb loaves",
+      "flagged": true,
+      "checked": false,
+      "critical": true
+    }
+  ],
+  "revision": 0,
+  "approved": false,
+  "source": {
+    "file": "photos/IMG_0483.JPG",
+    "rotation_after_exif_ccw": 90,
+    "oriented_source_size": [
+      3024,
+      4032
+    ],
+    "size": [
+      2869,
+      3404
+    ],
+    "cleaned_to_oriented_source": [
+      [
+        0.9772343232120155,
+        -0.0006460055467060891,
+        122.46133074532538
+      ],
+      [
+        0.005382329013877481,
+        1.0355365022688068,
+        332.8435540565877
+      ],
+      [
+        -8.98595090615986e-06,
+        1.5508546580693383e-05,
+        1.003846687192196
+      ]
+    ],
+    "sha256": "52c3ef090f005f604b821a74380983135bddd3d20064d4f70dd668d70b154b35",
+    "source_sha256": "21adf23174a9394c38e79b87cf21ba68d70c591924f5b0ecb8f2212e908bd326"
+  },
+  "reader": "Codex visual reading • pilot v1",
+  "split": "holdout"
+}

@@ -1,0 +1,35 @@
+{
+  "photo": "0389",
+  "primary": "7deeb9857d104a1ffb578615ebbc0e9ce2b79d5228c9206123008338f827cbe0",
+  "verification": "140f511b1133b599c56f31a5701c195c0bbd47225d2abd3ddd6e76fec8fbd65f",
+  "flagged": [
+    "0389-06",
+    "0389-16",
+    "0389-17"
+  ],
+  "critical": [
+    "0389-02",
+    "0389-03",
+    "0389-04",
+    "0389-05",
+    "0389-06",
+    "0389-07",
+    "0389-08",
+    "0389-09",
+    "0389-10",
+    "0389-11",
+    "0389-12",
+    "0389-14",
+    "0389-16",
+    "0389-17",
+    "0389-18"
+  ],
+  "alternate_lines": [
+    "sauce. 2 tsp. rosemary, 1½ tsp oregano, 1½ tsp. basil.",
+    "GRATED",
+    "PARMESAN",
+    "CHEESE",
+    "Frigo",
+    "una bella differenza!"
+  ]
+}

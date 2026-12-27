@@ -1,0 +1,51 @@
+{
+  "cache": "89d151a62338acccf5f9b8c205dc890fa64d46c9847087ecc4e726a7ca7001e7",
+  "id": "0589",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "ec0a3692bf4cbed69105594dd50cfd8aefbc1298df80c9d1ed0df524043855d7",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798397303.064888,
+  "stats": {
+    "start_available": 24958517248,
+    "min_available": 22804774912,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"From the kitchen of... Betty Powell\", \"Rose Marie Candy\", \"6 cups granulated sugar\", \"2 cups dark corn syrup\", \"1/2 # butter\", \"1 tall can milk\", \"3 cups nuts\", \"1 tsp Vanilla\", \"Cook sugar, syrup, butter\", \"and milk for 30 min\", \"over low heat and\", \"(over)\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 81,
+    "total_tokens": 187,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 7.380522624589503
+}

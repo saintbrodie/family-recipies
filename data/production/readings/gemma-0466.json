@@ -1,0 +1,51 @@
+{
+  "cache": "87f96c0ccfba143da22d9a900bfc2e3a35d914ee77e78775a898879ce1a95903",
+  "id": "0466",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "57802150486cba0550e557e52f25f43e11c2f280e3249cd2344cf76af7158d56",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396212.218786,
+  "stats": {
+    "start_available": 24750358528,
+    "min_available": 22701686784,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Haldorf Icing\", \"Combine 3 tabs corn starch\", \"1 1/2 cup milk\", \"Cream the following - Beat 10\", \"minute\", \"1 cup white sugar\", \"3/4 cup butter - 1/4 Cup Cresco\", \"1 tsp vanilla\", \"then add corn starch mixture\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 74,
+    "total_tokens": 180,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 6.9835642920807
+}

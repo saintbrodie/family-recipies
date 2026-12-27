@@ -1,0 +1,72 @@
+{
+  "id": "0608",
+  "title": "Bakeless Cake · final line",
+  "kind": "card",
+  "hint": "The opening word finishes the sentence on 0607.",
+  "comment": "",
+  "segments": [
+    {
+      "id": "0608-01",
+      "kind": "instruction",
+      "box": [
+        0.03,
+        0.04,
+        0.25,
+        0.1
+      ],
+      "text": "desired.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0608-02",
+      "kind": "note",
+      "box": [
+        0.26,
+        0.09,
+        0.31,
+        0.14
+      ],
+      "text": "The End.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    }
+  ],
+  "revision": 0,
+  "approved": false,
+  "source": {
+    "file": "photos/IMG_0608.JPG",
+    "rotation_after_exif_ccw": 270,
+    "oriented_source_size": [
+      4032,
+      3024
+    ],
+    "size": [
+      3344,
+      1983
+    ],
+    "cleaned_to_oriented_source": [
+      [
+        1.0134432965668565,
+        0.021258193837383907,
+        292.19693600901275
+      ],
+      [
+        -0.01796896204974132,
+        1.006416032710777,
+        580.5925425990694
+      ],
+      [
+        3.1680876650561446e-06,
+        1.8139717021139867e-06,
+        1.0019301684364657
+      ]
+    ],
+    "sha256": "a4930a3842082057132d9ab333ff50b54bd2023af66cd0b5950147d229576556",
+    "source_sha256": "30c6e9ae7dbd4772f1096e61f74f92e2ff1ff9f28842ac9bbfaa113ce0cb636c"
+  },
+  "reader": "Codex visual reading • pilot v1",
+  "split": "development"
+}

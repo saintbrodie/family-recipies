@@ -1,0 +1,51 @@
+{
+  "cache": "3c09a5006d96d4f32d0a93adafbae3a07357bdfbf52917528be9a05baa4bbda9",
+  "id": "0489",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "de7f6eddfc29e871caf57d9255acf559d487a366d0e881f1a7a39754f7782f3f",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396429.172297,
+  "stats": {
+    "start_available": 24160911360,
+    "min_available": 22255894528,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"139\", \"4\", \"139\", \"48\", \"Southern Pecan Pie\", \"1-9 inch pie\", \"1/4 cup butter\", \"1 cup brown sugar\", \"1/4 teaspoon salt\", \"1 cup dark Karo\", \"3 eggs beaten\", \"1 teasp vanilla\", \"1 1/2 cup Pecan nuts\", \"Cream butter & sugar until\", \"fluffy - add next 4 ingred.\", \"sprinkle pecans on bottom of\", \"shell. pour filling over\", \"pecans\", \"bake 450 for 10 mins\", \"350 bake 35 mins longer\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 141,
+    "total_tokens": 247,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 10.990998457185924
+}

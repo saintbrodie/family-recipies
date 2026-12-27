@@ -1,0 +1,51 @@
+{
+  "cache": "b6707f33c80a801ec76be124b23097a298ff2cbe34cd12e42c5f3cbd893fcae1",
+  "id": "0388",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "e6f19cc9b0313eb55d0a0bd3b420ae7f71ebb03cf22dd471d90e8844fd13984f",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798394634.431009,
+  "stats": {
+    "start_available": 23355506688,
+    "min_available": 21441331200,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Frigo Ravioli\", \"RAVIOLIS: 4 eggs 3/4 cup water\", \"6 cups sifted flour 2 TBL oil\", \"Put flour in bowl. Make a well and add oil and eggs.\", \"Work in enough water to make a good dough.\", \"Put on floured board and knead until smooth.\", \"Cover and let rest for 30 minutes.\", \"RAVIOLI 3 lbs. Frigo Part Skim Ricotta\", \"FILLING: 6 eggs\", \"2 TBL chopped parsley\", \"1/2 cup Frigo Grated Parmesan Cheese\", \"1-1/2 tsp. salt\", \"1/4 tsp. pepper\", \"1 cup (4 oz.) Frigo or Frigo Truly Lite Shredded Mozzarella Cheese\", \"Roll small amount of dough into thin strips. 2 1/2 inches wide and 3 inches\", \"long. Fill with filling on one half and fold over remaining dough. Seal\", \"edges together with fork dipped in flour. Cook in salted boiling water\", \"(add 1 TBL of oil to prevent sticking). Serve with Grated Parmesan\", \"Cheese. For SAUCE, use the Basic Tomato Pasta Sauce in\", \"this booklet. Serves 12. Note: Ravioli can be frozen for future use.\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 278,
+    "total_tokens": 384,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 18.999345417134464
+}

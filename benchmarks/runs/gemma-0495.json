@@ -1,0 +1,51 @@
+{
+  "cache": "679c7de7879a12e1a6c7a33c8ed9b4a0b665987c02a8d7c925ea0f18d0690c93",
+  "id": "0495",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "839bcf95237774ff279250947055f400d87b97d7ef87303d6ba44e63df33f7c5",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798394234.03762,
+  "stats": {
+    "start_available": 25826770944,
+    "min_available": 23864541184,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"How a Meatball\", \"Made Me a\", \"RedHot Lover.\", \"I expected just heat.\", \"I got tang and flavor.\", \"INCREDIBLE\", \"MEATBALLS\", \"1 lb. ground beef\", \"1 egg\", \"3 Tbsp. dry bread crumbs\", \"1/2 tsp. Durkee Garlic Salt\", \"1/2 tsp. Durkee RedHot Sauce\", \"1 Tbsp. butter or margarine\", \"1 Tbsp. cornstarch\", \"1/2 cup water\", \"2 Tbsp. catsup\", \"1 1/2 Tbsp. Durkee RedHot Sauce\", \"(or more to taste)\", \"Combine first 5 ingredients. Mix\", \"thoroughly and shape into 3/4 inch\", \"meatballs. Bake at 375\\u0002 for 15 minutes.\", \"In saucepan, melt butter and\", \"add cornstarch; stir to blend.\", \"Add remaining ingredients.\", \"Simmer until thickened.\", \"Add meatballs and heat\", \"through.\", \"Yield: 50 to 60 meatballs.\", \"Turn on any ground\", \"beef dish with RedHot!\", \"Durkee\", \"RedHot\", \"CAYENNE PEPPER SAUCE\", \"Adds tang and flavor\", \"not just heat.\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 276,
+    "total_tokens": 382,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 19.442855124361813
+}

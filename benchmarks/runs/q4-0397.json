@@ -1,0 +1,51 @@
+{
+  "cache": "87ce23b3322c19e09976cbc2cb7fe2a67815faf0711aab6ab277b14c9a7e5f70",
+  "id": "0397",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "b60c326c8a4f948021da335ee9910406b891b7d6b937bc43fda538af954907f1",
+    "model": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "fingerprint": "c1aaf74e63486720b8aa2dfe392056f3eb7e195618259f52f4869ced57a4327f",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798393559.503476,
+  "stats": {
+    "start_available": 16851189760,
+    "min_available": 13750599680,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\n  \"lines\": [\n    \"Xmas Fruitcake\",\n    \"3 cups coarsely chopped\",\n    \"Nuts Walnut hazelnut-pecan\",\n    \"1 pd pitted dates chopped\",\n    \"1 cup halved Maraschio Cheries\",\n    \"3/4 cup all-purpose flour\",\n    \"3/4 cup sugar\",\n    \"1/2 Teasp. baking powder\",\n    \"1/2 Teasp salt\",\n    \"3 eggs\",\n    \"1 Teasp Vanilla\",\n    \"In a mixing bowl, combine\",\n    \"nuts dates & cherries.\",\n    \"In another bowl, stir\",\n    \"together flour, sugar, baking\",\n    \"powder & salt. Add to nut\",\n    \"mixture stirring until nuts\",\n    \"& fruit are well coated. Beat\",\n    \"eggs until foamy, stir in vanilla\"\n  ]\n}",
+  "finish": "stop",
+  "model": "recipes-q4",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 839,
+    "total_tokens": 954,
+    "completion_tokens_details": {
+      "reasoning_tokens": 632
+    }
+  },
+  "seconds": 27.85969579126686
+}

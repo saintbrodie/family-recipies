@@ -1,0 +1,51 @@
+{
+  "cache": "4c68d78812d0dd3b8e140e950808fed4223fafcda5dad3d69524489f6dbe1983",
+  "id": "0660",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "9d0dea7e57126718bb51fc841982dd7c899900c42597a52278edc316325ee411",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798397825.861085,
+  "stats": {
+    "start_available": 24980275200,
+    "min_available": 22862249984,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Pumpkin Roll\", \"Beat 3 eggs - 5 mins\", \"add: 1 cup sugar\", \"2/3 cups pumpkin\", \"1 tsp lemon juice.\", \"3/4 cups flour\", \"1 tsp baking powder\", \"2 tsp cinnamon\", \"1/2 tsp ginger\", \"1/2 tsp salt\", \"1/2 tsp nutmeg\", \"over\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 81,
+    "total_tokens": 187,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 7.296660166233778
+}

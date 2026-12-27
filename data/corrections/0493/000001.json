@@ -1,0 +1,213 @@
+{
+  "id": "0493",
+  "title": "Bakery Icing",
+  "kind": "card",
+  "hint": "May share a card with Strawberry Cake. The upper-left annotation is unclear.",
+  "comment": "",
+  "segments": [
+    {
+      "id": "0493-01",
+      "kind": "note",
+      "box": [
+        0.01,
+        0.03,
+        0.18,
+        0.14
+      ],
+      "text": "[OZIE",
+      "flagged": true,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0493-02",
+      "kind": "title",
+      "box": [
+        0.19,
+        0.04,
+        0.59,
+        0.16
+      ],
+      "text": "Bakery Icing",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0493-03",
+      "kind": "ingredient",
+      "box": [
+        0.03,
+        0.19,
+        0.5,
+        0.1
+      ],
+      "text": "4 tbsp. flour",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0493-04",
+      "kind": "ingredient",
+      "box": [
+        0.04,
+        0.27,
+        0.47,
+        0.12
+      ],
+      "text": "1 cup milk",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0493-05",
+      "kind": "instruction",
+      "box": [
+        0.53,
+        0.16,
+        0.42,
+        0.26
+      ],
+      "text": "cook till pasty & lumpy",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0493-06",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.42,
+        0.98,
+        0.08
+      ],
+      "text": "Cool",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0493-07",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.52,
+        0.98,
+        0.08
+      ],
+      "text": "add",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0493-08",
+      "kind": "ingredient",
+      "box": [
+        0.03,
+        0.59,
+        0.41,
+        0.09
+      ],
+      "text": "1½ c sugar",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0493-09",
+      "kind": "ingredient",
+      "box": [
+        0.03,
+        0.68,
+        0.39,
+        0.07
+      ],
+      "text": "1 stick oleo",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0493-10",
+      "kind": "ingredient",
+      "box": [
+        0.03,
+        0.75,
+        0.39,
+        0.07
+      ],
+      "text": "1 c. Crisco",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0493-11",
+      "kind": "ingredient",
+      "box": [
+        0.03,
+        0.83,
+        0.45,
+        0.08
+      ],
+      "text": "1 tsp. vanilla",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0493-12",
+      "kind": "instruction",
+      "box": [
+        0.48,
+        0.74,
+        0.48,
+        0.22
+      ],
+      "text": "Beat till sugar taste is gone.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    }
+  ],
+  "revision": 1,
+  "approved": false,
+  "source": {
+    "file": "photos/IMG_0493.JPG",
+    "rotation_after_exif_ccw": 90,
+    "oriented_source_size": [
+      4032,
+      3024
+    ],
+    "size": [
+      2616,
+      2416
+    ],
+    "cleaned_to_oriented_source": [
+      [
+        1.107277998150112,
+        -0.014265147274339125,
+        858.3859304141237
+      ],
+      [
+        0.059673373865878857,
+        1.0031049525601399,
+        279.4954850760591
+      ],
+      [
+        2.973582076033991e-05,
+        -6.85817881060261e-06,
+        1.0215474609487019
+      ]
+    ],
+    "sha256": "d3f363c67e71ea98302cafe88ab9444402eff0673e437c475aec5d179ca19d0c",
+    "source_sha256": "c488d0167c85317e320509cb2c41038a786e1436f4b628c550faf69d064d2f54"
+  },
+  "reader": "Codex visual reading • pilot v1",
+  "split": "development",
+  "saved_at": 1798386009.581425
+}

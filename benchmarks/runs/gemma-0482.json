@@ -1,0 +1,51 @@
+{
+  "cache": "075807d701f7dfb8670c2ea6570f36349d10e81a312f90ea5aca410ed30707ed",
+  "id": "0482",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "0a08037fb4ffde24dff105cd7868677020db7b352d3dca483af2c280d4e2ba43",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798394149.0406091,
+  "stats": {
+    "start_available": 23188389888,
+    "min_available": 21168701440,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Salt rising Bread\", \"Peel & slice 2 med size potatoes, place on half gallon\", \"jar. Add 1 heaping Tablespoon flour 1 tablespoon sugar\", \"1 tablespoon Corn meal 1 teaspoon baking powder 1/2 tea-\", \"spoon soda 1 quart boiling water, put in a warm place\", \"until 1/2in foam forms on top\", \"Strain the liquid into a bowl add 1/2 teaspoon\", \"baking powder & 1/4 teaspoon soda & enough flour to make\", \"a thick Batter place in warm place until double\", \"in Bulk In a large pan put 12 Cups flour add 2 good\", \"Tablespoon shortening 2 tablespoon salt 2 tablespoon sugar\", \"on 1 qt boiling water, do not stir when the mixture is\", \"cool to lukewarm add the Batter & mix & knead\", \"well add flour as you knead. Shape into loaves & place\", \"in greased loaf pans, grease top of dough let rise in warm\", \"place until double bulk Bake at 350\\u0000 until brown remove\", \"from oven place on damp cloth & brush with melted\", \"Butter & put a damp cloth over the top\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 262,
+    "total_tokens": 368,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 18.54101675003767
+}

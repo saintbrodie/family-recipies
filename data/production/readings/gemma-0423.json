@@ -1,0 +1,51 @@
+{
+  "cache": "4f78465f6f0f70b68e712309f9ceb774f43f5eb01d01abee196751d6b2787333",
+  "id": "0423",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "59a34e78be9d2f8d57889fefcf3617592eb7e3f9e3c93a8ce8ac27601898ef45",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798395776.368961,
+  "stats": {
+    "start_available": 27455537152,
+    "min_available": 24911200256,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"German Chocolate Cake\", \"1 pkg German sweet Cooking Choc's\", \"2 cup boiling water\", \"1 cup butter\", \"2 cups sugar\", \"4 eggs yalks unbeaten\", \"1 tsp vanilla\", \"2 1/2 cups sifted cake flour\", \"1 tsp soda\", \"1/2 tsp salt - 1 Cup buttermilk\", \"4 eggs whites stiffly beaten\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 86,
+    "total_tokens": 192,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 7.696479792706668
+}

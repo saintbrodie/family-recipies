@@ -1,0 +1,255 @@
+{
+  "id": "0385",
+  "title": "Lasagne",
+  "kind": "print",
+  "hint": "Frigo booklet. Filling amounts are printed in two columns.",
+  "comment": "",
+  "segments": [
+    {
+      "id": "0385-01",
+      "kind": "title",
+      "box": [
+        0.14,
+        0.07,
+        0.37,
+        0.14
+      ],
+      "text": "Frigo Lasagne*",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0385-02",
+      "kind": "ingredient",
+      "box": [
+        0.15,
+        0.26,
+        0.46,
+        0.08
+      ],
+      "text": "SAUCE: Your favorite Tomato Pasta Sauce (quantity for 1 lb. Lasagna Noodles).",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0385-03",
+      "kind": "ingredient",
+      "box": [
+        0.15,
+        0.34,
+        0.31,
+        0.15
+      ],
+      "text": "FILLING: 2 15 oz. containers Frigo Part Skim or Low Fat - Low Salt Ricotta",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0385-04",
+      "kind": "ingredient",
+      "box": [
+        0.25,
+        0.49,
+        0.09,
+        0.04
+      ],
+      "text": "2 eggs",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0385-05",
+      "kind": "ingredient",
+      "box": [
+        0.25,
+        0.53,
+        0.15,
+        0.04
+      ],
+      "text": "1 TBL parsley",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0385-06",
+      "kind": "ingredient",
+      "box": [
+        0.47,
+        0.34,
+        0.2,
+        0.08
+      ],
+      "text": "½ cup Frigo Grated Parmesan Cheese",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0385-07",
+      "kind": "ingredient",
+      "box": [
+        0.47,
+        0.41,
+        0.12,
+        0.04
+      ],
+      "text": "1½ tsp. salt",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0385-08",
+      "kind": "ingredient",
+      "box": [
+        0.47,
+        0.45,
+        0.13,
+        0.04
+      ],
+      "text": "¼ tsp. pepper",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0385-09",
+      "kind": "instruction",
+      "box": [
+        0.15,
+        0.57,
+        0.47,
+        0.04
+      ],
+      "text": "Blend above ingredients to a smooth consistency.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0385-10",
+      "kind": "ingredient",
+      "box": [
+        0.15,
+        0.62,
+        0.37,
+        0.04
+      ],
+      "text": "CHEESE: 8 oz. Frigo Shredded Provolone",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0385-11",
+      "kind": "ingredient",
+      "box": [
+        0.25,
+        0.66,
+        0.47,
+        0.04
+      ],
+      "text": "8 oz. Frigo or Frigo Truly Lite Shredded Mozzarella Cheese",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0385-12",
+      "kind": "instruction",
+      "box": [
+        0.15,
+        0.7,
+        0.59,
+        0.07
+      ],
+      "text": "LASAGNE NOODLES: Follow directions on package for 1 lb. Spread a thin layer of the sauce in a 9 x 13 inch pan.",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0385-13",
+      "kind": "instruction",
+      "box": [
+        0.15,
+        0.73,
+        0.59,
+        0.14
+      ],
+      "text": "Arrange a layer of lasagne, a layer of ricotta filling, a layer of shredded mozzarella and shredded provolone, and another layer of sauce. Repeat this procedure until all the ingredients are used, ending with a layer of lasagne, sauce and grated parmesan cheese.",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0385-14",
+      "kind": "instruction",
+      "box": [
+        0.15,
+        0.86,
+        0.57,
+        0.08
+      ],
+      "text": "Bake in a preheated 375 degree oven for about 30 minutes. Serves 12. Serve with Grated Parmesan Cheese.",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0385-15",
+      "kind": "note",
+      "box": [
+        0.15,
+        0.94,
+        0.23,
+        0.04
+      ],
+      "text": "*This is a double recipe.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    }
+  ],
+  "revision": 6,
+  "approved": false,
+  "source": {
+    "file": "photos/IMG_0385.JPG",
+    "rotation_after_exif_ccw": 0,
+    "oriented_source_size": [
+      4032,
+      3024
+    ],
+    "size": [
+      3846,
+      2072
+    ],
+    "cleaned_to_oriented_source": [
+      [
+        1.014606776564764,
+        0,
+        0
+      ],
+      [
+        0.004574364138186774,
+        0.9843310366726301,
+        476.73829503181076
+      ],
+      [
+        7.2900938569217155e-06,
+        -5.260593623590187e-06,
+        0.9974521514190559
+      ]
+    ],
+    "sha256": "d7472a9f1d7b7ddab7d3c76a5490206e42dc924f701680ef0b211ec66676529a",
+    "source_sha256": "56b08021c18af0e62e2e66d230f024ce1f939ae808c75823fd8a22c25968e8fc"
+  },
+  "reader": "Codex visual reading • pilot v1",
+  "split": "development",
+  "saved_at": 1798390405.203168
+}

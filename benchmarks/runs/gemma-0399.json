@@ -1,0 +1,51 @@
+{
+  "cache": "efd912e6a906aea985f6fb8e6b6a736583f045c9bdb98af960dcf67070f5d6bb",
+  "id": "0399",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "cc09171822711d54feb0bf142e70735787f54e7d9f5a6d304eaf69bac86261e2",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798351047.3181949,
+  "stats": {
+    "start_available": 21736472576,
+    "min_available": 19575226368,
+    "start_swap": 21670592512,
+    "peak_swap": 21670592512
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Salt Risin Bread\", \"3 medium potatoes\", \"3 tablespoons Corn meal\", \"1 teaspoon sugar\", \"4 Cups boiling water\", \"4 flour\", \"2 Cup lukewarm milk\", \"1 Cup water - 1/3 teaspoon soda\", \"2 teaspoons salt\", \"2 tablespoon melted\", \"shortening.\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 93,
+    "completion_tokens": 69,
+    "total_tokens": 162,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 6.446827624924481
+}

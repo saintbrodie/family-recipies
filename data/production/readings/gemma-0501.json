@@ -1,0 +1,51 @@
+{
+  "cache": "c78483641b1ccb0532d74bed76ca1ce91a6598564a153bb8b0de5df11e0405ff",
+  "id": "0501",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "808a703f3670132d11db415f5636d5445ebe42548fe4d2cc23b474e196451f49",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396569.446576,
+  "stats": {
+    "start_available": 24573558784,
+    "min_available": 22607970304,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Bean Soup Dried\", \"Beans 2 cups\", \"2 Tbs oil\", \"1 large onion dice\", \"3 cloves garlic\", \"1 cup carrot diced\", \"1/2 cup celery diced\", \"6 cups water or stock\", \"sage Thyme\", \"marjoram Bayleaves [?]\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 68,
+    "total_tokens": 174,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 6.68561708368361
+}

@@ -1,0 +1,51 @@
+{
+  "cache": "7c36d2a1ac2cbbd1215066e78d0300a32d5bf1a938c179ed6eaa2e89d22867e0",
+  "id": "0551",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "638b38efcb19c9d7af1cc819e3d776c97d42f667e59ae327a4244446ed25810a",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396998.788503,
+  "stats": {
+    "start_available": 25162809344,
+    "min_available": 23101636608,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"or 9x9 pan. Arrange cherries on bottom, sprinkle\", \"with coconut & nuts cut bread in to 24 pieces\", \"place in pan. Sprinkle in pudding mix, sugar\", \"+ cinnamon. Drizzle with rest of butter\", \"cover; let rise in warm place until\", \"light or double in 3-4 hrs. Bake at 375\", \"for 25-30 mins. Let stand 60 sec.\", \"Turn out onto plate lined with wax\", \"paper.\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 113,
+    "total_tokens": 219,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 9.274320791475475
+}

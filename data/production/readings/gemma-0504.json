@@ -1,0 +1,51 @@
+{
+  "cache": "21225b18e8c9cb807075b1d3ee0f2c61d316979a6628ea751f4720375f228446",
+  "id": "0504",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "223e3a8e7c6eb9a79e5a387977d92aa50fda6d30f48995ce0106ce8823e10d1e",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396600.096426,
+  "stats": {
+    "start_available": 24653938688,
+    "min_available": 22590652416,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Fluffy Peanut Butter Pie\", \"(Makes one 9-inch pie)\", \"1 Chocolate Crunch Crust*\", \"1 (8-ounce) package cream cheese,\", \"softened\", \"1 (14-ounce) can Eagle\\u0000 Brand\", \"Sweetened Condensed Milk\", \"(NOT evaporated milk)\", \"3/4 cup peanut butter\", \"3 tablespoons ReaLemon\\u0000 Lemon\", \"Juice from Concentrate\", \"1 teaspoon vanilla extract\", \"1 cup (\\u001d 1/2 pint) whipping cream,\", \"whipped or 1 (4-ounce) container\", \"frozen non-dairy whipped\", \"topping, thawed\", \"1 to 2 teaspoons\", \"chocolate flavored\", \"syrup\", \"In large bowl, beat cheese until fluffy; beat in Eagle Brand and peanut\", \"butter until smooth. Stir in ReaLemon and vanilla. Fold in whipped\", \"cream. Turn into crust. Drizzle syrup over top of pie; gently swirl with spoon.\", \"Chill 4 hours or until set. Refrigerate leftovers.\", \"*Chocolate Crunch Crust: In heavy saucepan, over low heat, melt 1/3 cup\", \"margarine or butter and 1 (6-ounce) package semi-sweet chocolate chips. Remove\", \"from heat; gently stir in 2\\u001d 1/2 cups oven-toasted rice cereal until completely coated. Press\", \"into bottom and up side of greased 9-inch pie plate. Chill 30 minutes.\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 325,
+    "total_tokens": 431,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 22.054219290614128
+}

@@ -1,0 +1,252 @@
+{
+  "id": "0390",
+  "title": "IMG_0390",
+  "kind": "photo",
+  "hint": "The second reading includes different lines. Check for omissions. Confirm card boundaries, line types and both sides before approval.",
+  "comment": "",
+  "segments": [
+    {
+      "id": "0390-01",
+      "kind": "note",
+      "text": "Frigo Ricotta-Herb Salad Dressing",
+      "box": [
+        0.12293137792058408,
+        0.1644882726276109,
+        0.76157469976516,
+        0.0995641536813564
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": false
+    },
+    {
+      "id": "0390-02",
+      "kind": "note",
+      "text": "1 tablespoon milk",
+      "box": [
+        0.11627907346385397,
+        0.30620155125560355,
+        0.15116278330485028,
+        0.025193797217475056
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0390-03",
+      "kind": "note",
+      "text": "15 oz. Frigo Truly Lite Low Fat - Low Salt Ricotta Cheese",
+      "box": [
+        0.11627908022167587,
+        0.33134920596082984,
+        0.48982556660970045,
+        0.025239940673585926
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0390-04",
+      "kind": "note",
+      "text": "1 tsp. lemon juice",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": true
+    },
+    {
+      "id": "0390-05",
+      "kind": "note",
+      "text": "1 thin slice of onion",
+      "box": [
+        0.11482558275349708,
+        0.38359788372234316,
+        0.1656976730104477,
+        0.01951058201058198
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0390-06",
+      "kind": "note",
+      "text": "3 radishes, halved",
+      "box": [
+        0.11337209182061993,
+        0.4069767448721213,
+        0.15843023572649279,
+        0.0292005034350844
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0390-07",
+      "kind": "note",
+      "text": "2 tsp. dry Italian Salad Dressing Mix",
+      "box": [
+        0.11337209366979589,
+        0.430224867330283,
+        0.3139534904843285,
+        0.031084656084656048
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0390-08",
+      "kind": "note",
+      "text": "1 sprig parsley",
+      "box": [
+        0.11327127352255328,
+        0.45273105495157895,
+        0.1281086149669829,
+        0.032522385713284696
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0390-09",
+      "kind": "note",
+      "text": "1/4 tsp. salt",
+      "box": [
+        0.11317868173787132,
+        0.4830466068554232,
+        0.10067752050975012,
+        0.028092830900162014
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0390-10",
+      "kind": "note",
+      "text": "Put milk, Ricotta Cheese and lemon juice in blender.",
+      "box": [
+        0.1133721031616976,
+        0.5211640208020252,
+        0.45058138408358134,
+        0.0292235757938768
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": false
+    },
+    {
+      "id": "0390-11",
+      "kind": "note",
+      "text": "Blend until smooth. Add remaining ingredients to Ricotta",
+      "box": [
+        0.11191861449700544,
+        0.5465116281327801,
+        0.49127905709402897,
+        0.029215884587121432
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0390-12",
+      "kind": "note",
+      "text": "mixture in blender. Blend until vegetables are chopped. Chill.",
+      "box": [
+        0.11183141835117542,
+        0.5710195571451863,
+        0.5278329395112538,
+        0.03200304949725119
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0390-13",
+      "kind": "note",
+      "text": "Makes 1\u0017 cups.",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": true
+    }
+  ],
+  "revision": 0,
+  "approved": false,
+  "source": {
+    "file": "photos/IMG_0390.JPG",
+    "rotation_after_exif_ccw": 0,
+    "oriented_source_size": [
+      4032,
+      3024
+    ],
+    "size": [
+      4032,
+      3024
+    ],
+    "cleaned_to_oriented_source": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "sha256": "f33fd625860df4372beae7ef9fda3c950b63fd38f8f23ac8e3b7f4516a67e984",
+    "source_sha256": "b1076bcc28c275e4b5c681524df8d9843e1eaa43525035ad3f2b241e7d003f9d",
+    "orientation_candidates": [
+      [
+        321.9383181426929,
+        0
+      ],
+      [
+        65.6688469466798,
+        180
+      ],
+      [
+        0.0,
+        270
+      ],
+      [
+        0.0,
+        90
+      ]
+    ],
+    "uncertain_orientation": false,
+    "full_frame": true,
+    "derivatives": {
+      "archive/cleaned/0390.jpg": "f33fd625860df4372beae7ef9fda3c950b63fd38f8f23ac8e3b7f4516a67e984",
+      "cache/source/0390.jpg": "f9a032c02526c76a04654fff4d7b1726167246f7ad21971791b7dcea9d6f34cb",
+      "archive/previews/0390.jpg": "b97f56e99f2c67f9870ae97d543e3ccd2b969ca54e9366cf184c4493dd00d536",
+      "cache/ocr/0390.json": "bd43e4dd00c2ee841deceb31e04675f0b6e3279683c6dd7a2310e55db7bd28f8"
+    }
+  },
+  "reader": "Local draft · gemma with q4 and Apple Vision",
+  "split": "production"
+}

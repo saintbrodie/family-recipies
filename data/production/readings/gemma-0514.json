@@ -1,0 +1,51 @@
+{
+  "cache": "c62cf6a19489f0d1bd0c93dce5ba0e15fc8577305be6996b34bbdd32269530f6",
+  "id": "0514",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "247db45ac1906287b7e319b9f3f841667d4658ed105d75f45ebe094af54898b4",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396700.222665,
+  "stats": {
+    "start_available": 24668192768,
+    "min_available": 22684123136,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Hot Peppers (Dad's)\", \"(4pt) 8pt\", \"1/2 Cups of sugar (1 water\", \"pint oil juice\", \"qt. Vinegar (2 Cups)\", \"Salt to taste\", \"\", \"Bring above ingreds to a boil.\", \"Add Peppers, let come to boil\", \"again. Put in jars - put 1/2 tsp.\", \"oregano in bottom of jar & a\", \"piece of garlic Fill jar over\", \"half way up & repeat spices\", \"\", \"(1 roastu pan makes 8 pints\", \"dump complete am. into\", \"juice - Cut peppers in pieces\", \"& put in pot as much as it\", \"will hold just cook peppus\", \"through.)\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 155,
+    "total_tokens": 261,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 11.905460082925856
+}

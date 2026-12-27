@@ -1,0 +1,213 @@
+{
+  "id": "0494",
+  "title": "Strawberry Cake",
+  "kind": "card",
+  "hint": "An independent recipe, possibly paired with Bakery Icing.",
+  "comment": "",
+  "segments": [
+    {
+      "id": "0494-01",
+      "kind": "title",
+      "box": [
+        0.3,
+        0.02,
+        0.66,
+        0.17
+      ],
+      "text": "Strawberry Cake",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0494-02",
+      "kind": "instruction",
+      "box": [
+        0.02,
+        0.01,
+        0.28,
+        0.12
+      ],
+      "text": "350° 35-40 min",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0494-03",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.16,
+        0.98,
+        0.1
+      ],
+      "text": "1 white cake mix",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0494-04",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.26,
+        0.98,
+        0.14
+      ],
+      "text": "1 Strawberry jello (small box)",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0494-05",
+      "kind": "ingredient",
+      "box": [
+        0.05,
+        0.39,
+        0.53,
+        0.12
+      ],
+      "text": "2 tbsp. flour",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0494-06",
+      "kind": "ingredient",
+      "box": [
+        0.05,
+        0.5,
+        0.48,
+        0.1
+      ],
+      "text": "½ tsp. salt",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0494-07",
+      "kind": "ingredient",
+      "box": [
+        0.05,
+        0.6,
+        0.44,
+        0.09
+      ],
+      "text": "4 eggs",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0494-08",
+      "kind": "ingredient",
+      "box": [
+        0.05,
+        0.68,
+        0.54,
+        0.09
+      ],
+      "text": "½ cup water",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0494-09",
+      "kind": "instruction",
+      "box": [
+        0.61,
+        0.41,
+        0.37,
+        0.33
+      ],
+      "text": "grease & flour 2 9\" round pans or 9 x 13",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0494-10",
+      "kind": "instruction",
+      "box": [
+        0.33,
+        0.72,
+        0.44,
+        0.12
+      ],
+      "text": "mix then add",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0494-11",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.79,
+        0.98,
+        0.17
+      ],
+      "text": "10 oz frozen strawberries (thawed)",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0494-12",
+      "kind": "ingredient",
+      "box": [
+        0.08,
+        0.91,
+        0.68,
+        0.09
+      ],
+      "text": "¾ c. cooking oil",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    }
+  ],
+  "revision": 6,
+  "approved": false,
+  "source": {
+    "file": "photos/IMG_0494.JPG",
+    "rotation_after_exif_ccw": 90,
+    "oriented_source_size": [
+      4032,
+      3024
+    ],
+    "size": [
+      2605,
+      2311
+    ],
+    "cleaned_to_oriented_source": [
+      [
+        0.9556998273295686,
+        0.0139616653713913,
+        844.7012964431171
+      ],
+      [
+        -0.04822163091405146,
+        0.9576121338764183,
+        425.08795232793534
+      ],
+      [
+        -5.00117936749e-06,
+        -7.872087427135093e-06,
+        0.9917733409747095
+      ]
+    ],
+    "sha256": "2e921d61082b8217832b422e7d44f7cd6e7f556c02d200015b9392cf18ec47ee",
+    "source_sha256": "3af469a897d1f5df5e1aee7f69740bcb01eee0c0211c8221da8ae4ae39b21198"
+  },
+  "reader": "Codex visual reading • pilot v1",
+  "split": "development",
+  "saved_at": 1798386221.452621
+}

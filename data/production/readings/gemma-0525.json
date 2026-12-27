@@ -1,0 +1,51 @@
+{
+  "cache": "02c893e83ea4ab6340d93cbcf26b8f4bf9b18ae5b75131ce637c5c4c0807db5a",
+  "id": "0525",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "2e04a38f99290549bca845fc2b0e2cdc82801e1c65ea273105f4a9a047ee0223",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396810.055726,
+  "stats": {
+    "start_available": 23824662528,
+    "min_available": 21842313216,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"10 MINUTE GERMAN SWEET\", \"CHOCOLATE CREAM PIE\", \"1 package (4 oz.) BAKER'S\\u0010 GERMAN'S\\u0010 Sweet Chocolate\", \"\\u0010\\u0010 cup milk 2 tablespoons sugar (optional)\", \"1 package (3 oz.) cream cheese, softened\", \"3\\u0010\\u0010 cups or 1 container (8 oz.) BIRDS EYE\\u0010 COOL WHIP\\u0010\", \"Non-Dairy Whipped Topping, thawed\", \"1 baked 8-Inch graham cracker crumb crust, cooled\", \"Heat chocolate and 2 tablespoons of the milk in saucepan\", \"over low heat, stirring until chocolate is melted. Beat sugar\", \"into cream cheese; add remaining milk and chocolate mixture\", \"and beat until smooth. Fold chocolate mixture into whipped\", \"topping, blending until smooth. Spoon into crust. Freeze until\", \"firm, about 4 hours. Garnish with chocolate curls, if desired.\", \"Store any leftover pie in freezer.\", \"GERMAN SWEET CHOCOLATE CAKE\", \"1 pkg. (4 oz.) BAKER'S\\u0010 GERMAN'S\\u0010 Sweet Chocolate\", \"1\\u0010 cup boiling water 1 cup butter or margarine\", \"2 cups sugar 4 egg yolks 1 teaspoon vanilla\", \"2\\u0010 cups sifted all-purpose flour\\u0010\", \"1 teaspoon baking soda \\u0010\\u0010 teaspoon salt\", \"1 cup buttermilk 4 egg whites, stiffly beaten\", \"\\u0010Or 2\\u0010 cups sifted cake flour\", \"Melt chocolate in boiling water. Cream butter and sugar\", \"until fluffy. Add yolks, 1 at a time, beating well after each.\", \"Blend in vanilla and chocolate. Sift flour with soda and salt;\", \"add alternately with buttermilk to chocolate mixture, beating\", \"after each addition until smooth. Fold in beaten whites. Pour\", \"into three 9-inch layer pans, lined on bottoms with paper. Bake\", \"at 350\\u0010 for 30 to 35 minutes. Cool. Frost tops only.\", \"COCONUT-PECAN FROSTING\", \"Combine 1 cup evaporated milk, 1 cup sugar, 3 slightly beaten\", \"egg yolks, 1\\u0010 cup butter or margarine and 1 teaspoon vanilla.\", \"Cook and stir over medium heat until thickened, about 12 min-\", \"utes. Add 1\\u0010\\u0010 cups BAKER'S\\u0010 ANGEL FLAKE\\u0010 Coconut and\", \"1 cup chopped pecans. Cool until thick enough to spread, beat-\", \"ing occasionally. Makes 2\\u0010 cups.\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 650,
+    "total_tokens": 756,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 41.911668417043984
+}

@@ -1,0 +1,51 @@
+{
+  "cache": "8af28e586cd45dd7c317d23c9be6e381d2e6cfcfa98ede806b2e80cd235d5f0c",
+  "id": "0522",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "ce35afd46be04d513e967e71cf40f12edebd45fd9f36932b14374a54ccfdd941",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798394316.523957,
+  "stats": {
+    "start_available": 24895553536,
+    "min_available": 22869950464,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Broccoli Soup\", \"Saute\", \"2 tablespoon Oil\", \"3/4 Cup Chopped onions\", \"1/2 cup shredded carrots\", \"add\", \"6 cups water\", \"4 bouillon cubes or 6 cups chicken broth\", \"boil 10-15 mins if bouillon is used\", \"add:\", \"4 Cups cooked & drained noodles\", \"2 10oz Pky chopped broccoli\", \"1 tsp salt\", \"Bring to a slow. Add 1/2 teaspoon\", \"garlic salt. Before serving add\", \"1tb. velvetta cheese & 1 cups milk,\", \"Cook until cheese melts.\", \"Do not boil.\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 144,
+    "total_tokens": 250,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 11.253091582097113
+}

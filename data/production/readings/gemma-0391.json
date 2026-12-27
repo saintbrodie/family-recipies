@@ -1,0 +1,51 @@
+{
+  "cache": "70a4e6d6f6c1fc41ec955192c530f9c53fb545ff9515bdd3fd61a89c255a7a23",
+  "id": "0391",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "30c2bcf6b05a01c369ed859c81ca72230e5c737d8e72ae6978c71f5e574e86c0",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798394677.801343,
+  "stats": {
+    "start_available": 23269998592,
+    "min_available": 21492989952,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"FILLING: 2 15 oz. containers of Frigo Part Skim Ricotta Cheese\", \"6 eggs\", \"1 cup granulated sugar\", \"2 tsp. vanilla\", \"1/4 cup reconstituted lemon juice\", \"CRUST: 12 double graham crackers\", \"1/4 cup sugar\", \"1/4 cup butter\", \"Mix and press into a 9 x 13 inch pan\", \"Beat together Ricotta and eggs. Add sugar, lemon juice, vanilla, and\", \"beat well.\", \"Pour mixture into crust and bake at 300 degrees for approximately one\", \"hour. Edges should be slightly brown and filling should be firm. Remove\", \"from oven and let cool for ten minutes.\", \"TOPPING: 1 1/2 cup sour cream 3 TBL sugar\", \"Blend topping ingredients together, spread over cake and return to oven\", \"and bake for ten more minutes. Remove from oven and let cool. Garnish\", \"with fruit pie filling or with fresh fruit. Serves 12.\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 225,
+    "total_tokens": 331,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 15.810567666776478
+}

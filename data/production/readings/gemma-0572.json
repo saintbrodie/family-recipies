@@ -1,0 +1,51 @@
+{
+  "cache": "49e4cc2b93fca29c67385bbb2d1d37a494da5df88e517b298a5dd74c750c6586",
+  "id": "0572",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "d90a8c7fba752a42a48f9e0ced6b1a170e4b99a534a0954ae5b03e48f38398ba",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798397165.2304971,
+  "stats": {
+    "start_available": 24981667840,
+    "min_available": 22960193536,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"French Fried Chicken\", \"About 2 1/2 Pounds of chicken\", \"2 eggs beaten 1/2 cup milk\", \"2 cups flour\", \"salt + pepper\", \"fine dry bread crumbs\", \"mix eggs with milk. Add salt\", \"+ pepper to flour then roll\", \"chicken in flour, then egg mixture\", \"then crumbs, covering real good\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 81,
+    "total_tokens": 187,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 7.3438222501426935
+}

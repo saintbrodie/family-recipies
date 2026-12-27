@@ -1,0 +1,51 @@
+{
+  "cache": "320ce8d0a7045cd253e07c4f0585d35c305f1b515e240bf726ac177159240bf3",
+  "id": "0645",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "d436bdcf8c307b3a8c60cc2fd74df528c4691f4ceb169c743414c6123bb03b59",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798397699.803382,
+  "stats": {
+    "start_available": 24920899584,
+    "min_available": 22974070784,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Marinated Cheese\", \"1 16 oz package block mozzarella cheese\", \"2 cups Olive Oil\", \"1 med red or green pepper, cut in strips\", \"1/4 cup Wine vinegar\", \"1 tablespoon crushed red pepper\", \"1 Tablespoon dried Oregano-crushed\", \"1 Tablespoon green peppercorns crushed\", \"1 Teaspoon dried thyme crushed\", \"2 Cloves Garlic - Halved. Cut the\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 95,
+    "total_tokens": 201,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 8.17958483286202
+}

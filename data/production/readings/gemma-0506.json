@@ -1,0 +1,51 @@
+{
+  "cache": "6225ad6a92154061219a5054a5fc8b978c794a354c47cb907e7f8abb54d73c9c",
+  "id": "0506",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "9b9064f1119575b62405e045ce54a522336ade0e3737033706ed1533944af753",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396615.269142,
+  "stats": {
+    "start_available": 24649072640,
+    "min_available": 22571892736,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"1 head cabbage cut up\", \"1 or 2 large Onions\", \"1/2 stalk of Cauliflower or 1 pk frozen\", \"Broccoli frozen\", \"1 large green pepper\", \"3 stalks of celery\", \"1 Congran beans\", \"3 tablespoons of Beef bouillon or cubes\", \"optional - 1 T Seasonings\", \"1 T Garlic salt\", \"1 jar of tomato juice or can whole tomto\", \"or 2 ripe tomatoes\", \"cook until done\", \"salt & pepper as desired\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 112,
+    "total_tokens": 218,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 9.228897791355848
+}

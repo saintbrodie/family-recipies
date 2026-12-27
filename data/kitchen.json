@@ -1,0 +1,139 @@
+{
+  "reference": "da52258f98aed4b5",
+  "title": "The Fairmont kitchen",
+  "subtitle": "Recipes from an Appalachian and Italian family in and around Fairmont, West Virginia",
+  "introduction": "One sheet gives us a date, two recipes and three names. Dorothy Preston appears at the top beside February 15, 1977. Turn the page and the writer settles the matter of credit in two short lines. The Sloppy Joes belong to Cristy and the cake to Rose Ann. That distinction is worth keeping whenever a recipe travels from one hand to another.",
+  "context": "In Fairmont, even a lunch packed for work has a place in food history. The West Virginia Encyclopedia credits former miner Giuseppe “Joseph” Argiro of Country Club Bakery with putting the pepperoni and bread his coworkers ate together in a roll in 1927. The family papers tell their own, smaller stories of adaptation. Three salt-rising breads sit alongside a cheese company’s lasagne and an icing that calls for both oleo and Crisco.",
+  "sources": ["fairmont","bread","fats"],
+  "recipes": [
+    {
+      "id":"sloppy-joes","groups":["0518:1-12"],"category":"Main dishes","title":"Cristy’s Sloppy Joes","credit":"Cristy · credited on the reverse","yield":"Full batch · 6 lb of beef",
+      "story":"A six-pound batch sounds like a crowd, but look at how neatly the quantities divide by three. For a smaller pot, use 2 lb beef, 3 onions, 2 celery stalks, one bottle of ketchup and one can of soup. Keep the same seasoning to taste.",
+      "ingredients":[["0518-03","6","lb","ground beef"],["0518-04","9","","medium onions, chopped"],["0518-05","6","stalks","celery, sliced ⅛ inch thick"],["0518-06","42","oz","ketchup by weight, about three 14 oz bottles","bottle"],["0518-07","3","cans","condensed tomato soup, about 10¾ oz each","can"],["0518-08","","","Salt and pepper to taste"]],
+      "steps":[["0518-09","Heat the oven to 375°F. Brown the beef and onions in batches, cooking the ground beef to 160°F."],["0518-10","Cook the celery in water until tender, then drain."],["0518-11","Combine the beef, onions, celery, ketchup and undiluted tomato soup. Season with salt and pepper."],["0518-12","Transfer to a large baking dish or divide between pans. Bake for 1 hour, checking that the center reaches 165°F."]],
+      "notes":{"bottle":["Estimate","The sheet says “reg size.” A 1957 school-lunch recipe with beef, celery, ketchup and tomato soup specifies a 14 oz bottle. Three would weigh 42 oz in all.","ketchup"],"can":["Estimate","A 10¾ oz can is one current size for condensed tomato soup. The sheet gives the count only.","soup"]},"sources":["safety"]
+    },
+    {
+      "id":"meatballs","groups":["0495:1-17"],"category":"Main dishes","title":"Incredible Meatballs","credit":"Durkee RedHot advertisement","yield":"50–60 small meatballs",
+      "story":"The ad puts the hot sauce in twice. A half teaspoon seasons the beef, then a much larger spoonful goes into the glaze. The little ¾-inch meatballs explain the surprisingly generous yield.",
+      "ingredients":[["0495-03","1","lb","ground beef"],["0495-04","1","","egg"],["0495-05","3","tbsp","dry breadcrumbs"],["0495-06","½","tsp","garlic salt"],["0495-07","½","tsp","RedHot sauce for the beef"],["0495-08","1","tbsp","butter or margarine"],["0495-09","1","tbsp","cornstarch"],["0495-10","½","cup","water"],["0495-11","2","tbsp","ketchup"],["0495-12","1½","tbsp","RedHot sauce for the glaze, or more to taste"]],
+      "steps":[["0495-13","Heat the oven to 375°F. Mix the first five ingredients and shape into ¾-inch balls. Bake about 15 minutes, until the centers reach 160°F."],["0495-14","Melt the butter in a saucepan. Stir in the cornstarch, then the water, ketchup and remaining hot sauce. Simmer until thickened."],["0495-15","Add the meatballs and heat through."]],
+      "notes":{"catsup":["Pantry note","The clipping’s “catsup” is ketchup. The two amounts of hot sauce stay separate."]},"sources":["safety"]
+    },
+    {
+      "id":"rice-beans","groups":["0484:1-19"],"category":"Main dishes","title":"Red Beans and Rice with Turkey Sausage",
+      "story":"The last word on the card is simply “serve.” The extra hot sauce and rings of red onion are waiting at the end of the ingredient list, a good clue to how to finish the bowl.",
+      "ingredients":[["0484-02","","","Vegetable cooking spray"],["0484-03","½","cup","chopped onion"],["0484-04","½","cup","chopped celery"],["0484-05","½","cup","chopped green bell pepper"],["0484-06","2","cloves","garlic, minced"],["0484-07","2","cans","red beans, 15 oz each, drained"],["0484-08","½","lb","fully cooked turkey sausage, cut into ¼-inch slices","sausage"],["0484-09","8","oz","tomato sauce"],["0484-10","1","tsp","Worcestershire sauce"],["0484-11","¼","tsp","ground red pepper"],["0484-12","¼","tsp","hot pepper sauce"],["0484-13","3","cups","hot cooked rice"],["0484-14 0484-15","","","Extra hot sauce and sliced red onion rings"]],
+      "steps":[["0484-16 0484-17","Coat a Dutch oven with cooking spray. Heat over medium-high heat and cook the onion, celery, bell pepper and garlic for 2–3 minutes."],["0484-18 0484-19","Stir in the beans, sausage, tomato sauce, Worcestershire and both peppers. Reduce the heat and simmer for 15 minutes."],["0484-13 0484-14 0484-15","Spoon over the rice and offer the extra sauce and onion rings at the table.","finish"]],
+      "notes":{"sausage":["Kitchen choice","Use fully cooked sausage for the short simmer. The card doesn’t say which type."],"finish":["Serving suggestion","The garnish and rice appear in the ingredients only."]}
+    },
+    {
+      "id":"chicken-herb","groups":["0485:1-9"],"category":"Main dishes","title":"Chicken and Herb Stuffing","credit":"First version on the sheet","yield":"One 9 × 13-inch dish",
+      "story":"A line as short as “1 can milk” turns the empty soup can into a measuring cup. This first version uses two flavors of soup and moistens the stuffing with broth and butter.",
+      "ingredients":[["0485-01","4","","boneless, skinless chicken breast portions, roughly 1¾ lb total","chicken"],["0485-03","1","soup can","milk","milk"],["0485-04","1","can","condensed cream of chicken soup, about 10½ oz","chicken"],["0485-05","1","can","condensed cream of celery soup, about 10½ oz","chicken"],["0485-06","8","oz","dry herb stuffing mix"],["0485-07","1½","cups","broth"],["0485-08","4","tbsp","butter, melted"]],
+      "steps":[["0485-01 0485-02 0485-09","Heat the oven to 350°F. Arrange the chicken in a single layer in a 9 × 13-inch baking dish.","order"],["0485-03 0485-04 0485-05 0485-06 0485-07 0485-08","Whisk the soups with the milk and spoon over the chicken. Sprinkle on the stuffing and drizzle with broth and butter.","order"],["0485-09","Bake for about 45 minutes. Check both the thickest piece of chicken and the center of the stuffing for 165°F. Continue baking if needed."]],
+      "notes":{"chicken":["Estimate","The neighboring version lists four breasts. Campbell’s similar bake suggests a total weight near 1¾ lb and a 10½ oz condensed soup can.","chicken"],"milk":["Interpretation","Measure milk in one empty soup can. The sheet leaves the type of milk open."],"order":["Reconstruction","The first version mostly lists ingredients. The second describes chicken on the bottom and stuffing on top."]},"sources":["safety"]
+    },
+    {
+      "id":"chicken-stove-top","groups":["0485:10-16"],"category":"Main dishes","title":"Chicken with Stove Top Stuffing","credit":"Second version on the sheet",
+      "story":"On the very same page, the cook switches to two cans of chicken soup and lets the stuffing box supply some of the directions. The oven settings also differ sharply.",
+      "ingredients":[["0485-10","4","","chicken breasts, preferably boneless and evenly thick"],["0485-11","2","cans","condensed cream of chicken soup, about 10½ oz each","soup"],["0485-14","1","soup can","water","water"],["0485-12 0485-15","2","packages","Stove Top stuffing, plus ingredients called for on the boxes"]],
+      "steps":[["0485-13 0485-14","Place the chicken in a baking dish. Mix the soup with one can of water and pour over the chicken.","water"],["0485-15","Prepare the stuffing according to the packages and spread over the soup."],["0485-16","Bake at 400°F. Start checking at 30 minutes and continue until the chicken and the center of the stuffing both reach 165°F.","oven"]],
+      "notes":{"soup":["Estimate","A common modern condensed soup can holds 10½ oz.","chicken"],"water":["Interpretation","The line runs into the stuffing directions. Here the can of water thins the soup. Use the box directions separately for the stuffing."],"oven":["Modern adaptation","The sheet reads “475 30 mins.” A comparable Campbell’s chicken and stuffing bake uses 400°F. This version uses that gentler oven and a thermometer. Timing will vary with thickness.","chicken"]},"sources":["safety"]
+    },
+    {
+      "id":"gorgonzola","groups":["0384:1-8"],"category":"Pasta","title":"Spinach Pasta with Gorgonzola Sauce","credit":"Frigo recipe booklet","yield":"Serves 6",
+      "story":"Frigo gives the cook a choice between Gorgonzola and its own blue cheese. The sauce comes together in the same skillet that dresses the noodles, so have the pasta ready before the cream goes in.",
+      "ingredients":[["0384-02","4","oz","crumbled Gorgonzola or blue cheese"],["0384-03","½","cup","whole milk"],["0384-04","3","tbsp","butter"],["0384-05","⅓","cup","whipping cream"],["0384-06","1","lb","spinach pasta, fettuccine or spaghetti, cooked al dente"],["0384-07","⅓","cup","grated Parmesan"]],
+      "steps":[["0384-08","Stir the blue cheese, milk and butter in a large skillet over low heat until smooth."],["0384-08","Add the cream and stir until hot and blended. Toss in the pasta and Parmesan until evenly coated. Serve immediately."]]
+    },
+    {
+      "id":"lasagne","groups":["0385:1-15"],"category":"Pasta","title":"Four-Cheese Lasagne","credit":"Frigo recipe booklet","yield":"Serves 12 · one 9 × 13-inch pan",
+      "story":"The little asterisk does important work. Frigo describes the printed quantities as a double recipe. The cook gets to choose the tomato sauce, a detail that leaves room for a family recipe of its own.",
+      "ingredients":[["0385-02","","","Favorite tomato pasta sauce, enough for 1 lb of noodles"],["0385-03","30","oz","part-skim or low-fat, low-salt ricotta"],["0385-04","2","","eggs"],["0385-05","1","tbsp","parsley"],["0385-06 0385-13","½","cup","grated Parmesan, plus more for topping and serving"],["0385-07","1½","tsp","salt"],["0385-08","¼","tsp","pepper"],["0385-10","8","oz","shredded provolone"],["0385-11","8","oz","shredded mozzarella"],["0385-12","1","lb","lasagna noodles"]],
+      "steps":[["0385-09 0385-12 0385-14","Heat the oven to 375°F. Prepare the noodles according to the package. Mix the ricotta, eggs, parsley, ½ cup Parmesan, salt and pepper until smooth."],["0385-12 0385-13","Spread a little sauce in a 9 × 13-inch pan. Layer noodles, filling, mozzarella, provolone and sauce. Repeat, finishing with noodles, sauce and Parmesan."],["0385-14","Bake about 30 minutes, until the center reaches 165°F. Serve with Parmesan."]],"sources":["safety"]
+    },
+    {
+      "id":"cheese-ball","groups":["0382:1-8"],"category":"Starters and sides","title":"Pineapple and Walnut Cheese Ball","related":["0609"],
+      "story":"The first card stops at “refrigerate.” Another photo has the same six ingredients in the same order and carries the thought to the end. Save half the walnuts for the outside.",
+      "ingredients":[["0382-02","16","oz","cream cheese, two 8 oz blocks"],["0382-03","2","cups","crushed walnuts, divided"],["0382-04","4","oz","crushed pineapple, well drained"],["0382-05","1","tbsp","seasoned salt"],["0382-06","¼","cup","minced green bell pepper"],["0382-07","2","tbsp","grated onion"]],
+      "steps":[["0382-08","Set aside 1 cup of walnuts. Mix the rest with the cream cheese, drained pineapple, seasoned salt, pepper and onion."],["0382-08 0609-01","Refrigerate overnight. Shape into balls and roll in the reserved walnuts.","finish"]],
+      "notes":{"finish":["Companion card","The overnight rest, shaping and walnut coating come from photo 0609. That card still awaits review."]}
+    },
+    {
+      "id":"broccoli-soup","groups":["0521:1-15","0522:1-17"],"category":"Starters and sides","title":"Broccoli, Noodle and Cheese Soup",
+      "story":"One copy ends mid-sentence at “Cook until cheese.” The other supplies the missing verb and a warning that deserves its own line. Melt the cheese slowly and keep the soup below a boil.",
+      "ingredients":[["0522-03","2","tbsp","oil"],["0522-04","¾","cup","chopped onion"],["0522-05","½","cup","shredded carrots"],["0522-07 0522-08","6","cups","chicken broth, or 6 cups water with 6 bouillon cubes"],["0522-11","4","cups","cooked, drained noodles"],["0522-12","20","oz","chopped broccoli, two 10 oz packages"],["0522-13","1","tsp","salt"],["0522-14","½","tsp","garlic salt"],["0522-15","1","lb","Velveeta, cut into cubes"],["0522-15","6","cups","milk"]],
+      "steps":[["0522-02 0522-03 0522-04 0522-05","Sauté the onion and carrots in the oil in a large soup pot."],["0522-07 0522-08 0522-09","Add the broth, or use water and bouillon. If using bouillon, boil for 10–15 minutes."],["0521-13 0522-11 0522-12 0522-13 0522-14","Add the noodles, broccoli and salt. Bring to a gentle boil, stir in garlic salt and cook until the broccoli is tender."],["0522-15 0522-16 0522-17","Lower the heat. Add the cheese and milk just before serving and stir slowly until the cheese melts. Do not boil."]]
+    },
+    {
+      "id":"sweet-potato","groups":["0535:1-11"],"category":"Starters and sides","title":"Krista’s Sweet Potato Bake","credit":"Krista · named on the card","yield":"One 1½-quart casserole",
+      "story":"The butter is written as two amounts on the same line. The first goes into the potatoes. The extra three tablespoons belong with the nuts and flour on top.",
+      "ingredients":[["0535-04","3","cups","cooked, mashed sweet potatoes"],["0535-05","1","cup","granulated sugar"],["0535-06","⅓","cup","melted butter, plus 3 tbsp for the topping"],["0535-07","2","","eggs"],["0535-08","1","tsp","vanilla extract"],["0535-09","1","tsp","ground cinnamon"],["0535-10","¼","tsp","ground nutmeg"],["0535-11","¼","cup","heavy cream, half-and-half or whole milk"],["0536-01","1","cup","brown sugar for the topping","sugar"],["0536-02","1","cup","chopped pecans or walnuts"],["0536-03","⅓","cup","all-purpose flour"]],
+      "steps":[["0536-04 0536-05 0536-06 0536-07","Heat the oven to 325°F. Beat the potatoes with granulated sugar, spices, ⅓ cup butter, eggs and vanilla until smooth. Beat in the cream. Spoon into a greased 1½-quart casserole."],["0536-01 0536-09","Use a fork to mix the brown sugar, flour, nuts and remaining 3 tbsp butter. Sprinkle over the potatoes.","sugar"],["0536-08","Bake for 25–30 minutes, continuing as needed until the center reaches 165°F."]],
+      "notes":{"sugar":["Interpretation","The card lists brown sugar beside the nuts and flour but leaves it out of the last sentence. Illinois Extension uses all three in a similar topping.","topping"]},"sources":["safety"]
+    },
+    {
+      "id":"bakeless-rose","groups":["0518:13-22"],"category":"Desserts","title":"Rose Ann’s Bakeless Cake","credit":"Rose Ann · credited on the reverse","yield":"One small square baking dish, according to the writer",
+      "story":"“Bakeless” still means a few minutes at the stove. The warm pineapple filling softens the wafers overnight. The writer even remembers the dish, a little square one made of glass.",
+      "ingredients":[["0518-14","20","oz","canned crushed pineapple with its juice","can"],["0518-15","1","lb","vanilla wafers"],["0518-16","1","cup","sugar"],["0518-17","½","cup","butter, softened"],["0518-18","1","tbsp","cream or milk"],["0518-19","1","cup","nuts"],["0518-20","½","tsp","vanilla extract"],["0518-21","1","","egg, slightly beaten"],["0519-04","","","Whipped cream to serve"]],
+      "steps":[["0518-22 0519-01","Cream the butter and sugar. Stir in the egg, cream and undrained pineapple. Bring to a boil in a saucepan, stirring. Remove from the heat and stir in the nuts and vanilla."],["0519-02 0519-03","Cover the bottom of a dish with wafers. Spread on just enough filling to cover. Repeat and finish with wafers on top."],["0519-03 0519-04","Refrigerate overnight and serve with whipped cream."]],
+      "notes":{"can":["Modern equivalent","A No. 2 can corresponds to about 20 oz. Keep the pineapple juice.","pineapple"]}
+    },
+    {
+      "id":"bakeless-1974","groups":["0607:1-8"],"category":"Desserts","title":"Bakeless Cake, February 1974","credit":"Tentative pairing · February 14, 1974 on Part I","related":["0600"],"status":"provisional",
+      "story":"Seven photographs separate a red-ink card marked I from the one marked II. The titles match, and the ingredients turn up in the directions. This copy calls for half as many nuts and twice as much cream as Rose Ann’s. The writer of Part I has an opinion about the butter, too. “Real butter is best.”",
+      "ingredients":[["0600-02","1","lb","vanilla wafers","pair"],["0600-03","20","oz","canned crushed pineapple with juice","can"],["0600-04","½","cup","butter, softened","pair"],["0600-05","1","cup","sugar","pair"],["0600-06","½","cup","pecans or English walnuts","pair"],["0600-07","1","","egg, lightly beaten","pair"],["0600-08","2","tbsp","cream","pair"],["0600-09","½","tsp","vanilla extract","pair"],["0607-08 0608-01","","","Whipped cream, optional"]],
+      "steps":[["0607-02 0607-03 0607-04","Cream the butter and sugar. Add the egg, cream and pineapple. Bring to a boil, stirring. Remove from the heat and stir in nuts and vanilla."],["0607-05 0607-06","Arrange wafers in a baking dish, spreading filling over each layer."],["0607-07 0607-08 0608-01","Refrigerate overnight. Serve with whipped cream if desired."]],
+      "notes":{"pair":["Provisional reading","All ingredient quantities come from photo 0600. The pairing and the red-ink ingredient list await human review. The quantities have been kept separate from Rose Ann’s copy."],"can":["Modern equivalent","The apparent No. 2 can on Part I is about 20 oz. The handwritten reminder to keep the juice sits above the word “drain.”","pineapple"]}
+    },
+    {
+      "id":"icing","groups":["0493:1-12"],"category":"Desserts","title":"Bakery Icing","credit":"“OZIE” appears above the title",
+      "story":"This icing starts on the stove with flour and milk. The last instruction tells the cook when to stop beating by taste. It’s a detail worth bringing along with the measurements.",
+      "ingredients":[["0493-03","¼","cup","flour"],["0493-04","1","cup","milk"],["0493-08","1½","cups","sugar"],["0493-09","½","cup","stick margarine, softened (8 tbsp)","oleo"],["0493-10","1","cup","solid vegetable shortening","crisco"],["0493-11","1","tsp","vanilla extract"]],
+      "steps":[["0493-03 0493-04 0493-05 0493-06","Whisk the flour into the milk. Cook, stirring, until it forms a thick paste. Let it cool completely."],["0493-07 0493-08 0493-09 0493-10 0493-11 0493-12","Beat in the sugar, margarine, shortening and vanilla. Keep beating until the sugar no longer tastes grainy.","texture"]],
+      "notes":{"oleo":["Pantry note","Oleo is short for oleomargarine. Use one US stick of margarine here. Butter would change the flavor.","fats"],"crisco":["Pantry note","Crisco means solid vegetable shortening here. The recipe uses both fats.","fats"],"texture":["Interpretation","The card says to beat until the sugar taste is gone. A smooth texture is a practical cue."]}
+    },
+    {
+      "id":"strawberry","groups":["0494:1-12"],"category":"Desserts","title":"Strawberry Cake","yield":"Two 9-inch rounds or one 9 × 13-inch cake",
+      "story":"Strawberries go into this cake twice, once as dry gelatin and again as thawed fruit. The handwritten mix-ins supply the liquid, eggs and oil.",
+      "ingredients":[["0494-03","1","box","white cake mix, about 15¼ oz","boxes"],["0494-04","1","box","strawberry gelatin powder, about 3 oz","boxes"],["0494-05","2","tbsp","flour"],["0494-06","½","tsp","salt"],["0494-07","4","","eggs"],["0494-08","½","cup","water"],["0494-11","10","oz","frozen strawberries, thawed"],["0494-12","¾","cup","vegetable oil"]],
+      "steps":[["0494-02 0494-09","Heat the oven to 350°F. Grease and flour two 9-inch round pans or one 9 × 13-inch pan."],["0494-03 0494-04 0494-05 0494-06 0494-07 0494-08 0494-10 0494-11 0494-12","Combine the dry mixes, flour, salt, eggs and water. Mix in the strawberries and oil, then pour into the prepared pans."],["0494-02","Bake for 35–40 minutes, checking the thinner layers earlier. A tester inserted in the center should come out clean."]],
+      "notes":{"boxes":["Estimate","The card gives only “1 white cake mix” and “small box.” A similar strawberry cake published by the University of Georgia uses these package sizes. Check the net weights.","strawberry"]}
+    },
+    {
+      "id":"fruitcake","groups":["0397:1-14"],"category":"Desserts","title":"Christmas Fruitcake","yield":"One 9 × 5 × 3-inch loaf",
+      "story":"Three cups of nuts, a pound of dates and only ¾ cup of flour. Coating the fruit with the flour mixture before the eggs go in is a small but important part of this very full loaf.",
+      "ingredients":[["0397-02","3","cups","coarsely chopped nuts, such as walnuts, hazelnuts or pecans"],["0397-03","1","lb","pitted dates, chopped"],["0397-04","1","cup","halved maraschino cherries"],["0397-05","¾","cup","all-purpose flour"],["0397-06","¾","cup","sugar"],["0397-07","½","tsp","baking powder"],["0397-08","½","tsp","salt"],["0397-09","3","","eggs"],["0397-10","1","tsp","vanilla extract"]],
+      "steps":[["0398-04 0398-05","Heat the oven to 300°F. Grease a 9 × 5 × 3-inch loaf pan and line with baking parchment.","paper"],["0397-11 0397-12 0397-13","Combine the nuts, dates and cherries. Separately stir together flour, sugar, baking powder and salt. Toss with the fruit and nuts until coated."],["0397-14 0398-03","Beat the eggs until foamy. Stir in vanilla and fold into the fruit mixture, mixing thoroughly."],["0398-04 0398-05 0398-06","Transfer to the pan and bake for 1 hour 45 minutes. Cool in the pan for 10 minutes, then turn out onto a rack."]],
+      "notes":{"paper":["Modern adaptation","The card specifies waxed paper. Use oven-safe parchment to line the pan."]}
+    },
+    {
+      "id":"pecan-pie","groups":["0496:1-18"],"category":"Desserts","title":"Classic Pecan Pie and Two Variations","credit":"Karo advertisement · 1986","yield":"One 9-inch pie",
+      "story":"The chocolate variation takes just one line on the clipping. The pumpkin version takes two layers and runs right into the torn edge. Karo still publishes a close relative of that pie.",
+      "ingredients":[["0496-04","3","","eggs, lightly beaten"],["0496-05","1","cup","light or dark corn syrup"],["0496-06","1","cup","sugar"],["0496-07","2","tbsp","melted margarine"],["0496-08","1","tsp","vanilla extract"],["0496-09","1½","cups","pecan halves"],["0496-10","1","","unbaked 9-inch pie shell"]],
+      "steps":[["0496-11 0496-12","Heat the oven to 350°F. Stir together the eggs, syrup, sugar, margarine and vanilla. Add the pecans and pour into the shell."],["0496-12","Bake for 50–60 minutes, until a knife halfway between the center and edge comes out clean. Cool."]],
+      "variations":[["0496-13","Chocolate pecan","Reduce the sugar to ⅓ cup and blend in 4 oz melted semisweet chocolate. Otherwise follow the classic recipe."],["0496-14 0496-15 0496-16 0496-17","Pumpkin pecan","Use a fresh unbaked 9-inch shell. Mix 1 egg, 1 cup canned pumpkin, ⅓ cup sugar, ½ tsp cinnamon, ¼ tsp ginger and ⅛ tsp cloves. Spread in the shell. Mix 2 eggs with ⅔ cup each corn syrup and sugar, 2 tbsp melted margarine and ½ tsp vanilla. Add an estimated 1 cup chopped pecans. Spoon over the pumpkin. Bake at 350°F for about 60 minutes, checking for set edges.","pecans"]],
+      "notes":{"pecans":["Estimate","The torn line leaves only “1” before “pecans.” Karo’s other version uses 1 cup chopped pecans with the same amounts of syrup and sugar. Its egg count differs, so the printed egg quantities stand. The last baking cue is partly missing.","pecans"]}
+    },
+    {
+      "id":"bread-three-potatoes","groups":["0399:1-11"],"category":"Bread traditions","title":"Salt Risin’ Bread with Three Potatoes","status":"historical",
+      "story":"The title drops the final g. The writer gives the soda down to an eighth of a teaspoon, yet flour gets a single word and no amount. That contrast tells us something about what the cook expected a reader to know.",
+      "ingredients":[["0399-02","3","","medium potatoes"],["0399-03","3","tbsp","cornmeal"],["0399-04","1","tsp","sugar"],["0399-05","4","cups","boiling water"],["0399-06","","","Flour, amount unspecified"],["0399-07","2","cups","lukewarm milk"],["0399-08","1","cup","water"],["0399-09","⅛","tsp","baking soda"],["0399-10","2","tsp","salt"],["0399-11","2","tbsp","melted shortening"]],
+      "steps":[],"notes":{"gaps":["Open question","The directions mention salt twice and leave the extra cup of water unassigned. The baking time is missing."]},"sources":["bread"]
+    },
+    {
+      "id":"bread-two-potatoes","groups":["0482:1-13"],"category":"Bread traditions","title":"Salt-Rising Bread with Two Potatoes","status":"historical",
+      "story":"One sheet holds two different approaches to the same bread. This one calls for “2 good tablespoon” of shortening. That generous measure has a character all its own.",
+      "ingredients":[["0482-02","2","","medium potatoes"],["0482-03","1","heaping tbsp","flour"],["0482-03","1","tbsp","sugar"],["0482-03","1","tbsp","cornmeal"],["0482-03","1","tsp","baking powder"],["0482-04","½","tsp","baking soda"],["0482-04","1","qt","boiling water"],["0482-06","½","tsp","additional baking powder"],["0482-06","¼","tsp","additional baking soda"],["0482-06 0482-08 0482-10","12","cups","flour, plus more as needed"],["0482-08","2","generous tbsp","shortening"],["0482-08","2","tbsp","salt"],["0482-08","2","tbsp","additional sugar"],["0482-09","1","qt","additional boiling water"],["0482-13","","","Melted butter for brushing"]],
+      "steps":[],"sources":["bread"]
+    },
+    {
+      "id":"bread-milk","groups":["0482:14-23"],"category":"Bread traditions","title":"Salt-Rising Bread with Milk and Cornmeal","status":"historical","yield":"Three 1½ lb loaves",
+      "story":"Freshly ground cornmeal takes the place of the potatoes in the other versions. West Virginia Folklife records bakers passing along this Appalachian bread through apprenticeships. The word “over” on the first page is essential here. The second page carries the yield and nearly all the directions.",
+      "ingredients":[["0482-15","⅔","cup","milk"],["0482-16","½","cup","freshly ground cornmeal"],["0482-17","2","cups","lukewarm water"],["0482-18","11–12","cups","sifted all-purpose flour"],["0482-19","2","cups","boiling water"],["0482-20","¼","cup","shortening, plus more for brushing"],["0482-21","1","tbsp","salt"],["0482-22","3","tbsp","sugar"],["0483-04","","","Baking soda, amount missing","soda"],["0483-11","","","Melted butter for brushing"]],
+      "steps":[],"notes":{"soda":["Open question","The directions mention soda but the ingredient list has no quantity. The two potato versions use different formulas, so neither supplies a reliable amount."]},"sources":["bread"]
+    }
+  ],
+  "ephemera":[{"id":"frigo","groups":["0383:1-3"],"title":"The Frigo booklet cover","category":"From the booklet","story":"The cover advertises two lines of cheese. The next pages give the spinach pasta and lasagne recipes, which explains the recurring brand names."}]
+}

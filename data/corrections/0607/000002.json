@@ -1,0 +1,157 @@
+{
+  "id": "0607",
+  "title": "Bakeless Cake · part II",
+  "kind": "card",
+  "hint": "The card begins with II. Check for a preceding ingredient card outside the pilot. A similar recipe appears on 0518–0519.",
+  "comment": "",
+  "segments": [
+    {
+      "id": "0607-01",
+      "kind": "title",
+      "box": [
+        0.01,
+        0.02,
+        0.98,
+        0.14
+      ],
+      "text": "II Bakeless Cake.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0607-02",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.15,
+        0.98,
+        0.21
+      ],
+      "text": "Cream butter and sugar, add lightly beaten egg - Cream and pineapple.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0607-03",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.34,
+        0.98,
+        0.19
+      ],
+      "text": "Put on flame and bring to boiling point.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0607-04",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.43,
+        0.98,
+        0.19
+      ],
+      "text": "Remove from fire add nuts and vanilla.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0607-05",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.5,
+        0.98,
+        0.21
+      ],
+      "text": "Arrange wafers in pan or baking dish in layers.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0607-06",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.68,
+        0.98,
+        0.18
+      ],
+      "text": "Add mixture after each layer of wafers.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0607-07",
+      "kind": "instruction",
+      "box": [
+        0.23,
+        0.76,
+        0.75,
+        0.11
+      ],
+      "text": "Put in refrigerator over nite",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0607-08",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.85,
+        0.98,
+        0.12
+      ],
+      "text": "Can be served with whip Cream if →",
+      "flagged": false,
+      "checked": true,
+      "critical": false
+    }
+  ],
+  "revision": 2,
+  "approved": true,
+  "source": {
+    "file": "photos/IMG_0607.JPG",
+    "rotation_after_exif_ccw": 270,
+    "oriented_source_size": [
+      4032,
+      3024
+    ],
+    "size": [
+      3238,
+      1945
+    ],
+    "cleaned_to_oriented_source": [
+      [
+        1.0307425564659254,
+        -0.010943960835047695,
+        350.24214677687553
+      ],
+      [
+        -0.0021769446976871486,
+        0.999773087750076,
+        500.7431359996056
+      ],
+      [
+        8.662720601314326e-06,
+        -1.2467380018078475e-06,
+        1.002364319650311
+      ]
+    ],
+    "sha256": "4ad6959cfc6056b21649369738c7eca4445339053a87d644729bf326ddce0aba",
+    "source_sha256": "0b81db4aed781c8843fa73a40c3d4cac2b8cc0fa160c03bdc8d43b8663e4b6d2"
+  },
+  "reader": "Codex visual reading • pilot v1",
+  "split": "development",
+  "saved_at": 1798390227.228402
+}

@@ -1,0 +1,51 @@
+{
+  "cache": "070e46b2ecc85ab62340bd7197c6343c65e4ab9a8b39144bc3cc569c9b569622",
+  "id": "0648",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "a6d4fdc75e6b0e255d3bc3643169a04c07485dcf93c24db3d5d8d0b7f32d10a8",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798397726.8009548,
+  "stats": {
+    "start_available": 25313837056,
+    "min_available": 23331192832,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Nut Rolls (Double Recipe)\", \"16 cups flour\", \"1 teaspoon salt\", \"2 cakes small yeast\", \"2 cups lukewarm milk\", \"4 tablespoons white sugar\", \"2 lbs Oleo\", \"(1 cup crisco optional)\", \"12 egg yolks\", \"work all together (except yolks)\", \"may like pie dough, then add egg\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 77,
+    "total_tokens": 183,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 7.13577395863831
+}

@@ -1,0 +1,157 @@
+{
+  "id": "0382",
+  "title": "Cheese Ball",
+  "kind": "card",
+  "hint": "Check the cream cheese quantity and the crossed-out word. The last direction may continue elsewhere.",
+  "comment": "",
+  "segments": [
+    {
+      "id": "0382-01",
+      "kind": "title",
+      "box": [
+        0.01,
+        0.04,
+        0.98,
+        0.12
+      ],
+      "text": "Cheese Ball",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0382-02",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.15,
+        0.98,
+        0.1
+      ],
+      "text": "2 8 oz Cream cheese",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0382-03",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.24,
+        0.98,
+        0.09
+      ],
+      "text": "2 cups crushed Walnuts",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0382-04",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.31,
+        0.98,
+        0.15
+      ],
+      "text": "4 oz crushed pineapple Well drained",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0382-05",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.46,
+        0.98,
+        0.16
+      ],
+      "text": "1 tablespoon Lowarys seasoned salt.",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0382-06",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.62,
+        0.98,
+        0.11
+      ],
+      "text": "¼ Cup minced green pepper",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0382-07",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.72,
+        0.98,
+        0.09
+      ],
+      "text": "2 tbsp grated onion",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0382-08",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.79,
+        0.98,
+        0.18
+      ],
+      "text": "Mix all ingredients except 1 cup nuts, refrigerate",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    }
+  ],
+  "revision": 8,
+  "approved": false,
+  "source": {
+    "file": "photos/IMG_0382.JPG",
+    "rotation_after_exif_ccw": 180,
+    "oriented_source_size": [
+      4032,
+      3024
+    ],
+    "size": [
+      3777,
+      2297
+    ],
+    "cleaned_to_oriented_source": [
+      [
+        1.0031784836096387,
+        -0.011459464038027296,
+        191.6337339682809
+      ],
+      [
+        0.005782186848949212,
+        0.9865704657229185,
+        366.89991571779865
+      ],
+      [
+        3.7985915693225973e-06,
+        -4.7338649966764915e-06,
+        0.998986639567482
+      ]
+    ],
+    "sha256": "08d6b44a17ac432eac2915452cde4e6c54fe2e9899b36edb0941e08d0d379fb9",
+    "source_sha256": "9a459deb8d7fcb81dea23dc978a29b9b87660502cb76393bb1e89322f88c7624"
+  },
+  "reader": "Codex visual reading • pilot v1",
+  "split": "development",
+  "saved_at": 1798390289.764509
+}

@@ -1,0 +1,51 @@
+{
+  "cache": "5d85c5b3050c2d89cf02c002c90fb835ff487e95b5acd208d18b8bb809865e1f",
+  "id": "0688",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "87a97076ce9810f4c6f4bb811482de089635e56cba7818f6c31d8b42e723dd77",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798398038.579208,
+  "stats": {
+    "start_available": 25023873024,
+    "min_available": 23097933824,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"dough clings together. Knead\", \"on a lightly floured surface 10\", \"to 12 times, Roll out or pat to 3/4\", \"inch thickness. Cut into 2 1/2 inch\", \"rounds. Place in an ungreased\", \"9 x 1 1/2 inch round baking pan. Let\", \"rest 10 mins. Bake in a 450° oven\", \"for 12 mins, makes 10 biscuits\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 110,
+    "total_tokens": 216,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 9.091513958759606
+}

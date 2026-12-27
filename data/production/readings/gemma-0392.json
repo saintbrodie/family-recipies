@@ -1,0 +1,51 @@
+{
+  "cache": "a2b9a0b8dfab369e124dbdef64f2a0ec98372a685fce73910fe00a408d8d5fbf",
+  "id": "0392",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "e9856c3c859ce290d71d2a4e1083d238727ab84c50bf4fda1932783a6a1bf9ea",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798394693.899182,
+  "stats": {
+    "start_available": 22753722368,
+    "min_available": 21392179200,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Frigo Meat Loaf\", \"1 pound ground beef\", \"1 cup bread crumbs\", \"1 TBL chopped parsley\", \"3 eggs\", \"1/2 cup Frigo Grated Parmesan & Romano Cheese\", \"1 small onion, chopped\", \"Salt and pepper to taste\", \"1 15 oz. Frigo Part Skim or Low Fat - Low Salt Ricotta Cheese\", \"4 TBL melted butter\", \"Mix meat, bread crumbs, parsley, grated cheese,\", \"2 eggs, onion, salt and pepper very thoroughly. Mix Ricotta Cheese,\", \"1 egg and blend well. Brush loaf pan with 2 tablespoons of melted butter,\", \"sprinkle lightly with 2 additional tablespoons of bread crumbs. Place half\", \"of meat loaf in pan. Spread Ricotta mixture over this and top with\", \"remaining half of meat loaf. Press edges firmly so Ricotta does not\", \"seep out. Brush top with remaining melted butter. Bake in moderate\", \"oven for approximately 35 minutes.\", \"Serves 6. (May be served with tomato sauce.)\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 227,
+    "total_tokens": 333,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 16.089818749576807
+}

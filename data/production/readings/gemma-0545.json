@@ -1,0 +1,51 @@
+{
+  "cache": "52b1e76b48f9c46bb09a89068679ee9ef67b351b265348c57bfecec44384e5a9",
+  "id": "0545",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "7b73c36fc2dac933700e8dff6e46f178aa340a3cb3857bd945fd69753644b601",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396951.038889,
+  "stats": {
+    "start_available": 25030901760,
+    "min_available": 23251255296,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Dissolve yeast in warm water, let stand\", \"5 min. Combine flour, baking powder,\", \"soda and salt set aside. Combine\", \"buttermilk, oil, + sugar in a large bowl\", \"add yeast mixture + 2 cups flour\", \"mixture. Beat at low speed of an\", \"electric mixer until smooth add the\", \"5 cups flour mix. stir until well blended.\", \"Cover & chill overnight. Turn dough out\", \"onto a lightly floured surface. roll to\", \"1/2 inch thickness. and cut with a\", \"two inch cutter. Place on ungreased baking\", \"sheets. Bake at 400° for 15 to 18 mins. or\", \"until light brown\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 159,
+    "total_tokens": 265,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 12.016946290619671
+}

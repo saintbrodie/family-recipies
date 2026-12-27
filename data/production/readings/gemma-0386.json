@@ -1,0 +1,51 @@
+{
+  "cache": "d1d3d9b654cfcbbbb460d4b475f9be284d7688af260235fce69e254b96278e64",
+  "id": "0386",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "28b39148594648ff2f0dfdb7c16037d225edd524598ab9f7535a5b665f83844b",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798394593.586724,
+  "stats": {
+    "start_available": 22696837120,
+    "min_available": 21286944768,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Frigo No-Bake Ricotta Cheesecake\", \"Combine the following ingredients and chill until syrupy:\", \"1 3 oz. package lemon jello\", \"1¾ cup hot water\", \"½ cup granulated sugar\", \"¼ cup lemon juice\", \"1 TBL plain gelatin dissolved in ½ cup cold water\", \"CRUST: 2 cups crushed graham cracker crumbs\", \"(about 12 double crackers)\", \"½ cup powdered sugar\", \"½ cup melted butter\", \"Mix crust ingredients. Reserve ½ cup for top and press remainder in 9 x 13 pan.\", \"FILLING: 2 cups whipping cream\", \"1 15 oz. container Frigo Part Skim Ricotta Cheese, whipped\", \"Beat jello mixture and let stand while whipping 2 cups whipping cream.\", \"Fold together the jello and cream. Then add 1-15 oz. container of\", \"Ricotta Cheese, whipped. Pour over crumb crust. Sprinkle\", \"crumbs on top and refrigerate several hours until firm.\", \"Serve garnished with strawberries.\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 223,
+    "total_tokens": 329,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 16.13025916647166
+}

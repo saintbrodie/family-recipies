@@ -1,0 +1,51 @@
+{
+  "cache": "49b09b50afb06e2cdcf5433c21f310fc9756b8aee4c1bbeefa07a2f5d7114be4",
+  "id": "0547",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "0023650fe92b118c0e832b6943f978293c7c73ef4f87ebe4ad7c22ad55b82c32",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396968.446846,
+  "stats": {
+    "start_available": 25147359232,
+    "min_available": 22855532544,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"When you roll dough out I\", \"used powdered sugar, just a\", \"little. You can use candied\", \"cherries or red & green Maraschino\", \"cherries.\", \"you can add a glaze of\", \"powder sugar - butter\", \"vanilla & milk if you like when\", \"they cool.\", \"Makes about 36 - horns.\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 81,
+    "total_tokens": 187,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 7.369572333991528
+}

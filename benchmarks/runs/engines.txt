@@ -1,0 +1,13 @@
+LLM ENGINE                                        SELECTED    MODEL FORMAT
+llama.cpp-mac-arm64-apple-metal-advsimd@2.86.0       ✓            GGUF    
+llama.cpp-mac-arm64-apple-metal-advsimd@2.67.0                    GGUF    
+llama.cpp-mac-arm64-apple-metal-advsimd@2.47.0                    GGUF    
+llama.cpp-mac-arm64-apple-metal-advsimd@2.37.0                    GGUF    
+llama.cpp-mac-arm64-apple-metal-advsimd@2.31.2                    GGUF    
+llama.cpp-mac-arm64-apple-metal-advsimd@2.28.2                    GGUF    
+mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1         ✓            MLX     
+mlx-llm-mac-arm64-apple-metal-advsimd@1.13.1                      MLX     
+mlx-llm-mac-arm64-apple-metal-advsimd@1.11.0                      MLX     
+mlx-llm-mac-arm64-apple-metal-advsimd@1.10.1                      MLX     
+mlx-llm-mac-arm64-apple-metal-advsimd@1.10.0                      MLX     
+mlx-llm-mac-arm64-apple-metal-advsimd@1.9.1                       MLX     

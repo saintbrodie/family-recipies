@@ -1,0 +1,51 @@
+{
+  "cache": "2e56896f70f2cbdc533ace4cc1110506421d82999f3bbba464df804f13f0ad6d",
+  "id": "0698",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "cf10f3af7bb9bda40714411697e846ac7a550ac41b0472569dd0f7548ae9096b",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798398125.16179,
+  "stats": {
+    "start_available": 25017008128,
+    "min_available": 22841212928,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"fresh parsley-sweet basil, salt &\", \"pepper. Fry ground chuck + onions\", \"salt & pepper, parsley & basil. Then add\", \"tomatoes sauce. Grease a casserole &\", \"put a layer of sauce, a layer of\", \"potatoes. Spread some bread crumbs\", \"+ alternate until potatoes, sauce & ground\", \"are used. Put a layer of sauce on top\", \"more cheese + bake. (You can also use\", \"mushrooms in sauce, pepperoni - each\", \"layer + Hot peppers on top) you can\", \"use a cake pan also. (Really good eating)\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 133,
+    "total_tokens": 239,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 10.466663875617087
+}

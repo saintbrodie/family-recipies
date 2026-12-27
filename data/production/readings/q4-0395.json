@@ -1,0 +1,51 @@
+{
+  "cache": "e5eea56eac926bff09d4f24e94addd21bdd734f9d3963ba57baba1ca14cf7d45",
+  "id": "0395",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "c37a4b0d489a133a071f31af6833e9323a778aa568ff7959c1e3eb9bc0cd4fd3",
+    "model": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "fingerprint": "c1aaf74e63486720b8aa2dfe392056f3eb7e195618259f52f4869ced57a4327f",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798398466.507711,
+  "stats": {
+    "start_available": 17679810560,
+    "min_available": 15208005632,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\":[\"German Coconut Icing\",\"1 Cup sugar\",\"1 Cup Carnation milk\",\"3 egg yolks\",\"1 tsp vanilla\",\"¼ lb butter\",\"Put all together in pan boil\",\"until thick, Remove from fire\",\"& add 1½ cups Coconut + ¾ Cup\",\"black Walnuts. Beat until\",\"Cool.\"]}",
+  "finish": "stop",
+  "model": "recipes-q4",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 239,
+    "total_tokens": 354,
+    "completion_tokens_details": {
+      "reasoning_tokens": 170
+    }
+  },
+  "seconds": 10.168822332285345
+}

@@ -1,0 +1,171 @@
+{
+  "id": "0536",
+  "title": "Sweet Potato Bake · reverse",
+  "kind": "card",
+  "hint": "Brown sugar is listed but its use is unclear in the topping instructions. Keep the original wording.",
+  "comment": "",
+  "segments": [
+    {
+      "id": "0536-01",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.04,
+        0.98,
+        0.08
+      ],
+      "text": "1 Cup brown Sugar",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0536-02",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.1,
+        0.98,
+        0.1
+      ],
+      "text": "1 Cup pecans, chopped (or Walnuts)",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0536-03",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.18,
+        0.98,
+        0.08
+      ],
+      "text": "⅓ Cup All-purpose flour",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0536-04",
+      "kind": "instruction",
+      "box": [
+        0.07,
+        0.31,
+        0.41,
+        0.08
+      ],
+      "text": "Preheat oven to 325°.",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0536-05",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.31,
+        0.98,
+        0.15
+      ],
+      "text": "Mix Sweet Potatoes, Sugar, spices, ⅓ Cup butter, eggs and Vanilla.",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0536-06",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.38,
+        0.98,
+        0.14
+      ],
+      "text": "Beat with an eletric Mixer until Smooth, add Cream, Mix well.",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0536-07",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.45,
+        0.98,
+        0.15
+      ],
+      "text": "Pour into greased Casserole dish (1½ quarts).",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0536-08",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.52,
+        0.98,
+        0.16
+      ],
+      "text": "Add Topping. Bake for 25 to 30 min.",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0536-09",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.71,
+        0.98,
+        0.16
+      ],
+      "text": "For Topping: Mix together 3 tablespoons butter, flour, and nuts with fork; sprinkle over top of Casserole",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    }
+  ],
+  "revision": 10,
+  "approved": true,
+  "source": {
+    "file": "photos/IMG_0536.JPG",
+    "rotation_after_exif_ccw": 0,
+    "oriented_source_size": [
+      4032,
+      3024
+    ],
+    "size": [
+      3538,
+      2565
+    ],
+    "cleaned_to_oriented_source": [
+      [
+        1.007790253895201,
+        0.013147046157588355,
+        244.00347248375024
+      ],
+      [
+        -0.006801473058475342,
+        1.0093166615127427,
+        273.07084399132606
+      ],
+      [
+        1.734218827919123e-06,
+        2.834988654516582e-06,
+        1.0011852916273307
+      ]
+    ],
+    "sha256": "ed24396600c089cfe5fec6a9649b2e753c31c71f5a50fa02a87d7cdec5c65bf9",
+    "source_sha256": "6703fdd1440baa621699e12a904a47f2d78b1fbed839e410fde1ca66299a5818"
+  },
+  "reader": "Codex visual reading • pilot v1",
+  "split": "development",
+  "saved_at": 1798390015.2368739
+}

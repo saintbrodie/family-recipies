@@ -1,0 +1,283 @@
+{
+  "id": "0496",
+  "title": "Karo Classic Pecan Pie",
+  "kind": "print",
+  "hint": "The bottom-left corner is missing from the pumpkin variation. Verify the obscured fractions against the photo.",
+  "comment": "",
+  "segments": [
+    {
+      "id": "0496-02",
+      "kind": "note",
+      "box": [
+        0.1,
+        0.3,
+        0.47,
+        0.17
+      ],
+      "text": "Karo® Corn Syrup. As natural to pecan pie as pecans. Now Karo has exciting new pecan pies that start with the recipe you already love. They're just as easy to make as the classic pie. And they're all just as lovable.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0496-03",
+      "kind": "title",
+      "box": [
+        0.2,
+        0.49,
+        0.26,
+        0.025
+      ],
+      "text": "Karo Classic Pecan Pie",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0496-04",
+      "kind": "ingredient",
+      "box": [
+        0.1,
+        0.51,
+        0.18,
+        0.02
+      ],
+      "text": "3 eggs, slightly beaten",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0496-05",
+      "kind": "ingredient",
+      "box": [
+        0.1,
+        0.53,
+        0.18,
+        0.034
+      ],
+      "text": "1 cup KARO® light or dark corn syrup",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0496-06",
+      "kind": "ingredient",
+      "box": [
+        0.1,
+        0.56,
+        0.18,
+        0.02
+      ],
+      "text": "1 cup sugar",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0496-07",
+      "kind": "ingredient",
+      "box": [
+        0.28,
+        0.51,
+        0.28,
+        0.02
+      ],
+      "text": "2 Tbsp Mazola® margarine, melted",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0496-08",
+      "kind": "ingredient",
+      "box": [
+        0.28,
+        0.53,
+        0.17,
+        0.015
+      ],
+      "text": "1 tsp vanilla",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0496-09",
+      "kind": "ingredient",
+      "box": [
+        0.28,
+        0.54,
+        0.2,
+        0.025
+      ],
+      "text": "1½ cups pecan halves",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0496-10",
+      "kind": "ingredient",
+      "box": [
+        0.28,
+        0.56,
+        0.28,
+        0.02
+      ],
+      "text": "1 unbaked (9\") pastry shell",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0496-11",
+      "kind": "instruction",
+      "box": [
+        0.1,
+        0.58,
+        0.45,
+        0.04
+      ],
+      "text": "Stir together first 5 ingredients until blended. Add nuts. Pour into pastry shell.",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0496-12",
+      "kind": "instruction",
+      "box": [
+        0.1,
+        0.6,
+        0.45,
+        0.08
+      ],
+      "text": "Bake in 350°F oven 50 to 60 min. or until knife inserted halfway between center and edge comes out clean. Cool.",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0496-13",
+      "kind": "instruction",
+      "box": [
+        0.1,
+        0.69,
+        0.47,
+        0.05
+      ],
+      "text": "Chocolate Pecan Pie: Decrease sugar to ⅓ cup. Add 4 oz. melted semisweet chocolate.",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0496-14",
+      "kind": "instruction",
+      "box": [
+        0.11,
+        0.74,
+        0.47,
+        0.08
+      ],
+      "text": "Pumpkin Pecan Pie: Pumpkin Layer – Stir together 1 egg, 1 cup canned pumpkin, ⅓ cup sugar, ½ tsp ground cinnamon, ¼ tsp ground ginger and ⅛ tsp ground cloves until blended.",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0496-15",
+      "kind": "instruction",
+      "box": [
+        0.11,
+        0.82,
+        0.44,
+        0.04
+      ],
+      "text": "Spread evenly in bottom of unbaked (9\") pastry shell.",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0496-16",
+      "kind": "instruction",
+      "box": [
+        0.12,
+        0.84,
+        0.45,
+        0.06
+      ],
+      "text": "Pecan Layer – Stir together 2 eggs, ⅔ cup corn syrup, ⅔ cup sugar, 2 Tbsp melted margarine and ½ tsp vanilla.",
+      "flagged": true,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0496-17",
+      "kind": "instruction",
+      "box": [
+        0.14,
+        0.88,
+        0.43,
+        0.08
+      ],
+      "text": "Add 1 [clipped] pecans. Carefully spoon over pumpkin [clipped] Bake in 350°F oven 60 min. or until [clipped] set around edges.",
+      "flagged": true,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0496-18",
+      "kind": "note",
+      "box": [
+        0.54,
+        0.94,
+        0.31,
+        0.02
+      ],
+      "text": "©1986 Best Foods, CPC International Inc.",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    }
+  ],
+  "revision": 8,
+  "approved": false,
+  "source": {
+    "file": "photos/IMG_0496.JPG",
+    "rotation_after_exif_ccw": 90,
+    "oriented_source_size": [
+      3024,
+      4032
+    ],
+    "size": [
+      2641,
+      3771
+    ],
+    "cleaned_to_oriented_source": [
+      [
+        1.0569093779758318,
+        2.326569952453598e-18,
+        388.76574471619597
+      ],
+      [
+        0,
+        1.0065945117696367,
+        0
+      ],
+      [
+        1.7267873231213256e-05,
+        -5.2007405375021555e-22,
+        1.0063516870379696
+      ]
+    ],
+    "sha256": "6a49967cb0f8d5df4d77a9f489a9381a796c8e643e60ec63ac305dcbc832f0dc",
+    "source_sha256": "61c97013115c1378f5d54036dd5c4b8161595ab780f10ae5a5dbaada4d93c2ca"
+  },
+  "reader": "Codex visual reading • pilot v1",
+  "split": "holdout",
+  "saved_at": 1798386565.680162
+}

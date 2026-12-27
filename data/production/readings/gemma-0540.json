@@ -1,0 +1,51 @@
+{
+  "cache": "371d303034eafc0fda818ebc6182ca699af1976475c9851c14689cb00852d984",
+  "id": "0540",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "ef6169a4fe3a037783049a2bf66373a521836ec669181e361e73024245faef11",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396909.9470131,
+  "stats": {
+    "start_available": 24895406080,
+    "min_available": 23134568448,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Broccoli Casseroles\", \"1/2 chopped onion\", \"3 tblep oleo\", \"1/2 cup celery (diced)\", \"2 cups cooked rice\", \"1 can Cream Chicken soup\", \"1/2 13 oz evaporated milk\", \"1 pkg frozen broccoli\", \"1/2 large jar cheese Whiz\", \"salt to taste\", \"Brown onion + celery in oleo\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 89,
+    "total_tokens": 195,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 7.765538415871561
+}

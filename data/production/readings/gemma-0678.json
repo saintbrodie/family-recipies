@@ -1,0 +1,51 @@
+{
+  "cache": "a9756982740065c3099143a5e82d9c8a1d728aeeb70d0ebe0826fd1e24246f3d",
+  "id": "0678",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "dc2ec7aca7855040cebc77de171e84243c4c7b14ae5c1492c8669b01cb449f0f",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798397965.5229561,
+  "stats": {
+    "start_available": 24884707328,
+    "min_available": 23143858176,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Strawberry Cream Cheese Pie\", \"1 package 8 oz. cream cheese\", \"1/2 cup sugar\", \"1 envelope Dream Whip Topping mix\", \"1 baked 10 inch crumb crust or pie\", \"shell, cooled.\", \"1 package 3 oz. Strawberry Jello\", \"1 cup boiling water\", \"2 cups strawberries, halved & sweetened\", \"Whip cheese until soft; beat in\", \"sugar. Prepare Dream whip as directed\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 98,
+    "total_tokens": 204,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 8.390075166709721
+}

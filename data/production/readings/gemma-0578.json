@@ -1,0 +1,51 @@
+{
+  "cache": "1f2eb58cd17af2b4b6cc98bb55a2f230a919f78f0a45b8776aa6497268810611",
+  "id": "0578",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "321277b7b982b0778182de121733f536d2ed8a6580355efc246abe26b3c08332",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798397208.617225,
+  "stats": {
+    "start_available": 25028902912,
+    "min_available": 22780887040,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"From the kitchen of... Betty Powell\", \"Rose Marie Candy\", \"2- sticks butter\", \"1- pt white Karo\", \"6- cups sugar\", \"1- can milk - plus 7 %\", \"Cook stirring constantly over\", \"med heat for 30 min Remove\", \"from heat & beat with mixer 1 min\", \"Stir in 6 to 8 cups of\", \"nuts from refrig\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 93,
+    "total_tokens": 199,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 8.055949917063117
+}

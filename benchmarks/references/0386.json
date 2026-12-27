@@ -1,0 +1,336 @@
+{
+  "id": "0386",
+  "title": "IMG_0386",
+  "kind": "photo",
+  "hint": "The second reading includes different lines. Check for omissions. Confirm card boundaries, line types and both sides before approval.",
+  "comment": "",
+  "segments": [
+    {
+      "id": "0386-01",
+      "kind": "note",
+      "text": "Frigo No-Bake Ricotta Cheesecake",
+      "box": [
+        0.10029069655072277,
+        0.16269841363236703,
+        0.755813961937314,
+        0.08342561772260715
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0386-02",
+      "kind": "note",
+      "text": "Combine the following ingredients and chill until syrupy:",
+      "box": [
+        0.09862126860005063,
+        0.2906625952524041,
+        0.48589361281622023,
+        0.03532239873573262
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0386-03",
+      "kind": "note",
+      "text": "1 3 oz. package lemon jello",
+      "box": [
+        0.09738371772135107,
+        0.3177910053130535,
+        0.24127907223171652,
+        0.02717023425632048
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0386-04",
+      "kind": "note",
+      "text": "1¾ cup hot water",
+      "box": [
+        0.09738372438439657,
+        0.3429232810439411,
+        0.15116278330485025,
+        0.025293772813504423
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0386-05",
+      "kind": "note",
+      "text": "½ cup granulated sugar",
+      "box": [
+        0.09593023420923402,
+        0.37003968254290553,
+        0.20784883650522384,
+        0.02546296296296302
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0386-06",
+      "kind": "note",
+      "text": "¼ cup lemon juice",
+      "box": [
+        0.09593023881905331,
+        0.3953488377446217,
+        0.15988371107313365,
+        0.02528608286822276
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0386-07",
+      "kind": "note",
+      "text": "1 TBL plain gelatin dissolved in ½ cup cold water",
+      "box": [
+        0.09434055849030983,
+        0.4201927387201295,
+        0.43046079363141737,
+        0.030482435983324785
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0386-08",
+      "kind": "note",
+      "text": "CRUST: 2 cups crushed graham cracker crumbs",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": true
+    },
+    {
+      "id": "0386-09",
+      "kind": "note",
+      "text": "(about 12 double crackers)",
+      "box": [
+        0.2093023288161446,
+        0.47480620241839433,
+        0.23837209126305955,
+        0.025193797217474945
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0386-10",
+      "kind": "note",
+      "text": "½ cup powdered sugar",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": true
+    },
+    {
+      "id": "0386-11",
+      "kind": "note",
+      "text": "½ cup melted butter",
+      "box": [
+        0.19186046537396723,
+        0.5251322756382578,
+        0.17877907223171657,
+        0.02525532056414892
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0386-12",
+      "kind": "note",
+      "text": "Mix crust ingredients. Reserve ½ cup for top and press remainder in 9 x 13 pan.",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": true
+    },
+    {
+      "id": "0386-13",
+      "kind": "note",
+      "text": "FILLING: 2 cups whipping cream",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": true
+    },
+    {
+      "id": "0386-14",
+      "kind": "note",
+      "text": "1 15 oz. container Frigo Part Skim Ricotta Cheese, whipped",
+      "box": [
+        0.1887920059414483,
+        0.6214015619200965,
+        0.5293890937926277,
+        0.03480321515804874
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0386-15",
+      "kind": "note",
+      "text": "Beat jello mixture and let stand while whipping 2 cups whipping cream.",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": true
+    },
+    {
+      "id": "0386-16",
+      "kind": "note",
+      "text": "Fold together the jello and cream. Then add 1-15 oz. container of",
+      "box": [
+        0.08704647074184307,
+        0.68010185994332,
+        0.574392591203962,
+        0.03387106789482963
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0386-17",
+      "kind": "note",
+      "text": "Ricotta Cheese, whipped. Pour over crumb crust. Sprinkle",
+      "box": [
+        0.08706668552447475,
+        0.7066092436932818,
+        0.5104325309632317,
+        0.03355792212107822
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": false
+    },
+    {
+      "id": "0386-18",
+      "kind": "note",
+      "text": "crumbs on top and refrigerate several hours until firm.",
+      "box": [
+        0.08575582048112641,
+        0.7364341090740368,
+        0.47674418252611916,
+        0.02713178200696509
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0386-19",
+      "kind": "note",
+      "text": "Serve garnished with strawberries.",
+      "box": [
+        0.084208607108626,
+        0.7595972953366592,
+        0.30835318186926464,
+        0.02923202010058845
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": false
+    }
+  ],
+  "revision": 0,
+  "approved": false,
+  "source": {
+    "file": "photos/IMG_0386.JPG",
+    "rotation_after_exif_ccw": 0,
+    "oriented_source_size": [
+      4032,
+      3024
+    ],
+    "size": [
+      4032,
+      3024
+    ],
+    "cleaned_to_oriented_source": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "sha256": "c87bf5396bc5e02767a00a80e790bb1e10e75dedc45dd7a6c8821387a65ce591",
+    "source_sha256": "ef759dd4c11b4a49771361509f96f9c3d6a04ef199e58b7b32f2de7ae74be036",
+    "orientation_candidates": [
+      [
+        616.1803555555555,
+        0
+      ],
+      [
+        128.73974748129248,
+        180
+      ],
+      [
+        0.0,
+        270
+      ],
+      [
+        0.0,
+        90
+      ]
+    ],
+    "uncertain_orientation": false,
+    "full_frame": true,
+    "derivatives": {
+      "archive/cleaned/0386.jpg": "c87bf5396bc5e02767a00a80e790bb1e10e75dedc45dd7a6c8821387a65ce591",
+      "cache/source/0386.jpg": "0a3caec3a3d7f9753ab9fb4ade59253c8e55b4f85ce83f2601a666eae4c414d6",
+      "archive/previews/0386.jpg": "28b39148594648ff2f0dfdb7c16037d225edd524598ab9f7535a5b665f83844b",
+      "cache/ocr/0386.json": "8c1966bc564ee9a8246d74ec1840e4a730e4ea9eb50ecc5590585e5f905cef17"
+    }
+  },
+  "reader": "Local draft · gemma with q4 and Apple Vision",
+  "split": "production"
+}

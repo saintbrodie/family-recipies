@@ -1,0 +1,51 @@
+{
+  "cache": "2ba011a878144e2c0b1a9c2cbcd2229c1e54357eb36f2c6cdb2e21bdbdf815ae",
+  "id": "0464",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "f60b277c7c26f3ba56e73abb8f54290a77a485437d3d07d8e2a26bad33212619",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396198.715303,
+  "stats": {
+    "start_available": 24834752512,
+    "min_available": 23069523968,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Lemon Jello Cake\", \"1 pkg. Lemon Supreme Cake Mix - Duncan Hines\", \"1 pkg. lemon jello\", \"1 C Milk\", \"1/3 C Vegetable Oil\", \"4 Eggs\", \"Mix cake and jello together. Add\", \"Milk and oil together. Beat 3 min. Add\", \"eggs one at a time beating after each. Bake\", \"in a tube pan at 300° for 1 hr. (oven)\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 102,
+    "total_tokens": 208,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 8.663674250245094
+}

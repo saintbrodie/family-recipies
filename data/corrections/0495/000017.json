@@ -1,0 +1,283 @@
+{
+  "id": "0495",
+  "title": "Incredible Meatballs · clipping",
+  "kind": "print",
+  "hint": "Review only Incredible Meatballs in the left column.",
+  "comment": "",
+  "segments": [
+    {
+      "id": "0495-01",
+      "kind": "note",
+      "box": [
+        0.04,
+        0.04,
+        0.47,
+        0.18
+      ],
+      "text": "How a Meatball Made Me a RedHot Lover. I expected just heat. I got tang and flavor.",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0495-02",
+      "kind": "title",
+      "box": [
+        0.09,
+        0.23,
+        0.35,
+        0.04
+      ],
+      "text": "INCREDIBLE MEATBALLS",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0495-03",
+      "kind": "ingredient",
+      "box": [
+        0.09,
+        0.27,
+        0.36,
+        0.02
+      ],
+      "text": "1 lb. ground beef",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0495-04",
+      "kind": "ingredient",
+      "box": [
+        0.09,
+        0.285,
+        0.36,
+        0.015
+      ],
+      "text": "1 egg",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0495-05",
+      "kind": "ingredient",
+      "box": [
+        0.09,
+        0.3,
+        0.36,
+        0.017
+      ],
+      "text": "3 Tbsp. dry bread crumbs",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0495-06",
+      "kind": "ingredient",
+      "box": [
+        0.09,
+        0.315,
+        0.36,
+        0.015
+      ],
+      "text": "½ tsp. Durkee Garlic Salt",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0495-07",
+      "kind": "ingredient",
+      "box": [
+        0.09,
+        0.325,
+        0.36,
+        0.02
+      ],
+      "text": "½ tsp. Durkee RedHot Sauce",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0495-08",
+      "kind": "ingredient",
+      "box": [
+        0.09,
+        0.34,
+        0.36,
+        0.018
+      ],
+      "text": "1 Tbsp. butter or margarine",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0495-09",
+      "kind": "ingredient",
+      "box": [
+        0.09,
+        0.35,
+        0.36,
+        0.02
+      ],
+      "text": "1 Tbsp. cornstarch",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0495-10",
+      "kind": "ingredient",
+      "box": [
+        0.09,
+        0.364,
+        0.34,
+        0.016
+      ],
+      "text": "½ cup water",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0495-11",
+      "kind": "ingredient",
+      "box": [
+        0.09,
+        0.375,
+        0.34,
+        0.02
+      ],
+      "text": "2 Tbsp. catsup",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0495-12",
+      "kind": "ingredient",
+      "box": [
+        0.09,
+        0.39,
+        0.36,
+        0.03
+      ],
+      "text": "1½ Tbsp. Durkee RedHot Sauce (or more to taste)",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0495-13",
+      "kind": "instruction",
+      "box": [
+        0.09,
+        0.415,
+        0.37,
+        0.045
+      ],
+      "text": "Combine first 5 ingredients. Mix thoroughly and shape into ¾ inch meatballs. Bake at 375° for 15 minutes.",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0495-14",
+      "kind": "instruction",
+      "box": [
+        0.09,
+        0.46,
+        0.33,
+        0.05
+      ],
+      "text": "In saucepan, melt butter and cornstarch; stir to blend. Add remaining ingredients. Simmer until thickened.",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0495-15",
+      "kind": "instruction",
+      "box": [
+        0.09,
+        0.5,
+        0.27,
+        0.03
+      ],
+      "text": "Add meatballs and heat through.",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0495-16",
+      "kind": "note",
+      "box": [
+        0.09,
+        0.53,
+        0.28,
+        0.02
+      ],
+      "text": "Yield: 50 to 60 meatballs.",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0495-17",
+      "kind": "note",
+      "box": [
+        0.09,
+        0.55,
+        0.4,
+        0.13
+      ],
+      "text": "Turn on any ground beef dish with RedHot! Durkee RedHot Adds tang and flavor not just heat.",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    }
+  ],
+  "revision": 17,
+  "approved": true,
+  "source": {
+    "file": "photos/IMG_0495.JPG",
+    "rotation_after_exif_ccw": 90,
+    "oriented_source_size": [
+      3024,
+      4032
+    ],
+    "size": [
+      2058,
+      3464
+    ],
+    "cleaned_to_oriented_source": [
+      [
+        0.9455178711576838,
+        0.047381559334058125,
+        492.38227420528557
+      ],
+      [
+        -0.12062018062675615,
+        0.9547043701324044,
+        426.59580596865044
+      ],
+      [
+        -1.2742920900866178e-05,
+        -2.699975655170575e-06,
+        0.9923139840479989
+      ]
+    ],
+    "sha256": "eae9dc12c26eab4a8172b30bd11e37e65f1f5ec62aa639296589230349182914",
+    "source_sha256": "1a06f2ff4ca8127a6c52f1cfebff9688dd56ceaf3cccd123f6cf97c70b725679"
+  },
+  "reader": "Codex visual reading • pilot v1",
+  "split": "holdout",
+  "saved_at": 1798386515.0583
+}

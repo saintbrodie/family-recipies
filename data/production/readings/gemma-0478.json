@@ -1,0 +1,51 @@
+{
+  "cache": "b6e55c7fb9b36c545022026b18f6685f6043c1db4fd201bbfc19d83453091add",
+  "id": "0478",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "d388b59e20a8c9003ed7664d79a2c863d124505ecc842bea158c5797f12a8bd8",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396317.300776,
+  "stats": {
+    "start_available": 24638373888,
+    "min_available": 22504112128,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Sweet Pickle Recipe\", \"5 C brown sugar\", \"5 C cider Vinegar\", \"1 1/2 teas turmeric\", \"2 tablespoon Celery seed\", \"2 tablespoon Mustard seed\", \"1 1/2 teas. Allspice\", \"mix and boil 5 min.\", \"Wash cucumbers Slice\", \"add one onion sliced\", \"thin sprinkle with\", \"salt let sit for 1 1/2 hr\", \"rinse with cold water\", \"pack in jars fill\", \"with syrup mixture\", \"over\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 112,
+    "total_tokens": 218,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 9.240674416534603
+}

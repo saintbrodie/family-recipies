@@ -1,0 +1,86 @@
+{
+  "id": "0383",
+  "title": "Authentic Old World Recipes",
+  "kind": "cover",
+  "hint": "Booklet cover. Preserve as a source, with no ingredients.",
+  "comment": "",
+  "segments": [
+    {
+      "id": "0383-01",
+      "kind": "title",
+      "box": [
+        0.01,
+        0.03,
+        0.98,
+        0.16
+      ],
+      "text": "Authentic Old World Recipes",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0383-02",
+      "kind": "note",
+      "box": [
+        0.01,
+        0.2,
+        0.98,
+        0.11
+      ],
+      "text": "Featuring Frigo and Frigo Truly Lite Cheese Products",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0383-03",
+      "kind": "note",
+      "box": [
+        0.68,
+        0.38,
+        0.29,
+        0.36
+      ],
+      "text": "Frigo • una bella differenza!",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    }
+  ],
+  "revision": 0,
+  "approved": false,
+  "source": {
+    "file": "photos/IMG_0383.JPG",
+    "rotation_after_exif_ccw": 0,
+    "oriented_source_size": [
+      4032,
+      3024
+    ],
+    "size": [
+      3589,
+      2174
+    ],
+    "cleaned_to_oriented_source": [
+      [
+        1.0273218130042072,
+        0.004302800914425393,
+        241.96221597342645
+      ],
+      [
+        0.00524038355459178,
+        1.0084386985212395,
+        449.8727955430019
+      ],
+      [
+        6.470587353405176e-06,
+        2.1347799874440136e-06,
+        1.002461692841914
+      ]
+    ],
+    "sha256": "2fface91ec9d8a99ba82a7608ce3919c7b37cf9ba7bb3695bf146c15bd06a3ea",
+    "source_sha256": "717817acfaa2a87a695ada1dd122d194b41d65397d55e711529dcc63d17dbc79"
+  },
+  "reader": "Codex visual reading • pilot v1",
+  "split": "development"
+}

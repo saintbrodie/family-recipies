@@ -1,0 +1,51 @@
+{
+  "cache": "140f511b1133b599c56f31a5701c195c0bbd47225d2abd3ddd6e76fec8fbd65f",
+  "id": "0389",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "01dd4a3b80d9a8e040695401d9856d9532821296346f2af7937e1a0b7fd59320",
+    "model": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "fingerprint": "c1aaf74e63486720b8aa2dfe392056f3eb7e195618259f52f4869ced57a4327f",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798394826.9567811,
+  "stats": {
+    "start_available": 17597530112,
+    "min_available": 14498562048,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\"lines\":[\"Frigo Tomato Pasta Sauce (Basic)\",\"1 med. size onion, chopped\",\"2/3 cup butter\",\"1/3 cup olive oil\",\"1 12 oz. can tomato paste\",\"1 2 pound can whole peeled tomatoes, drained\",\"2 15 oz. cans tomato sauce\",\"1 TBL salt\",\"1 TBL pepper\",\"1/8 tsp. garlic powder\",\"1/4 cup Frigo Grated Parmesan Cheese\",\"Brown onion in butter over low heat. Add olive oil\",\"and remaining ingredients.\",\"HERB BAG: Cut a 3\\\" by 4\\\" piece of cheesecloth or other porous cloth.\",\"Place the following herbs on the cloth, then tie with string and put it in the\",\"sauce. 2 tsp. rosemary, 1½ tsp oregano, 1½ tsp. basil.\",\"Simmer sauce about 2 hours over very low heat. Remove herb bag\",\"before mixing with pasta. Sauce is enough for one pound of spaghetti,\",\"lasagne, rigatoni, or manicotti.\",\"GRATED\",\"PARMESAN\",\"CHEESE\",\"Frigo\",\"una bella differenza!\"]}",
+  "finish": "stop",
+  "model": "recipes-q4",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 320,
+    "total_tokens": 435,
+    "completion_tokens_details": {
+      "reasoning_tokens": 83
+    }
+  },
+  "seconds": 12.699392792768776
+}

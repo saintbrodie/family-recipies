@@ -1,0 +1,51 @@
+{
+  "cache": "646139c330b46d338b73db928ea3cbc6e19516d026f45be987d319208298e524",
+  "id": "0387",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "da4ad63d4ddb8d949b8dbeff2303b89848ec7d75abb68467f407c30fa9e22d08",
+    "model": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "fingerprint": "c1aaf74e63486720b8aa2dfe392056f3eb7e195618259f52f4869ced57a4327f",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798394799.004203,
+  "stats": {
+    "start_available": 18141446144,
+    "min_available": 15257239552,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\n  \"lines\": [\n    \"3 oz. Frigo Grated Parmesan Cheese\",\n    \"or 3 oz. Frigo Salad Shred Parmesan Cheese\",\n    \"15 oz. Frigo Part Skim Ricotta Cheese\",\n    \"8 oz. Frigo or Frigo Truly Lite Shredded Mozzarella Cheese\",\n    \"2 egg yolks\",\n    \"2 12 oz. jars of chunky style salsa (approx. 2-2/3 cups)\",\n    \"10-12 corn tortillas        Oil for frying\",\n    \"Preheat oven to 375°. Soften tortillas by frying them in\",\n    \"hot oil for approximately 10 seconds on each side.\",\n    \"Place paper toweling between fried tortillas and set aside to cool.\",\n    \"If necessary, grate the Parmesan Cheese. Combine Parmesan, Ricotta, egg yolks and\",\n    \"two-thirds of the Mozzarella Cheese. Mix well. Set aside the extra Mozzarella Cheese.\",\n    \"Assemble each enchilada by spooning 1/3 cup of the cheese mixture into each\",\n    \"pre-fried tortilla and roll tortilla tightly. Place rolled tortillas in a 9 x 13 inch pan, making\",\n    \"sure to place the seam side down.\",\n    \"Bake uncovered for 10 minutes. Remove dish from oven and cover tortillas with the\",\n    \"salsa. Sprinkle the reserved Mozzarella Cheese over the top of the salsa. Cover and\",\n    \"bake for an additional 30 minutes.\",\n    \"Garnish baked dish with a dollop of sour cream and/or guacamole.\"\n  ]\n}",
+  "finish": "stop",
+  "model": "recipes-q4",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 1240,
+    "total_tokens": 1355,
+    "completion_tokens_details": {
+      "reasoning_tokens": 864
+    }
+  },
+  "seconds": 37.642211583442986
+}

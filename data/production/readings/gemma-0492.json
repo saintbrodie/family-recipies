@@ -1,0 +1,51 @@
+{
+  "cache": "0c0dccd47df4e3ae2a75e8ca4d522e3c87eb9661ea24c0500622a904ebf7cffb",
+  "id": "0492",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "01326167f8e9bb64c04f61871197dc96c2cde9eb0ff7eb7b072d279a27dd017d",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396461.239058,
+  "stats": {
+    "start_available": 24512970752,
+    "min_available": 22732210176,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"crumble sausage + onion\", \"in large skillet saute\", \"add sourkraut + 2\", \"T bread crumb\", \"combine cheese-perley\", \"garlic salt + pepper\", \"stir in kraut - let\", \"kool - shape into\", \"ball roll in flour\", \"dip in milk + egg\", \"roll in bread crumbs\", \"& fry - bake\", \"350 for\", \"20 mins\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 95,
+    "total_tokens": 201,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 8.210223084315658
+}

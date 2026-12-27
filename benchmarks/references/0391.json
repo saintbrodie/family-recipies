@@ -1,0 +1,322 @@
+{
+  "id": "0391",
+  "title": "IMG_0391",
+  "kind": "photo",
+  "hint": "The second reading includes different lines. Check for omissions. Confirm card boundaries, line types and both sides before approval.",
+  "comment": "",
+  "segments": [
+    {
+      "id": "0391-01",
+      "kind": "note",
+      "text": "FILLING: 2 15 oz. containers of Frigo Part Skim Ricotta Cheese",
+      "box": [
+        0.12063953690272228,
+        0.03389830538695848,
+        0.5901162834619971,
+        0.044794188861985496
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0391-02",
+      "kind": "note",
+      "text": "6 eggs",
+      "box": [
+        0.2222300131879494,
+        0.07736694784824061,
+        0.06280741462884579,
+        0.05004426064849188
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0391-03",
+      "kind": "note",
+      "text": "1 cup granulated sugar",
+      "box": [
+        0.22083334428922846,
+        0.1274509798114063,
+        0.2166666519770984,
+        0.0493044680025041
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0391-04",
+      "kind": "note",
+      "text": "2 tsp. vanilla",
+      "box": [
+        0.22232089945017974,
+        0.1731595179103711,
+        0.11349773751269177,
+        0.04617243067115617
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0391-05",
+      "kind": "note",
+      "text": "1/4 cup reconstituted lemon juice",
+      "box": [
+        0.225000014138382,
+        0.21549636816914342,
+        0.2916666456815691,
+        0.04920951390670514
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0391-06",
+      "kind": "note",
+      "text": "CRUST: 12 double graham crackers",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": true
+    },
+    {
+      "id": "0391-07",
+      "kind": "note",
+      "text": "1/4 cup sugar",
+      "box": [
+        0.22220785177054395,
+        0.3146713423356444,
+        0.11808429814417873,
+        0.04983820234026237
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0391-08",
+      "kind": "note",
+      "text": "1/4 cup butter",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": true
+    },
+    {
+      "id": "0391-09",
+      "kind": "note",
+      "text": "Mix and press into a 9 x 13 inch pan",
+      "box": [
+        0.22083334274627428,
+        0.4019370466918546,
+        0.33333332284078454,
+        0.05884726572844934
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0391-10",
+      "kind": "note",
+      "text": "Beat together Ricotta and eggs. Add sugar, lemon juice, vanilla, and",
+      "box": [
+        0.12083332918184334,
+        0.4703389820704553,
+        0.6333333291363139,
+        0.05932203389830504
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": false
+    },
+    {
+      "id": "0391-11",
+      "kind": "note",
+      "text": "beat well.",
+      "box": [
+        0.12038193627297356,
+        0.5281644881214617,
+        0.08495409898133299,
+        0.045601990263340886
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": false
+    },
+    {
+      "id": "0391-12",
+      "kind": "note",
+      "text": "Pour mixture into crust and bake at 300 degrees for approximately one",
+      "box": [
+        0.12194361740860123,
+        0.564553717158755,
+        0.6296291026705131,
+        0.06580099701592768
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": true
+    },
+    {
+      "id": "0391-13",
+      "kind": "note",
+      "text": "hour. Edges should be slightly brown and filling should be firm. Remove",
+      "box": [
+        0.12209301780783192,
+        0.6245733791466292,
+        0.6293604724366619,
+        0.051194539658959815
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": true
+    },
+    {
+      "id": "0391-14",
+      "kind": "note",
+      "text": "from oven and let cool for ten minutes.",
+      "box": [
+        0.1206395399747001,
+        0.6723549488102591,
+        0.3473837165380028,
+        0.044368600729879915
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": true
+    },
+    {
+      "id": "0391-15",
+      "kind": "note",
+      "text": "TOPPING: 1 1/2 cup sour cream 3 TBL sugar",
+      "box": [
+        0.12063954030662774,
+        0.72013651907837,
+        0.4113371968576748,
+        0.051194539658959815
+      ],
+      "checked": false,
+      "flagged": false,
+      "critical": true
+    },
+    {
+      "id": "0391-16",
+      "kind": "note",
+      "text": "Blend topping ingredients together, spread over cake and return to oven",
+      "box": [
+        0.12083332501517677,
+        0.7548426157522491,
+        0.6333333291363138,
+        0.05888287264844705
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": false
+    },
+    {
+      "id": "0391-17",
+      "kind": "note",
+      "text": "and bake for ten more minutes. Remove from oven and let cool. Garnish",
+      "box": [
+        0.12201322751817822,
+        0.8084358556401351,
+        0.6295191827294997,
+        0.05930912119424381
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": true
+    },
+    {
+      "id": "0391-18",
+      "kind": "note",
+      "text": "with fruit pie filling or with fresh fruit. Serves 12.",
+      "box": [
+        0.12209303486398747,
+        0.8600682603129561,
+        0.42877905512667613,
+        0.054607506814360884
+      ],
+      "checked": false,
+      "flagged": true,
+      "critical": true
+    }
+  ],
+  "revision": 0,
+  "approved": false,
+  "source": {
+    "file": "photos/IMG_0391.JPG",
+    "rotation_after_exif_ccw": 0,
+    "oriented_source_size": [
+      4032,
+      3024
+    ],
+    "size": [
+      3878,
+      1651
+    ],
+    "cleaned_to_oriented_source": [
+      [
+        1.0323284518052787,
+        0.0,
+        0.0
+      ],
+      [
+        0.018088930611998455,
+        1.025961146690199,
+        936.1834229403947
+      ],
+      [
+        6.58064836127116e-06,
+        7.3338744596314885e-06,
+        1.006692116672432
+      ]
+    ],
+    "sha256": "462f60c895959ab47085f2917cf490b009d3678e448b2d5d8da28fbed2d9a2b0",
+    "source_sha256": "920b1554747f649e110c5735da8cf6562b1b8ed2e51b752dc022d4c19213fbf7",
+    "orientation_candidates": [
+      [
+        556.5166987416422,
+        0
+      ],
+      [
+        122.65636364304328,
+        180
+      ],
+      [
+        0.0,
+        270
+      ],
+      [
+        0.0,
+        90
+      ]
+    ],
+    "uncertain_orientation": false,
+    "full_frame": false,
+    "derivatives": {
+      "archive/cleaned/0391.jpg": "462f60c895959ab47085f2917cf490b009d3678e448b2d5d8da28fbed2d9a2b0",
+      "cache/source/0391.jpg": "2481965fb9c5781dd1c6bbdcd3f266d19815171c27111169d1d49e196115de80",
+      "archive/previews/0391.jpg": "30c2bcf6b05a01c369ed859c81ca72230e5c737d8e72ae6978c71f5e574e86c0",
+      "cache/ocr/0391.json": "676287aa143a1eff6432824e4ceca525ce152b6d5a4f7f837d74e30bca342454"
+    }
+  },
+  "reader": "Local draft · gemma with q4 and Apple Vision",
+  "split": "production"
+}

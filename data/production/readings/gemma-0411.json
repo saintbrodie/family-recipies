@@ -1,0 +1,51 @@
+{
+  "cache": "cb36e60a5815b459e94a063def981956159d5470b26c9c7bb9a338e0ecbd7693",
+  "id": "0411",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "187cf1d186647a6ed9e4967e8b16a0c11dbbb5c799d27bf11863d96b3fa66538",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798395655.9838872,
+  "stats": {
+    "start_available": 24444157952,
+    "min_available": 22712844288,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Banana Date Cake\", \"1/2 Cup shortening\", \"1 1/2 Cups sugar\", \"2 eggs\", \"1 Cup mashed banana\", \"1 tsp vanilla\", \"2 cups sifted flour all purpose\", \"1 tsp soda - 1/2 tsp salt\", \"1/2 Cup buttermilk\", \"1/2 cup cut up dates\", \"1/2 cup chopped nuts\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 85,
+    "total_tokens": 191,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 7.512974167242646
+}

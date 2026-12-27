@@ -1,0 +1,51 @@
+{
+  "cache": "8fe5b71cb56862676f99de998f4c092c49397cfdfdf1a5abee67a9417d783da4",
+  "id": "0552",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "d9159cc77e11d56f1770046998dee8128abe513a953610409fe5948382f251e8",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798397008.241475,
+  "stats": {
+    "start_available": 25475694592,
+    "min_available": 23577427968,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"I Butter Scotch Cookies 2-14-74\", \"Preheat oven 375°. Sift together\", \"2 1/4 cups sifted flour, 1 tesp.\", \"baking soda, 1 teasp. salt - set\", \"aside. Combine 1 cup softened\", \"butter or shortening - 3/4 cup white\", \"sugar - 3/4 cup firmly packed brown\", \"sugar, 1 teasp vanilla - 1/2 teasp.\", \"water. beat till creamy.\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 118,
+    "total_tokens": 224,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 9.445785042829812
+}

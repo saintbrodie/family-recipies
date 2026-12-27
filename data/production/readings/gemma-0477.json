@@ -1,0 +1,51 @@
+{
+  "cache": "be18ff451ab662e6ab7586650d46987d7eef350a9b08a42e53f2362fccdc14ee",
+  "id": "0477",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "0e8f487844a0ef52bb9a3a7ef30eafa95210ab16fdcd8e9c50a8475a98495777",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396308.0477061,
+  "stats": {
+    "start_available": 24877449216,
+    "min_available": 23051436032,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"and elastic (6 to 8 mins tot). Place in a\", \"greased bowl, turn once [?] greased surface\", \"cover; let rise in a warm place till\", \"double (1 to 1 1/2 hour) [?] punch down. Divide\", \"in half. Let rest [?] mins.\", \"Roll each portion w. 12 x 5 inch\", \"rectangle. Sprinkle each with half of\", \"the cheese, onion & chile pepper.\", \"Roll up\", \"from a short side; pinch [?] Place\", \"each roll in a greased 8 1/2 inch\", \"loaf pan. Cover; let rise nearly\", \"double (about 1 hr). Bake in a 375°\", \"oven 40 mins or till done.\", \"Makes 2 [?]\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 179,
+    "total_tokens": 285,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 13.182967250235379
+}

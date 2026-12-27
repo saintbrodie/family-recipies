@@ -1,0 +1,50 @@
+{
+  "cache": "21913ae6ace2d104e984fc471878808f4739d6c23f3c603c5d1ac27de58daa79",
+  "id": "0399",
+  "args": {
+    "image": "cc09171822711d54feb0bf142e70735787f54e7d9f5a6d304eaf69bac86261e2",
+    "model": "qwen/qwen3.8-27b",
+    "fingerprint": "d5dfbc78c9fc8904b1448e0145b86fdd0ff64b8881d073aced4f959bc2a3a466",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": "none",
+    "adapter": "34e498ed68d95be742e73862c1a05bcef6b22a5621d6879f30a53f322a24a66b"
+  },
+  "time": 1798350436.029406,
+  "stats": {
+    "start_available": 29173923840,
+    "min_available": 26046103552,
+    "start_swap": 17566990336,
+    "peak_swap": 17566990336
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Salt Risin Bread\", \"3 medium potatoes\", \"3 tablespoons Corn meal\", \"1 teaspoon sugar\", \"4 Cups boiling water\", \"4 flour\", \"2 Cup lukewarm milk\", \"1 Cup water - ½ teaspoon soda\", \"2 teaspoons salt\", \"2 tablespoon melted\", \"shortening.\"]}",
+  "finish": "stop",
+  "model": "recipes-q38",
+  "usage": {
+    "prompt_tokens": 93,
+    "completion_tokens": 69,
+    "total_tokens": 162,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 11.002853000536561
+}

@@ -1,0 +1,51 @@
+{
+  "cache": "1de7b94a8dbdd54131b4638904e3c2a1606b3ca2f87eab5b68579bfe9ba7a6cd",
+  "id": "0519",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "e8b07b8d8c2bca5d8b45f8c32ee4aba9173a69c1e1eed421325dc4f1fac68ed1",
+    "model": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "fingerprint": "c1aaf74e63486720b8aa2dfe392056f3eb7e195618259f52f4869ced57a4327f",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798393945.423585,
+  "stats": {
+    "start_available": 17616830464,
+    "min_available": 14132428800,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"bring to boil. Remove from\", \"flame; add nuts and vanilla.\", \"Arrange a layer of wafers in baking\", \"dish; add mixture (enough to\", \"cover) add another layer of wafers\", \"and continue until all mixture\", \"is used. Last layer is wafers on\", \"top. Refrigerate over nite.\", \"Serve with whip cream.\", \"(I used a small square glass\", \"baking dish).\", \"The Sloppy Joe recipe is\", \"Cristy's.\", \"The cake is Rose Ann's.\"]}",
+  "finish": "stop",
+  "model": "recipes-q4",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 384,
+    "total_tokens": 499,
+    "completion_tokens_details": {
+      "reasoning_tokens": 259
+    }
+  },
+  "seconds": 15.164725250564516
+}

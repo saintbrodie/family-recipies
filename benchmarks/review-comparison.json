@@ -1,0 +1,980 @@
+{
+  "reference": "da52258f98aed4b5",
+  "results": {
+    "Apple Vision": {
+      "0385": {
+        "chars": 908,
+        "words": 159,
+        "char_edits": 213,
+        "word_edits": 41,
+        "checks": [
+          {
+            "segment": "0385-02",
+            "phrase": "1 lb lasagna noodles",
+            "fraction": false,
+            "matched": false
+          },
+          {
+            "segment": "0385-03",
+            "phrase": "2 15 oz containers",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-04",
+            "phrase": "2 eggs",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-05",
+            "phrase": "1 tbsp parsley",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-06",
+            "phrase": "1/2 cup frigo grated",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0385-07",
+            "phrase": "1 1/2 tsp salt",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0385-08",
+            "phrase": "1/4 tsp pepper",
+            "fraction": true,
+            "matched": false
+          },
+          {
+            "segment": "0385-10",
+            "phrase": "8 oz frigo shredded provolone",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-11",
+            "phrase": "8 oz frigo or frigo truly lite shredded mozzarella",
+            "fraction": false,
+            "matched": true
+          }
+        ]
+      },
+      "0399": {
+        "chars": 202,
+        "words": 35,
+        "char_edits": 87,
+        "word_edits": 25,
+        "checks": [
+          {
+            "segment": "0399-02",
+            "phrase": "3 medium potatoes",
+            "fraction": false,
+            "matched": false
+          },
+          {
+            "segment": "0399-03",
+            "phrase": "3 tbsp corn meal",
+            "fraction": false,
+            "matched": false
+          },
+          {
+            "segment": "0399-04",
+            "phrase": "1 tsp sugar",
+            "fraction": false,
+            "matched": false
+          },
+          {
+            "segment": "0399-05",
+            "phrase": "4 cup boiling water",
+            "fraction": false,
+            "matched": false
+          },
+          {
+            "segment": "0399-07",
+            "phrase": "2 cup lukewarm milk",
+            "fraction": false,
+            "matched": false
+          },
+          {
+            "segment": "0399-08",
+            "phrase": "1 cup water",
+            "fraction": false,
+            "matched": false
+          },
+          {
+            "segment": "0399-09",
+            "phrase": "1/8 tsp soda",
+            "fraction": true,
+            "matched": false
+          },
+          {
+            "segment": "0399-10",
+            "phrase": "2 tsp salt",
+            "fraction": false,
+            "matched": false
+          },
+          {
+            "segment": "0399-11",
+            "phrase": "2 tbsp melted shortening",
+            "fraction": false,
+            "matched": false
+          }
+        ]
+      },
+      "0535": {
+        "chars": 288,
+        "words": 51,
+        "char_edits": 33,
+        "word_edits": 18,
+        "checks": [
+          {
+            "segment": "0535-04",
+            "phrase": "3 cup cooked and mashed sweet potatoes",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-05",
+            "phrase": "1 cup sugar",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-06",
+            "phrase": "1/3 cup butter",
+            "fraction": true,
+            "matched": false
+          },
+          {
+            "segment": "0535-06",
+            "phrase": "3 tbsp melted",
+            "fraction": false,
+            "matched": false
+          },
+          {
+            "segment": "0535-07",
+            "phrase": "2 eggs",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-08",
+            "phrase": "1 tsp vanilla",
+            "fraction": false,
+            "matched": false
+          },
+          {
+            "segment": "0535-09",
+            "phrase": "1 tsp ground cinnamon",
+            "fraction": false,
+            "matched": false
+          },
+          {
+            "segment": "0535-10",
+            "phrase": "1/4 tsp ground nutmeg",
+            "fraction": true,
+            "matched": false
+          },
+          {
+            "segment": "0535-11",
+            "phrase": "1/4 cup heavy cream half and half or whole milk",
+            "fraction": true,
+            "matched": false
+          }
+        ]
+      },
+      "0607": {
+        "chars": 320,
+        "words": 59,
+        "char_edits": 269,
+        "word_edits": 54,
+        "checks": []
+      }
+    },
+    "qwen/qwen3.8-27b": {
+      "0385": {
+        "chars": 908,
+        "words": 159,
+        "char_edits": 105,
+        "word_edits": 23,
+        "checks": [
+          {
+            "segment": "0385-02",
+            "phrase": "1 lb lasagna noodles",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-03",
+            "phrase": "2 15 oz containers",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-04",
+            "phrase": "2 eggs",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-05",
+            "phrase": "1 tbsp parsley",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-06",
+            "phrase": "1/2 cup frigo grated",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0385-07",
+            "phrase": "1 1/2 tsp salt",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0385-08",
+            "phrase": "1/4 tsp pepper",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0385-10",
+            "phrase": "8 oz frigo shredded provolone",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-11",
+            "phrase": "8 oz frigo or frigo truly lite shredded mozzarella",
+            "fraction": false,
+            "matched": true
+          }
+        ]
+      },
+      "0399": {
+        "chars": 202,
+        "words": 35,
+        "char_edits": 6,
+        "word_edits": 4,
+        "checks": [
+          {
+            "segment": "0399-02",
+            "phrase": "3 medium potatoes",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-03",
+            "phrase": "3 tbsp corn meal",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-04",
+            "phrase": "1 tsp sugar",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-05",
+            "phrase": "4 cup boiling water",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-07",
+            "phrase": "2 cup lukewarm milk",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-08",
+            "phrase": "1 cup water",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-09",
+            "phrase": "1/8 tsp soda",
+            "fraction": true,
+            "matched": false
+          },
+          {
+            "segment": "0399-10",
+            "phrase": "2 tsp salt",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-11",
+            "phrase": "2 tbsp melted shortening",
+            "fraction": false,
+            "matched": true
+          }
+        ]
+      },
+      "0535": {
+        "chars": 288,
+        "words": 51,
+        "char_edits": 11,
+        "word_edits": 2,
+        "checks": [
+          {
+            "segment": "0535-04",
+            "phrase": "3 cup cooked and mashed sweet potatoes",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-05",
+            "phrase": "1 cup sugar",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-06",
+            "phrase": "1/3 cup butter",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0535-06",
+            "phrase": "3 tbsp melted",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-07",
+            "phrase": "2 eggs",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-08",
+            "phrase": "1 tsp vanilla",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-09",
+            "phrase": "1 tsp ground cinnamon",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-10",
+            "phrase": "1/4 tsp ground nutmeg",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0535-11",
+            "phrase": "1/4 cup heavy cream half and half or whole milk",
+            "fraction": true,
+            "matched": true
+          }
+        ]
+      },
+      "0607": {
+        "chars": 320,
+        "words": 59,
+        "char_edits": 17,
+        "word_edits": 8,
+        "checks": []
+      }
+    },
+    "gemma-4-31b-it-mlx": {
+      "0385": {
+        "chars": 908,
+        "words": 159,
+        "char_edits": 108,
+        "word_edits": 24,
+        "checks": [
+          {
+            "segment": "0385-02",
+            "phrase": "1 lb lasagna noodles",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-03",
+            "phrase": "2 15 oz containers",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-04",
+            "phrase": "2 eggs",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-05",
+            "phrase": "1 tbsp parsley",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-06",
+            "phrase": "1/2 cup frigo grated",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0385-07",
+            "phrase": "1 1/2 tsp salt",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0385-08",
+            "phrase": "1/4 tsp pepper",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0385-10",
+            "phrase": "8 oz frigo shredded provolone",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-11",
+            "phrase": "8 oz frigo or frigo truly lite shredded mozzarella",
+            "fraction": false,
+            "matched": true
+          }
+        ]
+      },
+      "0399": {
+        "chars": 202,
+        "words": 35,
+        "char_edits": 6,
+        "word_edits": 4,
+        "checks": [
+          {
+            "segment": "0399-02",
+            "phrase": "3 medium potatoes",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-03",
+            "phrase": "3 tbsp corn meal",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-04",
+            "phrase": "1 tsp sugar",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-05",
+            "phrase": "4 cup boiling water",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-07",
+            "phrase": "2 cup lukewarm milk",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-08",
+            "phrase": "1 cup water",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-09",
+            "phrase": "1/8 tsp soda",
+            "fraction": true,
+            "matched": false
+          },
+          {
+            "segment": "0399-10",
+            "phrase": "2 tsp salt",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-11",
+            "phrase": "2 tbsp melted shortening",
+            "fraction": false,
+            "matched": true
+          }
+        ]
+      },
+      "0535": {
+        "chars": 288,
+        "words": 51,
+        "char_edits": 19,
+        "word_edits": 5,
+        "checks": [
+          {
+            "segment": "0535-04",
+            "phrase": "3 cup cooked and mashed sweet potatoes",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-05",
+            "phrase": "1 cup sugar",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-06",
+            "phrase": "1/3 cup butter",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0535-06",
+            "phrase": "3 tbsp melted",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-07",
+            "phrase": "2 eggs",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-08",
+            "phrase": "1 tsp vanilla",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-09",
+            "phrase": "1 tsp ground cinnamon",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-10",
+            "phrase": "1/4 tsp ground nutmeg",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0535-11",
+            "phrase": "1/4 cup heavy cream half and half or whole milk",
+            "fraction": true,
+            "matched": true
+          }
+        ]
+      },
+      "0607": {
+        "chars": 320,
+        "words": 59,
+        "char_edits": 18,
+        "word_edits": 5,
+        "checks": []
+      }
+    },
+    "qwen4-35b-a3b-mlx": {
+      "0385": {
+        "chars": 908,
+        "words": 159,
+        "char_edits": 105,
+        "word_edits": 23,
+        "checks": [
+          {
+            "segment": "0385-02",
+            "phrase": "1 lb lasagna noodles",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-03",
+            "phrase": "2 15 oz containers",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-04",
+            "phrase": "2 eggs",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-05",
+            "phrase": "1 tbsp parsley",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-06",
+            "phrase": "1/2 cup frigo grated",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0385-07",
+            "phrase": "1 1/2 tsp salt",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0385-08",
+            "phrase": "1/4 tsp pepper",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0385-10",
+            "phrase": "8 oz frigo shredded provolone",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-11",
+            "phrase": "8 oz frigo or frigo truly lite shredded mozzarella",
+            "fraction": false,
+            "matched": true
+          }
+        ]
+      },
+      "0399": {
+        "chars": 202,
+        "words": 35,
+        "char_edits": 7,
+        "word_edits": 5,
+        "checks": [
+          {
+            "segment": "0399-02",
+            "phrase": "3 medium potatoes",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-03",
+            "phrase": "3 tbsp corn meal",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-04",
+            "phrase": "1 tsp sugar",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-05",
+            "phrase": "4 cup boiling water",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-07",
+            "phrase": "2 cup lukewarm milk",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-08",
+            "phrase": "1 cup water",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-09",
+            "phrase": "1/8 tsp soda",
+            "fraction": true,
+            "matched": false
+          },
+          {
+            "segment": "0399-10",
+            "phrase": "2 tsp salt",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-11",
+            "phrase": "2 tbsp melted shortening",
+            "fraction": false,
+            "matched": true
+          }
+        ]
+      },
+      "0535": {
+        "chars": 288,
+        "words": 51,
+        "char_edits": 10,
+        "word_edits": 2,
+        "checks": [
+          {
+            "segment": "0535-04",
+            "phrase": "3 cup cooked and mashed sweet potatoes",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-05",
+            "phrase": "1 cup sugar",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-06",
+            "phrase": "1/3 cup butter",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0535-06",
+            "phrase": "3 tbsp melted",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-07",
+            "phrase": "2 eggs",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-08",
+            "phrase": "1 tsp vanilla",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-09",
+            "phrase": "1 tsp ground cinnamon",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-10",
+            "phrase": "1/4 tsp ground nutmeg",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0535-11",
+            "phrase": "1/4 cup heavy cream half and half or whole milk",
+            "fraction": true,
+            "matched": true
+          }
+        ]
+      },
+      "0607": {
+        "chars": 320,
+        "words": 59,
+        "char_edits": 5,
+        "word_edits": 5,
+        "checks": []
+      }
+    },
+    "Codex draft (assisted)": {
+      "0385": {
+        "chars": 908,
+        "words": 159,
+        "char_edits": 0,
+        "word_edits": 0,
+        "checks": [
+          {
+            "segment": "0385-02",
+            "phrase": "1 lb lasagna noodles",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-03",
+            "phrase": "2 15 oz containers",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-04",
+            "phrase": "2 eggs",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-05",
+            "phrase": "1 tbsp parsley",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-06",
+            "phrase": "1/2 cup frigo grated",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0385-07",
+            "phrase": "1 1/2 tsp salt",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0385-08",
+            "phrase": "1/4 tsp pepper",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0385-10",
+            "phrase": "8 oz frigo shredded provolone",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0385-11",
+            "phrase": "8 oz frigo or frigo truly lite shredded mozzarella",
+            "fraction": false,
+            "matched": true
+          }
+        ]
+      },
+      "0399": {
+        "chars": 202,
+        "words": 35,
+        "char_edits": 0,
+        "word_edits": 0,
+        "checks": [
+          {
+            "segment": "0399-02",
+            "phrase": "3 medium potatoes",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-03",
+            "phrase": "3 tbsp corn meal",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-04",
+            "phrase": "1 tsp sugar",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-05",
+            "phrase": "4 cup boiling water",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-07",
+            "phrase": "2 cup lukewarm milk",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-08",
+            "phrase": "1 cup water",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-09",
+            "phrase": "1/8 tsp soda",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0399-10",
+            "phrase": "2 tsp salt",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0399-11",
+            "phrase": "2 tbsp melted shortening",
+            "fraction": false,
+            "matched": true
+          }
+        ]
+      },
+      "0535": {
+        "chars": 288,
+        "words": 51,
+        "char_edits": 0,
+        "word_edits": 0,
+        "checks": [
+          {
+            "segment": "0535-04",
+            "phrase": "3 cup cooked and mashed sweet potatoes",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-05",
+            "phrase": "1 cup sugar",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-06",
+            "phrase": "1/3 cup butter",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0535-06",
+            "phrase": "3 tbsp melted",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-07",
+            "phrase": "2 eggs",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-08",
+            "phrase": "1 tsp vanilla",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-09",
+            "phrase": "1 tsp ground cinnamon",
+            "fraction": false,
+            "matched": true
+          },
+          {
+            "segment": "0535-10",
+            "phrase": "1/4 tsp ground nutmeg",
+            "fraction": true,
+            "matched": true
+          },
+          {
+            "segment": "0535-11",
+            "phrase": "1/4 cup heavy cream half and half or whole milk",
+            "fraction": true,
+            "matched": true
+          }
+        ]
+      },
+      "0607": {
+        "chars": 320,
+        "words": 59,
+        "char_edits": 0,
+        "word_edits": 0,
+        "checks": []
+      }
+    }
+  }
+}

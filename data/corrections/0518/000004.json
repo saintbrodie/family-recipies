@@ -1,0 +1,353 @@
+{
+  "id": "0518",
+  "title": "Sloppy Joes & Bakeless Cake",
+  "kind": "sheet",
+  "hint": "The name and date are at the top. Credits appear on 0519. Keep them separate from the writer.",
+  "comment": "",
+  "segments": [
+    {
+      "id": "0518-01",
+      "kind": "note",
+      "box": [
+        0.01,
+        0,
+        0.98,
+        0.08
+      ],
+      "text": "Dorothy Preston   Feb 15-77.",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0518-02",
+      "kind": "title",
+      "box": [
+        0.01,
+        0.08,
+        0.98,
+        0.09
+      ],
+      "text": "Sloppy Joes.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0518-03",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.17,
+        0.98,
+        0.05
+      ],
+      "text": "6 lb ground beef",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0518-04",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.21,
+        0.98,
+        0.04
+      ],
+      "text": "9 med. onions",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0518-05",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.25,
+        0.98,
+        0.04
+      ],
+      "text": "6 stalks celery (⅛ inch pieces)",
+      "flagged": false,
+      "checked": true,
+      "critical": true
+    },
+    {
+      "id": "0518-06",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.28,
+        0.98,
+        0.05
+      ],
+      "text": "3 bottles ketchup (reg size)",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0518-07",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.32,
+        0.98,
+        0.04
+      ],
+      "text": "3 cans tomato soup (reg size)",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0518-08",
+      "kind": "ingredient",
+      "box": [
+        0.18,
+        0.35,
+        0.47,
+        0.04
+      ],
+      "text": "Salt & pepper to taste.",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0518-09",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.35,
+        0.98,
+        0.07
+      ],
+      "text": "Brown meat and onions.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0518-10",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.39,
+        0.98,
+        0.07
+      ],
+      "text": "Cook celery until tender and drain.",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0518-11",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.42,
+        0.98,
+        0.07
+      ],
+      "text": "Add celery and all other ingredients. Mix well.",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0518-12",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.48,
+        0.98,
+        0.05
+      ],
+      "text": "Bake for 1 hr at 375°.",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0518-13",
+      "kind": "title",
+      "box": [
+        0.01,
+        0.55,
+        0.98,
+        0.04
+      ],
+      "text": "Bakeless Cake",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    },
+    {
+      "id": "0518-14",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.59,
+        0.98,
+        0.04
+      ],
+      "text": "1 can crushed pineapple (large # 2 can)",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0518-15",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.63,
+        0.98,
+        0.03
+      ],
+      "text": "1 lb vanilla wafers",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0518-16",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.66,
+        0.98,
+        0.04
+      ],
+      "text": "1 cup sugar",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0518-17",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.69,
+        0.98,
+        0.04
+      ],
+      "text": "¼ lb butter",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0518-18",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.72,
+        0.98,
+        0.04
+      ],
+      "text": "1 tablespoon cream (or milk)",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0518-19",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.76,
+        0.98,
+        0.04
+      ],
+      "text": "1 cup nuts",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0518-20",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.79,
+        0.98,
+        0.04
+      ],
+      "text": "½ teaspoon vanilla",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0518-21",
+      "kind": "ingredient",
+      "box": [
+        0.01,
+        0.83,
+        0.98,
+        0.04
+      ],
+      "text": "1 egg (slightly beaten",
+      "flagged": false,
+      "checked": false,
+      "critical": true
+    },
+    {
+      "id": "0518-22",
+      "kind": "instruction",
+      "box": [
+        0.01,
+        0.86,
+        0.98,
+        0.11
+      ],
+      "text": "Cream butter and sugar. Add egg and cream and pineapple. (Don't drain pineapple). Put in pan –",
+      "flagged": false,
+      "checked": false,
+      "critical": false
+    }
+  ],
+  "revision": 4,
+  "approved": false,
+  "source": {
+    "file": "photos/IMG_0518.JPG",
+    "rotation_after_exif_ccw": 0,
+    "oriented_source_size": [
+      3024,
+      4032
+    ],
+    "size": [
+      2814,
+      3454
+    ],
+    "cleaned_to_oriented_source": [
+      [
+        1.0045464352533533,
+        0.04774562034141046,
+        37.29634061149452
+      ],
+      [
+        -0.03964407577039083,
+        1.077385856572444,
+        374.58820278829404
+      ],
+      [
+        -5.929261088921531e-07,
+        1.942719679126325e-05,
+        1.0067570038630527
+      ]
+    ],
+    "sha256": "4b766b56c6d6bc974f150fb78a5bfcb74a560ac40b0090c86ac5104fabf1f1e3",
+    "source_sha256": "f0dcc745709ec31f7142299ba940fd328b81725e80ed1494bde214e9ac73daa3"
+  },
+  "reader": "Codex visual reading • pilot v1",
+  "split": "holdout",
+  "saved_at": 1798386909.755289
+}

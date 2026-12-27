@@ -1,0 +1,51 @@
+{
+  "cache": "11005377e8ca7c116e80df7c62a7cbb5c01645ba21e5d54ac9a052a78d5b625d",
+  "id": "0421",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "aad50c8f949b504e4f131322a982b1fb7863fc554ee1698dd9be72bf4636d0d0",
+    "model": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "fingerprint": "c1aaf74e63486720b8aa2dfe392056f3eb7e195618259f52f4869ced57a4327f",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798398794.52854,
+  "stats": {
+    "start_available": 17974493184,
+    "min_available": 14635040768,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\n  \"lines\": [\n    \"Carrot Cake\",\n    \"1½ cups sugar - 1 cup salad\",\n    \"oil - 3 egg yolks\",\n    \"2½ tsps water - 1 cup\",\n    \"grated carrots - Sift together\",\n    \"and add to above.\",\n    \"1½ cups of flour - 1½ tsps cinnamon\",\n    \"1 tsp nutmeg - 1 tsp allspice\",\n    \"½ tsp soda - ½ tsp salt\",\n    \"mix well & fold in 1 cup\",\n    \"nuts - 3 egg whites Bake 350\"\n  ]\n}",
+  "finish": "stop",
+  "model": "recipes-q4",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 724,
+    "total_tokens": 839,
+    "completion_tokens_details": {
+      "reasoning_tokens": 577
+    }
+  },
+  "seconds": 24.890715583227575
+}

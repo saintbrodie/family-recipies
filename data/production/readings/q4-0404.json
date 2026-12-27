@@ -1,0 +1,51 @@
+{
+  "cache": "c13ba47135f60b328672a70c9ce9a680dbb6ed140467ad22c39517f2b3f4248f",
+  "id": "0404",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "322dde02ca467eeb442c43ba07f71464976f5b68e67e5952051f6b4568ca3329",
+    "model": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "fingerprint": "c1aaf74e63486720b8aa2dfe392056f3eb7e195618259f52f4869ced57a4327f",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798398542.514936,
+  "stats": {
+    "start_available": 18123669504,
+    "min_available": 14608023552,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"from side of bowl,\", \"Cover with wax paper, let\", \"rise in warm place\", \"until double. Stir\", \"down batter with 20\", \"to 30 strokes, spoon into\", \"muffin pans. Let rise\", \"to top of pan. Bake\", \"25 minutes in hot\", \"oven (400°F). Remove\", \"from pans on rack.\", \"makes 18\"]}",
+  "finish": "stop",
+  "model": "recipes-q4",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 298,
+    "total_tokens": 413,
+    "completion_tokens_details": {
+      "reasoning_tokens": 203
+    }
+  },
+  "seconds": 12.077696749940515
+}

@@ -1,0 +1,67 @@
+{
+  "instance": {
+    "type": "llm",
+    "modelKey": "qwen4-35b-a3b-mlx",
+    "format": "safetensors",
+    "displayName": "Qwen4 35B A3B",
+    "publisher": "lmstudio-community",
+    "path": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "sizeBytes": 46023103918,
+    "indexedModelIdentifier": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "deviceIdentifier": null,
+    "paramsString": "35B",
+    "architecture": "qwen4_moe",
+    "quantization": {
+      "name": "6bit",
+      "bits": 6
+    },
+    "identifier": "recipes-q4",
+    "ttlMs": 1800000,
+    "lastUsedTime": 1798398430902,
+    "vision": true,
+    "trainedForToolUse": false,
+    "maxContextLength": 1048576,
+    "contextLength": 8192,
+    "status": "idle",
+    "queued": 0,
+    "parallel": 1,
+    "engineConfigFileEnabled": false
+  },
+  "tests": [
+    {
+      "expected": "623366",
+      "correct": true,
+      "text": "{\"code\": \"623366\"}",
+      "finish": "stop",
+      "model": "recipes-q4",
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 129,
+        "total_tokens": 179,
+        "completion_tokens_details": {
+          "reasoning_tokens": 116
+        }
+      },
+      "seconds": 10.29792754072696
+    },
+    {
+      "expected": "630687",
+      "correct": true,
+      "text": "{\"code\": \"630687\"}",
+      "finish": "stop",
+      "model": "recipes-q4",
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 115,
+        "total_tokens": 165,
+        "completion_tokens_details": {
+          "reasoning_tokens": 102
+        }
+      },
+      "seconds": 3.4291899586096406
+    }
+  ],
+  "time": 1798398431.675311,
+  "structured_mode": "prompt",
+  "verified": true
+}

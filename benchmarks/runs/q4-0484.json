@@ -1,0 +1,51 @@
+{
+  "cache": "98ed25f3817cc0b8e01e12ba1ee1f5813b902165c68cefa1bb77d17bc7a2e531",
+  "id": "0484",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "996d86709dcdff281c3d527661e48cd9aa312af6ad04fd5b0ccf6f3188caa104",
+    "model": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "fingerprint": "c1aaf74e63486720b8aa2dfe392056f3eb7e195618259f52f4869ced57a4327f",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798393730.1033049,
+  "stats": {
+    "start_available": 16404578304,
+    "min_available": 13901283328,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": false,
+  "text": "{\n  \"lines\": [\n    \"Rice + Beans\",\n    \"Vegetable cooking Spray\",\n    \"1/2 cup onions chopped\",\n    \"1/2 cup celery, chopped\",\n    \"1/2 cup green pepper chopped\",\n    \"2 cloves garlic, minced\",\n",
+  "finish": "length",
+  "model": "recipes-q4",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 1800,
+    "total_tokens": 1915,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1733
+    }
+  },
+  "seconds": 56.46160104125738
+}

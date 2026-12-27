@@ -1,0 +1,51 @@
+{
+  "cache": "db6a59b32cc6e7b0c5934a806f66bdf9c43f86ff1a7cf977c1167c7ed89eb9c8",
+  "id": "0517",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "550375790be2b980712a2845ce171976db32cf4be56b4c1fe5f0f18657dc6272",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396737.854768,
+  "stats": {
+    "start_available": 24452743168,
+    "min_available": 22880796672,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"1 gal Hot Dog sauce\", \"3 lbs Ground chuck\", \"1 large onion (Chopped)\", \"2 cloves garlic (Finely chopped)\", \"7 oz of Catsup\", \"1/2 bottle chili sauce (Heinz)\", \"7oz tomatoe paste\", \"1/2 lb can tomatoe puree\", \"2 tablespoon chili powder\", \"1/2 tsp cumin - salt\", \"In a ly pot crumble meat\", \"pour cold water over meat\", \"till its almost covers the m\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 106,
+    "total_tokens": 212,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 8.795108790509403
+}

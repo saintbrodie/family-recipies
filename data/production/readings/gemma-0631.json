@@ -1,0 +1,51 @@
+{
+  "cache": "9e1fd59ac7d2fb47afd131afed2c1a128dfc1d00eab9bb1f94011e354f580060",
+  "id": "0631",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "196ba53a34b99bdcf34f219485f7f5da79c21c7a1c38b8a6a5bcf20cc2cd7cb6",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798397602.0585458,
+  "stats": {
+    "start_available": 24966742016,
+    "min_available": 22681796608,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Hot Pepper Cassarole\", \"8 Hot peppers yellow Way\", \"3 or 4 med. tomatoes\", \"Velvreta Cheese or Monserilla (grated)\", \"8 Crescent rolls\", \"Cut peppers lengthwise, seed\", \"& fill with Cheese, wrap in\", \"rolls. Place in greased baking\", \"dish, dice tomatoes over the\", \"peppers & crumble the roll & bake\", \"1 hr - 325°\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 97,
+    "total_tokens": 203,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 8.260009000077844
+}

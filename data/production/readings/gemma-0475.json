@@ -1,0 +1,51 @@
+{
+  "cache": "f516f95ebf9c8a714901e68574c44fc16babc586bc8267c7ec0462aaabbbbd71",
+  "id": "0475",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "f7b50b06e4e65b4ed747d618e0664ce8d26934baf68b7a6dfe1e4b510d281ba1",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396278.6325,
+  "stats": {
+    "start_available": 24809127936,
+    "min_available": 22678110208,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Chicken & Rice Casserole\", \"Melt 1-stick Margarine in\", \"oblong baking pan about 1 1/2\", \"inches deep.\", \"Sprinkle 1- box Uncle Ben's\", \"Fast Cooking & long grain\", \"and Wild Rice.\", \"The packet of seasoning that\", \"came in the box of Rice,\", \"Sprinkle it over the Rice.\", \"Next put 1 med. green Sweet\", \"Pepper chopped, over seasoning\", \"1 small can chopped pimientos\", \"and Sweet peppers.\", \"1 small can (8oz) stemmed\", \"mushrooms.\", \"Pour 1 [?] chicken and\", \"place chicken over\", \"Rice etc. Cook 1 large fryer\", \"Remove skin\", \"bones, break into bite size\", \"pieces.\", \"Pour 2 cans Cream of mush-\", \"room soup & 2 cans cold\", \"Water, Cover bake at 350° for\", \"1 hour\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 207,
+    "total_tokens": 313,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 14.980850665830076
+}

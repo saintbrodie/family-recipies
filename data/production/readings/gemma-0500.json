@@ -1,0 +1,51 @@
+{
+  "cache": "eb517c9b62d7b562f0649ef24e873d6a22a6519fcac11ba1693204c937a4fe40",
+  "id": "0500",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "6a97e6e0ba120d37454db82ee0c8cf75675ca5723e64b342f44a372f6d9fe298",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396562.753408,
+  "stats": {
+    "start_available": 24796135424,
+    "min_available": 22999842816,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Magic Cookie Bars\", \"(Makes 24 bars)\", \"½ cup margarine or butter\", \"1½ cups graham cracker\", \"crumbs\", \"1 (14-ounce) can\", \"Eagle\\u0000 Brand Sweetened\", \"Condensed Milk\", \"(NOT evaporated milk)\", \"1 (6-ounce) package\", \"semi-sweet chocolate\", \"morsels\", \"1 (3½-ounce) can flaked\", \"coconut (1½ cups)\", \"1 cup chopped nuts\", \"Preheat oven to 350\\u0000 (325\\u0000 for glass dish). In\", \"13x9-inch baking pan, melt margarine in\", \"oven. Sprinkle crumbs over margarine; mix\", \"together and press into pan. Pour sweetened\", \"condensed milk evenly over crumbs. Top evenly\", \"with remaining ingredients; press down firmly.\", \"Bake 25 to 30 minutes or until lightly browned.\", \"Cool thoroughly before cutting. Store loosely covered\", \"at room temperature.\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 226,
+    "total_tokens": 332,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 16.123885832726955
+}

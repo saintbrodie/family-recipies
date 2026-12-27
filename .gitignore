@@ -1,10 +1,4 @@
 .DS_Store
 .venv/
 __pycache__/
-photos/
-archive/
-cache/
 backups/
-data/
-exports/
-benchmarks/

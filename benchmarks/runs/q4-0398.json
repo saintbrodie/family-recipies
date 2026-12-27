@@ -1,0 +1,51 @@
+{
+  "cache": "2c44c068bce14286fbf83c5f3a1b98c5a3d206dd86fc9935740cd5dc0b6c0f10",
+  "id": "0398",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "34ed55a0b090749b5d4887a987d50e1e7c87af781ab7936780dd255481add0d2",
+    "model": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "fingerprint": "c1aaf74e63486720b8aa2dfe392056f3eb7e195618259f52f4869ced57a4327f",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798393570.557873,
+  "stats": {
+    "start_available": 16976773120,
+    "min_available": 14044250112,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\"lines\":[\"Blind\",\"27 1/2 by 52 1/2\",\"fold into nut mixture.\",\"Mix well. Pour into a\",\"greased & waxed paper\",\"lined 9 x 5 x 3 loaf pan\",\"Bake at 300° for 1 hour\",\"and 45 mins. Cool 10\",\"mins in pan before\",\"removing to a wire rack\"]}",
+  "finish": "stop",
+  "model": "recipes-q4",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 274,
+    "total_tokens": 389,
+    "completion_tokens_details": {
+      "reasoning_tokens": 184
+    }
+  },
+  "seconds": 11.048763833008707
+}

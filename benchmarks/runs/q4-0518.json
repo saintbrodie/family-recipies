@@ -1,0 +1,51 @@
+{
+  "cache": "58c11ba76696661d01b0a22bcad31ab1b5571017b37f5cc5ec1da72981098ebb",
+  "id": "0518",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "6d5bf15d58dd7015696316344ab2da87e60a85d9756422a40efc8ae24fb0905f",
+    "model": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "fingerprint": "c1aaf74e63486720b8aa2dfe392056f3eb7e195618259f52f4869ced57a4327f",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798393930.25333,
+  "stats": {
+    "start_available": 16885563392,
+    "min_available": 13585154048,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\n  \"lines\": [\n    \"Dorothy Preston\",\n    \"Feb 15-77.\",\n    \"Sloppy Joes\",\n    \"6 lb ground beef\",\n    \"9 med. onions\",\n    \"6 stalks celery (1/8 inch pieces)\",\n    \"3 bottles ketchup (reg size)\",\n    \"3 cans tomato soup (reg size)\",\n    \"\\\"Salt & pepper to taste. Brown meat\",\n    \"and onions. Cook celery until\",\n    \"tender and drain. Add celery and all\",\n    \"other ingredients. Mix well.\\\"\",\n    \"Bake for 1 hr at 375°\",\n    \"Bakeless Cake\",\n    \"1 can crushed pineapple (large # 2 can)\",\n    \"1 lb vanilla wafers\",\n    \"1 cup sugar\",\n    \"1/4 lb butter\",\n    \"1 tablespoon cream (or milk)\",\n    \"1 cup nuts\",\n    \"1/2 teaspoon vanilla\",\n    \"1 egg (slightly beaten)\",\n    \"\\\"Cream butter and sugar. Add\",\n    \"egg and cream and pineapple. (Don't\",\n    \"drain pineapple). Put in pan-\"\n  ]\n}",
+  "finish": "stop",
+  "model": "recipes-q4",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 375,
+    "total_tokens": 490,
+    "completion_tokens_details": {
+      "reasoning_tokens": 102
+    }
+  },
+  "seconds": 15.08633904159069
+}

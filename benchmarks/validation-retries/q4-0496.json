@@ -1,0 +1,51 @@
+{
+  "cache": "cf24e4edb03c90eb211613ce33ebddd98d1e3745f298786f57cbbc9600d2b0b8",
+  "id": "0496",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "5530912eaa16e373ef97be268dcefd982177feab4d9edbc2a0c8c604b8099e7b",
+    "model": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "fingerprint": "c1aaf74e63486720b8aa2dfe392056f3eb7e195618259f52f4869ced57a4327f",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 3200,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798394522.7831922,
+  "stats": {
+    "start_available": 16336224256,
+    "min_available": 14649409536,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\n  \"lines\": [\n    \"m the well-loved Karo Pie\",\n    \"he exciting new pies to love.\",\n    \"Karo® Corn Syrup.\",\n    \"As natural to pecan pie\",\n    \"as pecans. Now Karo has\",\n    \"exciting new pecan pies that\",\n    \"start with the recipe you already\",\n    \"love. They're just as easy to make as the\",\n    \"classic pie. And they're all just as lovable.\",\n    \"Karo Classic Pecan Pie\",\n    \"3 eggs, slightly beaten 2 Tbsp Mazola® margarine, melted\",\n    \"1 cup KARO® light or 1 tsp vanilla\",\n    \"dark corn syrup 1½ cups pecan halves\",\n    \"1 cup sugar 1 unbaked (9\\\") pastry shell\",\n    \"Stir together first 5 ingredients until blended.\",\n    \"Add nuts. Pour into pastry shell. Bake in\",\n    \"350°F oven 50 to 60 min. or until knife\",\n    \"inserted halfway between center and edge\",\n    \"comes out clean. Cool.\",\n    \"Chocolate Pecan Pie: Decrease sugar to\",\n    \"⅓ cup. Add 4 oz. melted semisweet chocolate.\",\n    \"Pumpkin Pecan Pie: Pumpkin Layer—Stir\",\n    \"together 1 egg, 1 cup canned pumpkin, ⅓ cup\",\n    \"sugar, ½ tsp ground cinnamon, ¼ tsp ground\",\n    \"ginger and ⅛ tsp ground cloves until blended.\",\n    \"Spread evenly in bottom of unbaked (9\\\")\",\n    \"pastry shell. Pecan Layer—Stir together 2\",\n    \"eggs, ⅔ cup corn syrup, ⅔ cup sugar, 2 Tbsp\",\n    \"melted margarine and ½ tsp vanilla. Add 1\",\n    \"pecans. Carefully spoon over pumpkin.\",\n    \"Bake in 350°F oven 60 min. or until\",\n    \"set around edges.\",\n    \"© 1986 Best Foods, CPC International Inc.\"\n  ]\n}",
+  "finish": "stop",
+  "model": "recipes-q4",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 2402,
+    "total_tokens": 2517,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1913
+    }
+  },
+  "seconds": 76.95762083306909
+}

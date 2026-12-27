@@ -1,0 +1,51 @@
+{
+  "cache": "377eaf4a6769f57bb4cf820960f3fdfff627a45760a4ed8b221761686603caa4",
+  "id": "0625",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "5d4ce30ad44da3b8cd924573c7013ba9f2053a9ca1239b8e36314807339f465e",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798397553.192535,
+  "stats": {
+    "start_available": 24952815616,
+    "min_available": 22736437248,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"2 lb Fish cod or Haddock\", \"2 cans flat Beer\", \"1 tablespoon lemon juice\", \"1 \\\" \\\" Vinegar\", \"cover fish let set overnight\", \"use flour or crushed Crackers\", \"or nothing fry in Olive Oil\", \"+ 2 cloves garlic\", \"When almost done add butter\", \"to brown\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 71,
+    "total_tokens": 177,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 6.713185542263091
+}

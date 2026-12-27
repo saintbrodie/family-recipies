@@ -1,0 +1,51 @@
+{
+  "cache": "120aed379bbb5c26d63989b997b94fe1aad25e50fd8c00d1c57da19508d7d0a8",
+  "id": "0420",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "d0ae6907da271ea12b6f073614c3bbd128bdf7160d83f14b94850516f9796af4",
+    "model": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "fingerprint": "c1aaf74e63486720b8aa2dfe392056f3eb7e195618259f52f4869ced57a4327f",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798398769.632179,
+  "stats": {
+    "start_available": 18022285312,
+    "min_available": 14676279296,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\n  \"lines\": [\n    \"STRAWBERRY SHORTCAKE\",\n    \"2 Cups Flour          ½ Tsp. Salt\",\n    \"2 Tbsp. Sugar        1 Beaten Egg\",\n    \"3 Tbsp. Baking Powder\",\n    \"½ Cup Butter or Margarine\",\n    \"2/3 Cup Light Cream\",\n    \"4 Cups Strawberries (sugared and sliced)\",\n    \"1 Cup Whipping Cream (whipped)\",\n    \"Sift dry ingredients together and cut in butter or margarine until mixture is like coarse crumbs. Combine egg and light cream and add to dry ingredients. Stir only to moisten.\",\n    \"Heat oven to 450° (hot). Spread dough mixture in 2 greased layer pans, 8x11½\\\". Dot with butter. Bake at 450° for 12 to 15 minutes or until golden. Remove cakes from pans and cool on rack for about 3 minutes.\",\n    \"Place one cake on serving plate upside down. Spoon Strawberries and whipped cream on top. Add other cake and top with additional berries and whipped cream. Serve warm.\"\n  ]\n}",
+  "finish": "stop",
+  "model": "recipes-q4",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 440,
+    "total_tokens": 555,
+    "completion_tokens_details": {
+      "reasoning_tokens": 183
+    }
+  },
+  "seconds": 16.30755295790732
+}

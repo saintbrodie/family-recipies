@@ -1,0 +1,51 @@
+{
+  "cache": "985ab0c884401416b518c90edd8b35ecad48a656d4fb1cf936e34adfc77858a3",
+  "id": "0656",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "bbc07a962e5227bd62539eadc0d6b9ce15872592bebff9b60aee2d2f812cf9c4",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798397794.8032472,
+  "stats": {
+    "start_available": 24730861568,
+    "min_available": 22675226624,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Peppers & Weiners in Sauce\", \"32 oz catsup\", \"2 gal. hot peppers sliced\", \"3 pkg. weiners - cut in bite size pieces\", \"1 pt. vinegar\", \"1 pt. oil\", \"3 cups sugar\", \"1 tsp. salt\", \"Bring vinegar, oil, sugar & salt to boil. Drop in\", \"sliced peppers & weiners & bring to a boil again - cook slowly for\", \"15 minutes, pack in clean jars, seal & can pack for 15 minutes.\", \"About 10-12 pints\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 126,
+    "total_tokens": 232,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 10.06379304267466
+}

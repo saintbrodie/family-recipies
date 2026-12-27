@@ -1,0 +1,51 @@
+{
+  "cache": "2f5298374c8c4ae478db5b7ec52d769058727a971ac1348081ed6d6e8459cf80",
+  "id": "0701",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "46cceca2c15a9e42b86cb8690b648366f4f6d48be7a21662376cf5948b4eeb45",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798398153.4424279,
+  "stats": {
+    "start_available": 25007308800,
+    "min_available": 22744793088,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Bread\", \"15 cups white flour } Robin Hood\", \"3 \\\" whole wheat flour }\", \"1 cup rolled oats quick or regular\", \"Stir so well mixed\", \"\", \"1 1/2 cups water\", \"1/2 cup sugar ( heat together to boil\", \"1/2 \\\" shortening ) and sugar etc. well\", \"                                dissolved\", \"4 tbs salt\", \"\", \"Add 2 1/4 cups cold water to this mixture\", \"then dissolve block of yeast in 1/2 cup\", \"lukewarm water and add to other liquid\", \"\", \"turn into dry ingredients and mix\", \"till nice and smooth a tiny bit more\", \"flour may be needed, turn the ball\", \"of dough into a greased pan to raise to\", \"double in bulk. Work dough with greased\", \"hands break off pieces and shape into\", \"ball of dough to fill your bulk again in can\", \"Let it raise to double bin degree oven\", \"bake 45 min in 350\", \"\", \"over\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 225,
+    "total_tokens": 331,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 15.948161374777555
+}

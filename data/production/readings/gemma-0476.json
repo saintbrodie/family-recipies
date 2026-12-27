@@ -1,0 +1,51 @@
+{
+  "cache": "4600b5ade302245a644c2afef105c2604ac21db45473bfada8cf4312cef28168",
+  "id": "0476",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "706fa121455f6beccf49fed128642ef4b34f36a46302ef4df5d22235e3777acf",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396294.8557482,
+  "stats": {
+    "start_available": 24512118784,
+    "min_available": 22730063872,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Sourdough & Jalapeno Bread\", \"1 1/2 cups sourdough starter\", \"1 package active dry yeast\", \"1/4 cup warm water (110 to 120)F.\", \"1 cup milk\", \"1/3 cup sugar\", \"1/3 cup shortening\", \"1/2 tsp salt\", \"2 cups all-purpose flour\", \"chopped onion\", \"canned whole jalapenos\", \"peppers rinsed, seeded & finely chopped\", \"1 pkg package cheese spread shredded\", \")\", \"Bring sourdough starter to room\", \"temp. Dissolve yeast in warm\", \"water in a large mixing bowl; set aside\", \"Combine milk shortening, sugar & salt.\", \"Heat & stir till shortening is\", \"almost melted. Stir into yeast mixture\", \"With 2 cups flour & starter. Mix.\", \"Stir in as much remaining flour as\", \"you can with a spoon. Turn out\", \"onto lightly floured surface. Knead in\", \"enough remaining to make a\", \"moderately stiff dough that is smooth\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 227,
+    "total_tokens": 333,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 16.215870916843414
+}

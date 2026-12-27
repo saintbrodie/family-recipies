@@ -1,0 +1,51 @@
+{
+  "cache": "11ddb9b7a521bac072a045f8ee7f7993fe55b4e66026fb097dcb4d9e7932c242",
+  "id": "0462",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "197ed36991a260b51c833c7b0c2def86b8e44538517def224bdf569fe1c81300",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798396186.628584,
+  "stats": {
+    "start_available": 24903008256,
+    "min_available": 22783934464,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Raisin Drop Cookies\", \"2 cups raisins - 1 cup water\", \"1 tsp baking soda - 2 cup sugar\", \"1 cup butter - 1 tsp vanilla\", \"3 egg beaten - 4 cups flour\", \"1/2 tsp salt - 1 tsp Cinnamon\", \"1/4 tsp nutmeg - 1 cup chopped nuts\", \"Add water to raisin & boil 5 min.\", \"& cool. Stir in baking soda let\", \"stand. Cream butter & sugar\", \"add egg & vanilla to raisin & liquid\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 114,
+    "total_tokens": 220,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 9.408554624766111
+}

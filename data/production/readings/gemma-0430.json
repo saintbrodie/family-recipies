@@ -1,0 +1,51 @@
+{
+  "cache": "dd2f61ab8abe1737322426082089a1a83326832000155856708703a3c39d6186",
+  "id": "0430",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "ed874111d7a01ef095282b09b7366287bb792d93d9a69c03ed57b2269cedb54d",
+    "model": "lmstudio-community/gemma-4-31B-it-MLX-8bit",
+    "fingerprint": "ae38920053284744c1fc51eed5fd59e08fbd56419ef172fc4dd3e0b97958acf3",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798395842.815586,
+  "stats": {
+    "start_available": 25663520768,
+    "min_available": 23679975424,
+    "start_swap": 25299517440,
+    "peak_swap": 25299517440
+  },
+  "schema_valid": true,
+  "text": "{\"lines\": [\"Cream Puffs\", \"1/2 cup butter or oils.\", \"1/2 cup sifted flour\", \"1/4 tsp salt\", \"4 large eggs\", \"Preheat Oven 400°. In medium\", \"saucepan, bring to boil 1 cup of\", \"water & the butter & salt. Remove\", \"from heat, with wooden spoon\", \"beat in flour all at once. Return\", \"to low heat (beat all the time)\"]}",
+  "finish": "stop",
+  "model": "recipes-gemma",
+  "usage": {
+    "prompt_tokens": 106,
+    "completion_tokens": 103,
+    "total_tokens": 209,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "seconds": 8.738223042339087
+}

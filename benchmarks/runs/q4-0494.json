@@ -1,0 +1,51 @@
+{
+  "cache": "2bd9f9c99daa0ac25702f568350ffb50049a36684eb503d3581bec47a36508dc",
+  "id": "0494",
+  "args": {
+    "engine": "mlx-llm-mac-arm64-apple-metal-advsimd@1.16.1",
+    "image": "84d551922df516837c38506f70fb5d317b83b1c30e665834476aeed64ffc4936",
+    "model": "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "fingerprint": "c1aaf74e63486720b8aa2dfe392056f3eb7e195618259f52f4869ced57a4327f",
+    "ctx": 8192,
+    "schema": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ],
+      "additionalProperties": false
+    },
+    "prompt": "Transcribe the central document in this image exactly as printed or handwritten, including titles, marginalia, amounts, fractions, abbreviations and spelling. Exclude adjacent cut-off documents. Ignore struck-through words entirely, without a label or placeholder. Read columns in order. One string per visible line in reading order. Use [?] for unreadable text. No commentary, no inferred steps. Reply as JSON with a lines array of strings. /no_think",
+    "temperature": 0,
+    "max_tokens": 1800,
+    "reasoning": null,
+    "adapter": "b397ef2f1b15a0a94bb1fcfdb635810f51d8747005582ea6b5c473bf09cde4fd"
+  },
+  "time": 1798393847.184469,
+  "stats": {
+    "start_available": 17271701504,
+    "min_available": 13738442752,
+    "start_swap": 25307906048,
+    "peak_swap": 25307906048
+  },
+  "schema_valid": true,
+  "text": "{\n  \"lines\": [\n    \"350°\",\n    \"35-40min Strawberry Cake\",\n    \"1 white cake mix\",\n    \"1 strawberry jello (small box)\",\n    \"2 tbsp flour\",\n    \"grease +\",\n    \"flour\",\n    \"1/2 tsp salt\",\n    \"2 9\\\" round\",\n    \"4 eggs\",\n    \"pans or\",\n    \"1/2 cup water mix\",\n    \"9x13\",\n    \"then add\",\n    \"10 oz frozen strawberries (thawed)\",\n    \"3/4 c. cooking oil\"\n  ]\n}",
+  "finish": "stop",
+  "model": "recipes-q4",
+  "usage": {
+    "prompt_tokens": 115,
+    "completion_tokens": 1344,
+    "total_tokens": 1459,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1192
+    }
+  },
+  "seconds": 44.551316916942596
+}
