@@ -162,8 +162,7 @@ def recipe_html(book,doc,edges):
         parts.append(f'<h3>IMG_{key} · {h(label)}</h3><div class="source"><figure data-photo="{key}" data-edge="{edges[asset]}"><img src="../assets/{asset}.jpg" alt="Source photograph {key}"></figure><div class="transcript">{originals(lines)}</div></div>')
     parts.append('</details>')
     if doc in book['recipes']:
-        writer='<label>Who wrote the card? <span>(optional)</span><input name="writer" maxlength="120"></label>' if doc['format']=='Handwritten' else ''
-        parts.append(catalog.template('feedback-form.html',writer=writer))
+        parts.append(catalog.template('feedback-form.html'))
     parts.append('</article>')
     parts.append('<footer>Private family edition · US measures · Cooking drafts have not been kitchen-tested. Select ↗ for the source, or an amber label for an editorial note.</footer>')
     return catalog.page(doc['title'],'Fairmont',''.join(parts),'../','<script src="../assets/feedback.js"></script><script src="../assets/recipe.js"></script>')

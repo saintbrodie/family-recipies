@@ -1,17 +1,14 @@
 <details class="feedback" id="family-feedback">
-<summary>Add a revision note</summary>
-<p>Share a correction, a family memory, or how you know who wrote the card.</p>
+<summary>Family note</summary>
+<p>Tell us who wrote the card, suggest a correction, or share a memory.</p>
 <form id="revision-form">
-<div class="feedback-fields">
+<fieldset disabled>
 <label>Your name <span>(optional)</span><input name="contributor" maxlength="120" autocomplete="name"></label>
-{{writer}}
-<label>Who shared the recipe? <span>(optional)</span><input name="credit" maxlength="120"></label>
-</div>
-<label>Notes for the next revision<textarea name="context" rows="4" maxlength="4000"></textarea></label>
+<label>Your note<textarea name="context" rows="4" maxlength="4000" required></textarea></label>
 <div class="feedback-actions">
-<button class="action primary" type="submit" disabled>Save note</button>
-<button class="action" id="share-note" type="button" disabled>Download note to share</button>
+<button class="action primary" type="submit">Save note</button>
 </div>
+</fieldset>
 <p class="by" id="note-location"></p>
 <p class="by" id="feedback-status" role="status"></p>
 </form>

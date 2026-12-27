@@ -5,6 +5,7 @@ const fields=['q','person','category','format','sort'];
 const size=12;
 const norm=text=>text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const matches=rows.map(d=>({...d,search:norm(d.text)}));
+if(!feedback.hosted)$('revision-notes').hidden=false;
 let personal=feedback.empty();
 const titles=new Map(rows.map(row=>[row.id,row.title]));
 function element(tag,cls,text){

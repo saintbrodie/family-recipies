@@ -98,7 +98,8 @@ select,button{cursor:pointer}
 .feedback{margin-top:1.5rem;padding-bottom:.5rem}
 .feedback>p,.feedback form,.feedback ul,.received-note{margin-top:.8rem}
 .feedback form{max-width:44rem}
-.feedback-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:0 .8rem}
+.feedback fieldset{border:0;margin:0;padding:0;min-width:0}
+.feedback fieldset input{max-width:22rem}
 .feedback label{display:block;font:600 .9rem/1.5 system-ui,sans-serif;margin-bottom:.85rem}
 .feedback label span{font-weight:400}
 .feedback label :is(input,textarea){display:block;width:100%;padding:.55rem;border:1px solid #b6beaa;border-radius:6px;background:var(--paper);color:var(--ink);font:400 1rem/1.4 system-ui,sans-serif;margin-top:.25rem}

@@ -45,7 +45,9 @@ async function setupFeedback(){
  const favoriteStatus=document.getElementById('favorite-status');
  const locationLabel=document.getElementById('note-location');
  const received=document.getElementById('received-notes');
+ const fieldset=form.querySelector('fieldset');
  let personal=feedback.empty();
+ let revision=0;
 
  function drawFavorite(){
   const selected=personal.favorites.includes(recipe);
@@ -58,17 +60,13 @@ async function setupFeedback(){
  document.getElementById('open-feedback').addEventListener('click',()=>{details.open=true});
  window.addEventListener('hashchange',openNote);
  openNote();
- locationLabel.textContent=feedback.local?
-  'Saved in your private archive. Download a copy if you want to share it.':
-  'Saved in this browser. Download and send the file to share it with the family archive.';
+ locationLabel.textContent=feedback.hosted?
+  'Your note goes to the family archive. You can edit it here in the same browser.':
+  feedback.local?'Your note is saved in the private archive.':'Your note is saved in this browser.';
  try{
   personal=await feedback.load();
   drawFavorite();
   favorite.disabled=false;
-  const note=personal.notes[recipe];
-  for(const field of Object.keys(feedback.fields)){
-   if(note&&form.elements[field])form.elements[field].value=note[field];
-  }
   for(const note of personal.received.filter(n=>n.recipe===recipe)){
    const entry=document.createElement('div');
    entry.className='received-note';
@@ -90,30 +88,53 @@ async function setupFeedback(){
   }catch{favoriteStatus.textContent='Could not save your favorite.'}
   finally{favorite.disabled=false}
  });
- function formNote(){
-  const note={id:personal.notes[recipe]?.id||crypto.randomUUID(),recipe};
-  for(const field of Object.keys(feedback.fields))note[field]=(form.elements[field]?.value||'').trim();
-  if(!feedback.validNote(note))throw Error('Add a writer, recipe contributor, or note.');
-  return note;
+ function fillNote(note){
+  form.elements.contributor.value=note.contributor;
+  form.elements.context.value=[note.writer&&'Card writer: '+note.writer,
+   note.credit&&'Recipe contributor: '+note.credit,note.context].filter(Boolean).join('\n');
  }
- async function saveNote(share){
-  for(const button of form.querySelectorAll('button'))button.disabled=true;
-  let note;
+ if(feedback.hosted){
   try{
-   note=formNote();
-   personal=await feedback.update({type:'note',note});
-   if(share){
-    feedback.download([note],recipe+'-revision-note');
-    status.textContent='Note downloaded. Send the file to share it.';
-    return;
+   const saved=await feedback.hostedNote(recipe);
+   if(saved){
+    fillNote(saved);
+    revision=saved.revision;
+   }else if(personal.notes[recipe]){
+    fillNote(personal.notes[recipe]);
+    status.textContent='Your earlier draft is here. Select Save note to send it.';
    }
-   status.textContent=feedback.local?'Saved in the private archive.':'Saved in this browser.';
-  }catch(error){status.textContent=error.message||'Could not save the note.'}
-  finally{for(const button of form.querySelectorAll('button'))button.disabled=false}
+  }catch(error){
+   status.textContent=error.message+' Reload the recipe to try again.';
+   return;
+  }
+ }else if(personal.notes[recipe]){
+  fillNote(personal.notes[recipe]);
  }
- form.addEventListener('submit',event=>{event.preventDefault();saveNote(false)});
- document.getElementById('share-note').addEventListener('click',()=>saveNote(true));
- for(const button of form.querySelectorAll('button'))button.disabled=false;
+ async function saveNote(){
+  const contributor=form.elements.contributor.value.trim();
+  const context=form.elements.context.value.trim();
+  if(!context){
+   status.textContent='Write a note before saving.';
+   return;
+  }
+  fieldset.disabled=true;
+  status.textContent='Saving…';
+  try{
+   if(feedback.hosted){
+    const saved=await feedback.hostedNote(recipe,{contributor,context,revision});
+    revision=saved.revision;
+    status.textContent='Note saved. You can edit it here anytime.';
+   }else{
+    const note={id:personal.notes[recipe]?.id||crypto.randomUUID(),recipe,contributor,
+     context,writer:'',credit:''};
+    personal=await feedback.update({type:'note',note});
+    status.textContent=feedback.local?'Note saved in the private archive.':'Note saved in this browser.';
+   }
+  }catch(error){status.textContent=error.message||'Could not save the note.'}
+  finally{fieldset.disabled=false}
+ }
+ form.addEventListener('submit',event=>{event.preventDefault();saveNote()});
+ fieldset.disabled=false;
 }
 
 setupFeedback();

@@ -4,6 +4,7 @@ const feedback = (() => {
  const key = 'fairmont-feedback-v1';
  const local = location.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(location.hostname) &&
   location.pathname.startsWith('/family/');
+ const hosted = location.protocol === 'https:';
  const endpoint = '/family/api/feedback';
  const empty = () => ({favorites: [], notes: {}, received: []});
  const fields = {contributor: 120, writer: 120, credit: 120, context: 4000};
@@ -29,6 +30,20 @@ const feedback = (() => {
 
  async function load() {
   return local ? request() : JSON.parse(localStorage.getItem(key)) || empty();
+ }
+
+ async function hostedNote(recipe, change) {
+  const headers = {'X-Family-Note': '1'};
+  if (change) headers['Content-Type'] = 'application/json';
+  const response = await fetch('/api/family-note/' + encodeURIComponent(recipe), {
+   cache: 'no-store', headers, method: change ? 'POST' : 'GET',
+   body: change ? JSON.stringify(change) : undefined
+  });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok || !Object.hasOwn(body, 'note')) {
+   throw Error(body.error || 'Could not reach the family archive. Please try again.');
+  }
+  return body.note;
  }
 
  async function update(change) {
@@ -72,5 +87,5 @@ const feedback = (() => {
   return {notes: file.notes, favorites: file.favorites || []};
  }
 
- return {load, update, local, fields, validNote, download, readFile, empty};
+ return {load, update, local, hosted, hostedNote, download, readFile, empty};
 })();

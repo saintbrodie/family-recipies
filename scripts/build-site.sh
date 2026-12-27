@@ -18,6 +18,10 @@ cat > "$output/_headers" <<'EOF'
   X-Robots-Tag: noindex
 EOF
 
+cat > "$output/_routes.json" <<'EOF'
+{"version":1,"include":["/api/family-note/*"],"exclude":[]}
+EOF
+
 cat > "$output/404.html" <<'EOF'
 <!doctype html>
 <html lang="en">

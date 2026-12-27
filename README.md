@@ -18,7 +18,9 @@ For archive-backed storage, start `.venv/bin/python src/server.py --port 8799` a
 
 Cloudflare Pages builds from `main` with `sh scripts/build-site.sh` and serves `site-dist` at [the family site](https://family-recipies.logansmith.me/). The hosted selection includes its recipe-card photos and is accessible by link without sign-in. Keep the set of pages and images in the deployment under editorial control. The complete local archive, raw JSON, archive feedback file, and backups stay on the Mac.
 
-On the hosted site, relatives can open a recipe, choose **Leave a note**, and use **Download note to share**. They can send that file to the archive keeper, who can use **Revision notes → Import notes** in the local reader. Hosted favorites and saved notes are specific to the browser. The publishable JSON export described below is a separate selection of approved text.
+On the hosted site, relatives can open a recipe, choose **Leave a note**, write a comment, and select **Save note**. A note is editable by the browser that saved it. Each browser can leave a separate note on a recipe. Hosted favorites still live in the browser.
+
+Cloudflare Pages Functions save notes in the production D1 database `fairmont-family-feedback` using the `FAMILY_NOTES` binding and the schema in `migrations/0001_family_notes.sql`. The archive keeper can view submissions in D1 Studio or ask Codex to retrieve them through the Cloudflare connection before any AI-assisted revision. Use the recipe ID to match a suggestion to the archived recipe. Query `id, recipe, contributor, context, revision, created_at, updated_at` from `family_notes`. Save a private snapshot under `data/` when including the submissions in a local archive backup. The public reader offers access to the visitor's own note. The publishable export is a separate selection of approved recipe text.
 
 ## Add another batch
 
