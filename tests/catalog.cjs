@@ -31,7 +31,7 @@ const assert=require('node:assert/strict');
   assert.equal(await page.locator('#q').inputValue(),'oleo');
   await page.locator('#q').fill('Dorothy Preston');
   assert.equal(await page.locator('.card').count(),2);
-  await page.selectOption('#category','Desserts');
+  await page.locator('#category-pills .pill[data-category="Desserts"]').click();
   assert.equal(await page.locator('.card h2').textContent(),'Rose Ann’s Bakeless Cake');
   await page.locator('#clear').click();
   await page.selectOption('#format','Printed');

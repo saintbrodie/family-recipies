@@ -97,7 +97,7 @@ const feedback = (() => {
   document.documentElement.classList.toggle('large-text', large);
   if (btn) {
    btn.setAttribute('aria-pressed', String(large));
-   btn.textContent = large ? 'Normal text' : 'Larger text';
+   btn.innerHTML = '<span aria-hidden="true">Aa</span> ' + (large ? 'Normal text' : 'Larger text');
   }
  }
  let large = false;

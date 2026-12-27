@@ -111,7 +111,9 @@ async function setupFeedback(){
  function drawFavorite(){
   const selected=personal.favorites.includes(recipe);
   favorite.setAttribute('aria-pressed',String(selected));
-  favorite.textContent=selected?'★ Favorited':'☆ Favorite';
+  const label=favorite.querySelector('span');
+  if(label)label.textContent=selected?'Favorited':'Favorite';
+  else favorite.textContent=selected?'Favorited':'Favorite';
  }
  function openNote(){
   if(window.location.hash==='#family-feedback')details.open=true;

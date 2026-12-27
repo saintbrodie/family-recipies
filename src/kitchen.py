@@ -122,13 +122,14 @@ def preview(key,book,companion=False):
 
 def recipe_html(book,doc,edges):
     slug=doc['id']
+    trace_svg='<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg>'
     def row(r,tag='ul'):
         body=' '.join(h(r[k]) for k in ('quantity','unit','item','text') if r.get(k))
         if 'name' in r:body=f'<b>{h(r["name"])}</b> · '+body
         if 'note' in r:
             note=r['note']
             body+=f' <a class="tag" href="#{slug}-{note}">{h(doc["notes"][note]["kind"])}</a>'
-        btn=f'<button class="trace" type="button" data-refs="{" ".join(r["segments"])}" title="Show this line on the original card" aria-label="Show source for {h(r.get("item",r.get("text","")))}">↗</button>'
+        btn=f'<button class="trace" type="button" data-refs="{" ".join(r["segments"])}" title="Show this line on the original card" aria-label="Show source for {h(r.get("item",r.get("text","")))}">{trace_svg}</button>'
         if tag=='ul':
             return f'<li><span class="item-body">{body}</span> {btn}</li>'
         return f'<li>{body} {btn}</li>'
@@ -158,22 +159,33 @@ def recipe_html(book,doc,edges):
             return text
         return ''.join(f'<p id="line-{r["id"]}" data-box="{",".join(map(str,r["box"]))}"><small>{r["id"]}</small> {h(clean_html_ctrl(r["text"]))}</p>' for r in lines)
     parts=[f'<div class="crumb" id="top"><a class="back" href="../Fairmont.html">← All recipes</a><a href="../Fairmont.html#category={quote_plus(doc["category"])}">{h(doc["category"])}</a></div>' if doc["status"]!="cover" else '<div class="crumb" id="top"><a href="../Fairmont.html">← All recipes</a></div>',
-           f'<article id="{slug}"><small>{h(doc["format"])}</small><h1>{h(doc["title"])}</h1>']
-    chips=[]
+           f'<article id="{slug}"><h1>{h(doc["title"])}</h1>']
+    meta_bits=[h(doc['format'])]
     for link in doc['people']:
         key=link['person']
         label=catalog.ROLES[link['role']]
         name=book['people'][key]['name']
         chip=f'{label} <a href="../Authors.html#{key}">{h(name)}</a>'
-        if chip not in chips:chips.append(chip)
-    if chips:parts.append('<div class="people">'+' · '.join(chips)+'</div>')
+        if chip not in meta_bits:meta_bits.append(chip)
+    for k in ('credit','yield'):
+        if k in doc and (k!='credit' or len(meta_bits)==1 or doc.get('status')=='provisional' or doc['format']=='Printed'):
+            meta_bits.append(h(doc[k]))
+    parts.append('<div class="people">'+' · '.join(meta_bits)+'</div>')
+    provenance=[]
     if doc['format']=='Handwritten' and not any(link['role']=='writer' for link in doc['people']):
-        parts.append('<p class="by">Card writer unconfirmed</p>')
+        provenance.append('Card writer unconfirmed.')
+    if doc.get('pairing'):
+        provenance.append(doc['pairing'])
+    if doc.get('duplicate_photos'):
+        references=', '.join('IMG_'+i for i in doc['duplicate_photos'])
+        provenance.append('Additional copies included below: '+references+'.')
     if doc in book['recipes']:
-        parts.append('<div class="feedback-actions recipe-actions"><button class="action" id="favorite" type="button" aria-pressed="false" disabled>☆ Favorite</button><a class="action" href="#family-feedback" id="open-feedback">Leave a note</a><button class="action" id="print-recipe" type="button">Print</button><button class="action" id="share-recipe" type="button">Share</button><span class="by" id="favorite-status" role="status"></span></div>')
-    caption=' · '.join(h(doc[k]) for k in ('credit','yield') if k in doc and (k!='credit' or not chips or doc.get('status')=='provisional' or doc['format']=='Printed'))
-    if caption:parts.append(f'<div class="by">{caption}</div>')
-    parts.append('<p class="story">'+h(doc['story'])+'</p>')
+        star_svg='<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m10 2.5 2.3 4.7 5.2.7-3.8 3.6.9 5.2L10 14.2 5.4 16.7l.9-5.2L2.5 7.9l5.2-.7Z"/></svg>'
+        note_svg='<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.8 3.2a2.1 2.1 0 0 1 3 3L7.5 15.5l-4 1 1-4Z"/></svg>'
+        print_svg='<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V3.5h10V7M5 14H3.5A1.5 1.5 0 0 1 2 12.5v-3A1.5 1.5 0 0 1 3.5 8h13A1.5 1.5 0 0 1 18 9.5v3a1.5 1.5 0 0 1-1.5 1.5H15M5 11.5h10v5H5Z"/></svg>'
+        share_svg='<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V3.5m0 0L6.5 7M10 3.5 13.5 7M4 12.5v3a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg>'
+        parts.append(f'<div class="feedback-actions recipe-actions"><button class="action" id="favorite" type="button" aria-pressed="false" disabled>{star_svg}<span>Favorite</span></button><a class="action" href="#family-feedback" id="open-feedback">{note_svg}<span>Leave a note</span></a><button class="action ghost" id="print-recipe" type="button">{print_svg}<span>Print</span></button><button class="action ghost" id="share-recipe" type="button">{share_svg}<span>Share</span></button><span class="by" id="favorite-status" role="status"></span></div>')
+    if doc['story']:parts.append('<p class="story">'+h(doc['story'])+'</p>')
     if doc['status']=='historical':
         message='Historical record. The family directions are preserved in <a class="open-sources" href="#original-sources">Original wording &amp; photographs</a> below. Use a tested recipe for preservation or fermentation.'
         parts.append(f'<aside>{message}</aside>')
@@ -186,21 +198,17 @@ def recipe_html(book,doc,edges):
             asset='companion-'+key if key in doc.get('related',[]) else key
             thumb_src=f'../assets/thumb-{slug}.jpg' if idx==0 else f'../assets/{asset}.jpg'
             if len(all_photos)==1:
-                heading,sub='View original card','Tap to enlarge'
+                heading,sub='Original card','Tap to enlarge'
             elif len(all_photos)==2:
-                heading,sub=('Card front','Photo 1 of 2 · tap to enlarge') if idx==0 else ('Card back','Photo 2 of 2 · tap to enlarge')
+                heading,sub=('Card front','1 of 2 · enlarge') if idx==0 else ('Card back','2 of 2 · enlarge')
             else:
-                heading,sub=(f'Card photo {idx+1}',f'Photo {idx+1} of {len(all_photos)} · tap to browse all')
+                heading,sub=(f'Card {idx+1}',f'{idx+1} of {len(all_photos)} · browse')
             peeks.append(f'<button class="card-peek" type="button" data-index="{idx}" data-src="../assets/{asset}.jpg"><img src="{thumb_src}" alt=""><span><strong>{heading}</strong><span>{sub}</span></span></button>')
-        more_label=f'Read all {len(all_photos)} cards &amp; wording' if len(all_photos)>2 else 'Read full card &amp; wording'
-        parts.append('<div class="card-strip">'+''.join(peeks)+f'<a class="action open-sources" href="#original-sources">{more_label}</a></div>')
-    if doc.get('pairing'):parts.append('<p class="by">'+h(doc['pairing'])+'</p>')
-    if doc.get('duplicate_photos'):
-        references=', '.join('IMG_'+i for i in doc['duplicate_photos'])
-        parts.append('<p class="by">Additional copies in the sources below · '+h(references)+'</p>')
+        more_label=f'All {len(all_photos)} cards &amp; wording' if len(all_photos)>2 else 'Full card &amp; wording'
+        parts.append('<div class="card-strip">'+''.join(peeks)+f'<a class="link-quiet open-sources" href="#original-sources">{more_label}</a></div>')
     if doc['status']=='provisional':parts.append('<aside>Provisional pairing · Check Part I before using these quantities.</aside>')
     if doc['ingredients'] or doc['steps']:
-        parts.append('<p class="cooking-tip">Tap any ingredient to check it off while cooking · Tap ↗ to see that line on the original card.</p>')
+        parts.append('<p class="cooking-tip">Tap any ingredient to check it off while cooking.</p>')
     parts.append('<div class="grid">')
     for title,field,tag in [('Ingredients','ingredients','ul'),('Directions','steps','ol'),('Variations','variations','ul')]:
         if doc[field]:parts.append(f'<section><h3>{title}</h3>'+render_rows(doc[field],tag)+'</section>')
@@ -216,6 +224,8 @@ def recipe_html(book,doc,edges):
         parts.append(f'<aside id="{slug}-{code}"><b>{h(note["kind"])}</b> · {h(note["text"])}</aside>')
     if doc['sources']:parts.append(f'<footer>{catalog.bibliography(book,doc)}</footer>')
     parts.append('<details id="original-sources"><summary>Original wording &amp; photographs</summary>')
+    if provenance:
+        parts.append('<p class="by provenance">'+h(' '.join(provenance))+'</p>')
     for key in doc['photo_ids']+doc.get('related',[]):
         other=book['companions'][key] if key in doc.get('related',[]) else None
         asset='companion-'+key if other else key

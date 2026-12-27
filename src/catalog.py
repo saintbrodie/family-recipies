@@ -55,8 +55,8 @@ def template(name,**values):
 def nav(active,prefix=''):
     links=[('Fairmont','Recipes'),('Authors','Authors &amp; sources'),('Story','Family story')]
     items=''.join(f'<a href="{prefix}{key}.html"'+(' aria-current="page"' if key==active else '')+f'>{label}</a>' for key,label in links)
-    toggle='<button class="text-toggle" id="text-size" type="button" aria-pressed="false" title="Switch to larger print">Larger text</button>'
-    return f'''<header><div class="mast"><a class="brand" href="{prefix}Fairmont.html"><svg aria-hidden="true" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 8h28M13 4h20M6 12h34a3 3 0 0 1 3 3v23a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z M9 22h13M9 28h20M9 34h11"/><path fill="currentColor" d="M33 25l-4-4c-3-4 2-6 4-3 2-3 7-1 4 3Z"/></svg>The Fairmont kitchen</a><nav aria-label="Main">{items}{toggle}</nav></div></header>'''
+    toggle='<button class="text-toggle" id="text-size" type="button" aria-pressed="false" title="Switch to larger print"><span aria-hidden="true">Aa</span> Larger text</button>'
+    return f'''<header><div class="mast"><a class="brand" href="{prefix}Fairmont.html"><svg aria-hidden="true" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 8h28M13 4h20M6 12h34a3 3 0 0 1 3 3v23a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z M9 22h13M9 28h20M9 34h11"/><path fill="currentColor" d="M33 25l-4-4c-3-4 2-6 4-3 2-3 7-1 4 3Z"/></svg>The Fairmont kitchen</a><nav aria-label="Main">{items}</nav>{toggle}</div></header>'''
 
 def page(title,active,body,prefix='',script='',description='Family recipes from Fairmont, West Virginia.'):
     return template('kitchen.html',title=h(title),description=h(description),prefix=prefix,nav=nav(active,prefix),body=body,script=script)
@@ -93,7 +93,7 @@ def directory_html(book,rows):
         url='Fairmont.html#'+urlencode({'person':key})
         link=f'<a class="browse" href="{url}">{label} →</a>' if n else ''
         groups[where].append(f'<section class="profile" id="{key}"><small>{h(p["role"])}</small><h2>{h(p["name"])}</h2><p>{h(p["description"])}</p>{link}</section>')
-    body='<div class="lead"><small>Fairmont, West Virginia</small><h1>Authors &amp; sources</h1><p>Explore the people who shared recipes, the names written on the cards and the publishers behind the clippings. A name on a sheet can connect several recipes.</p></div>'
+    body='<div class="lead"><h1>Authors &amp; sources</h1><p>The relatives who shared recipes, names written on the cards, and publishers behind the clippings.</p></div>'
     for title,pieces in groups.items():
         body+=f'<h3 class="section">{title}</h3><div class="profiles">'+''.join(pieces)+'</div>'
     body+='<a class="browse" href="Fairmont.html#format=Handwritten">Browse all handwritten recipes →</a>'
