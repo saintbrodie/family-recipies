@@ -34,6 +34,9 @@ function show(){
  $('favorites').setAttribute('aria-pressed',String(onlyFavorites));
  if($('needs-help'))$('needs-help').setAttribute('aria-pressed',String(onlyHelp));
  const favorites=new Set(personal.favorites);
+ const helpTotal=matches.filter(d=>d.needs_help).length;
+ $('favorites').textContent=favorites.size?`Favorites (${favorites.size})`:'Favorites';
+ if($('needs-help'))$('needs-help').textContent=helpTotal?`Needs help (${helpTotal})`:'Needs help';
  const filter=readFilters(), person=$('person').value, category=$('category').value, format=$('format').value, sort=$('sort').value;
  const terms=norm($('q').value).split(' ').filter(Boolean);
  const result=matches.filter(d=>

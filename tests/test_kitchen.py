@@ -55,10 +55,11 @@ class KitchenTest(unittest.TestCase):
         full=compile_book(include_production=True)
         self.assertGreaterEqual(len(full['recipes']),190)
         linked=sum(1 for r in full['recipes'] if r['people'])
-        self.assertGreaterEqual(linked,25)
+        self.assertGreaterEqual(linked,30)
         for r in full['recipes']:
             self.assertFalse(r['title'].isupper(),r['title'])
             for field in ('ingredients','steps','variations'):
                 for row in r.get(field,[]):
                     text=' '.join(str(row.get(k,'')) for k in ('quantity','unit','item','text','name'))
-                    self.assertNotRegex(text,r'[\x00-\x1f]|\\frac|\\rightarrow|\\text|rac\{|ightarrow|ext\{',r['id'])
+                    self.assertNotIn('[ingredient unclear]',text,r['id'])
+                    self.assertNotRegex(text,r'[\x00-\x1f]|\\frac|\\rightarrow|\\text|rac\{|ightarrow|ext\{|\bbake\s+[234]:\d[05]\b',r['id'])

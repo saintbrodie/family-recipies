@@ -21,9 +21,12 @@ ul{list-style:none;padding:0}
 ol{padding-left:1.28em}
 ol li{padding-left:.3rem;margin-bottom:.95rem}
 ol li::marker{color:var(--rust)}
-ul li{border-bottom:1px dotted var(--line);padding:.38rem 0}
+ul li{border-bottom:1px dotted var(--line);padding:.42rem 0}
+article .grid ul li{cursor:pointer}
+article .grid ul li.checked{opacity:.52;text-decoration:line-through}
 .tag{background:#f6ead5;color:#82421b;font-size:.76rem;text-decoration:none;display:inline-block;padding:1px 6px;border-radius:4px}
-.trace{cursor:pointer;background:none;color:#456959;border:0;padding:0 .28rem;font-size:1rem}
+.trace{cursor:pointer;background:none;color:#456959;border:0;border-radius:4px;padding:.15rem .45rem;font-size:1rem;line-height:1.2}
+.trace:hover{background:#f4ecd9}
 aside:target,.hit{background:#ffe1a3}
 footer{margin:1.3rem 0;font-size:.83rem}
 details{border-top:1px solid var(--line);margin-top:1.5rem}
@@ -43,7 +46,7 @@ figure i{position:absolute;border:2px solid #a84911;background:#ffb3002b;pointer
 .transcript small{font-size:.66rem;letter-spacing:.04em}
 dialog{position:fixed;max-height:95vh;max-width:97vw;padding:0;border:0;background:var(--paper)}
 dialog::backdrop{background:#152419bd}
-dialog img{display:block;max-width:100%;cursor:zoom-out}
+dialog img{display:block;max-width:100%;max-height:calc(95vh - 2.6rem);width:auto;margin:auto;cursor:zoom-out}
 dialog button{position:sticky;top:0;display:block;margin-left:auto;border:0;color:white;background:var(--ink);padding:.5rem .85rem;cursor:pointer}
 header,main{max-width:1280px;padding-inline:clamp(1rem,5vw,4rem)}
 header{border-bottom:1px solid #c5c5ad}

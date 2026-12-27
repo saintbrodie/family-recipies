@@ -5,12 +5,12 @@ from references import read, latest, review_ids, ids, clean_text
 
 NUMBER = r'(?:\d+\s+)?\d+/\d+|(?:\d+\s+)?[¼½¾⅛⅜⅝⅞⅓⅔]|\d+(?:\.\d+)?'
 AMOUNT = re.compile(rf'^({NUMBER}(?:\s*(?:to|[–-])\s*(?:{NUMBER}))?)\s*(.*)',re.I)
-UNIT = re.compile(r'^(cups?|c\.|tablespoons?|tablesp\.?|tbsps?\.?|tbls?\.?|T\b\.?|teaspoons?|teasps?\.?|tsps?\.?|teas\.?|ounces?|oz\.?|pounds?|lbs?\.?|quarts?|qts?\.?|pints?|pts?\.?|cans?|packages?|pkgs?\.?|sticks?|cloves?|boxes?|bags?)\s*',re.I)
+UNIT = re.compile(r'^(cups?|c\.|tables\s+spoon|tablespoons?|tablesp\.?|tables\.?|tbsps?\.?|tbls?\.?|T\b\.?|teaspoons?|teasps?\.?|teasy\.?|tsps?\.?|teas\.?|ounces?|oz\.?|pounds?|lbs?\.?|quarts?|qts?\.?|pints?|pts?\.?|cans?|packages?|pkgs?\.?|sticks?|cloves?|boxes?|bags?)\s*',re.I)
 VERB = re.compile(r'^\s*(?:\(?\d+[.)]\s*)?(?:preheat|heat\s+(?:the\s+)?(?:oven|together|vinegar|water|oil|milk|butter|sugar|over|until|&)|mix\b|add\b|stir\b|beat\b|bake\b|roll\b|put\b|melt\b|combine\b|grease\b|generously\s+grease\b|blend\b|sift\b|cook\b|cream\s+(?:together|the|butter|margarine|oleo|cheese|sugar|shortening)|place\b|pour\b|bring\b|drain\b|dissolve\b|fold\b|sprinkle\b|chill\b|cut\b|refrigerate\b|boil\b|serve\b|on package\b|let\b|cover\b|peel\b|over med(?:ium)? heat|make a (?:batter|paste)\b|preheated oven|remove\b|spread\b|continue\s+baking\b|empty\b|press\b|tamp\b|saut[eé]\b|whip\b|brown\b|spoon\b|cool\b|drop\b|work\s+all\b|in\s+(?:a\s+)?(?:large|medium|small)\s+(?:bowl|saucepan|skillet|pan|pot)\b|herb\s+bag\s*:)',re.I)
 SECTION = re.compile(r'^(graham cracker crust|filling|topping|dough|icing|sauce|crust|frosting|glaze|ingredients)\s*[:.]*$',re.I)
 INLINE_SECTION = re.compile(r'^(graham cracker crust|filling|topping|dough|icing|sauce|crust|frosting|glaze|ingredients)\s*:\s*(.+)$',re.I)
 INLINE_METHOD = re.compile(r'^(.+?[.!?])\s+((?:cut|put|press|cream|saut[eé]|whip|brown|bake|mix|add|stir|beat|combine|cook|heat|place|pour|fold|chill|refrigerate|cool|drop|in\s+(?:a\s+)?(?:large|medium|small)\s+(?:bowl|saucepan|skillet|pan|pot))\b.+)$',re.I)
-UNITS = {'c':'cup','cup':'cup','cups':'cups','tbl':'tbsp','tbls':'tbsp','tablesp':'tbsp','tbs':'tbsp','tbsp':'tbsp','tbsps':'tbsp','tablespoon':'tbsp','tablespoons':'tbsp','tsp':'tsp','tsps':'tsp','teaspoon':'tsp','teaspoons':'tsp','teas':'tsp','teasp':'tsp','teasps':'tsp','ounce':'oz','ounces':'oz','pound':'lb','pounds':'lb','lbs':'lb','pkg':'package','pkgs':'packages'}
+UNITS = {'c':'cup','cup':'cup','cups':'cups','tbl':'tbsp','tbls':'tbsp','tables':'tbsp','tables spoon':'tbsp','tablesp':'tbsp','tbs':'tbsp','tbsp':'tbsp','tbsps':'tbsp','tablespoon':'tbsp','tablespoons':'tbsp','tsp':'tsp','tsps':'tsp','teaspoon':'tsp','teaspoons':'tsp','teas':'tsp','teasp':'tsp','teasps':'tsp','teasy':'tsp','ounce':'oz','ounces':'oz','pound':'lb','pounds':'lb','lbs':'lb','pkg':'package','pkgs':'packages'}
 FRACTIONS = {'1/2':'½','1/3':'⅓','2/3':'⅔','1/4':'¼','3/4':'¾','1/8':'⅛','3/8':'⅜','5/8':'⅝','7/8':'⅞'}
 
 def cooking_text(text):
@@ -33,9 +33,10 @@ def cooking_text(text):
     text = re.sub(r'\b(catsup|olio|oleo|margine|margerine|cresco)\b',
                   lambda m:{'catsup':'ketchup','olio':'margarine','oleo':'margarine','margine':'margarine','margerine':'margarine','cresco':'vegetable shortening'}[m[0].lower()],text,flags=re.I)
     text = re.sub(r'(\b[234]\d\d)\s*°(?![FC])',r'\1°F',text,flags=re.I)
+    text = re.sub(r'\b(bake\s+)([234]):(\d[05])\b',r'\1\2\3°F',text,flags=re.I)
     return ' '.join(text.split())
 
-def ingredient(text,ids,section):
+def ingredient(text,ids,section,finalize=True):
     match = AMOUNT.match(text)
     quantity, item = match.groups() if match else ('',text)
     unit = ''
@@ -43,7 +44,9 @@ def ingredient(text,ids,section):
         unit = um[0].strip().rstrip('.')
         unit = 'tbsp' if unit=='T' else UNITS.get(unit.lower(),unit.lower())
         item = item[um.end():]
-    return dict(quantity=quantity,unit=unit,item=item or '[ingredient unclear]',segments=ids,section=section)
+    if finalize and not item:
+        item = '[ingredient unclear]'
+    return dict(quantity=quantity,unit=unit,item=item,segments=ids,section=section)
 
 # Measurements, times and names often end in periods on the source cards.
 ABBREVIATION = re.compile(
@@ -115,7 +118,13 @@ def rows_for(lines,title):
             continue
         if text.lower() in ('over','(over)','page 1','topping over') or text in ('→','2','(2)'):
             continue
-        if not method and not ingredients and re.match(r'^\d+\s*g\s+fat\b',text,re.I):
+        if not method and not ingredients and (
+            re.match(r'^\d+\s*g\s+fat\b',text,re.I)
+            or re.fullmatch(r'\d+|(?:[234]\d[05]\s*°F)',text,re.I)
+            or (n<=4 and (title.casefold()==text.casefold() or re.match(r'^1-\d+\s*inch\s+pie$',text,re.I)))
+        ):
+            continue
+        if not method and not ingredients and n==1 and re.match(r'^zucchini\s+tiel+a\b',text,re.I):
             continue
         if VERB.match(text):
             method=True
@@ -128,12 +137,12 @@ def rows_for(lines,title):
             method=False
         if not method and (quantity_line or re.match(r'^(?:dash|pinch|salt|pepper|flour|butter|milk|water|oil|chopped|seasoned|vegetable cooking)\b',text,re.I)):
             if (split:=INLINE_METHOD.match(text)):
-                ingredients.append(ingredient(split[1],[s['id']],section))
+                ingredients.append(ingredient(split[1],[s['id']],section,finalize=False))
                 method=True
                 blocked=False
                 steps.append(dict(text=split[2],segments=[s['id']],section=section,_spans=[(0,len(split[2]),s['id'])]))
             else:
-                ingredients.append(ingredient(text,[s['id']],section))
+                ingredients.append(ingredient(text,[s['id']],section,finalize=False))
                 blocked=False
         elif method:
             if steps and not VERB.match(text) and not blocked and steps[-1]['section']==section:
@@ -151,17 +160,20 @@ def rows_for(lines,title):
         elif ingredients and not blocked and not re.search(r'\b(?:from the kitchen|serves|yield)\b',text,re.I):
             if (split:=INLINE_METHOD.match(text)):
                 item=ingredients[-1]
-                item['item']+=' '+split[1]
+                item['item']=(item['item']+' '+split[1]).strip()
                 item['segments'].append(s['id'])
                 method=True
                 blocked=False
                 steps.append(dict(text=split[2],segments=[s['id']],section=section,_spans=[(0,len(split[2]),s['id'])]))
             else:
                 item=ingredients[-1]
-                item['item']+=' '+text
+                item['item']=(item['item']+' '+text).strip()
                 item['segments'].append(s['id'])
         else:
             blocked=True
+    for item in ingredients:
+        if not item['item']:
+            item['item']='[ingredient unclear]'
     return ingredients,[part for step in steps for part in split_directions(step)]
 
 def category(title):

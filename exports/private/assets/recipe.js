@@ -33,6 +33,11 @@ function showLines(ids) {
 }
 for(const b of document.querySelectorAll('[data-refs]'))b.onclick=()=>showLines(b.dataset.refs.split(' '));
 for(const line of document.querySelectorAll('[data-box]'))line.onclick=()=>showLines([line.id.slice(5)]);
+for(const li of document.querySelectorAll('article .grid ul li')){
+ li.addEventListener('click',e=>{if(!e.target.closest('a,button'))li.classList.toggle('checked')});
+}
+const printBtn=document.getElementById('print-recipe');
+if(printBtn)printBtn.onclick=()=>window.print();
 
 const previous=new URLSearchParams(location.search).get('from');
 if(previous && document.querySelector('.back')){

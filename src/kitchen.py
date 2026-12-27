@@ -167,7 +167,7 @@ def recipe_html(book,doc,edges):
     if doc['format']=='Handwritten' and not any(link['role']=='writer' for link in doc['people']):
         parts.append('<p class="by">Card writer unconfirmed</p>')
     if doc in book['recipes']:
-        parts.append('<div class="feedback-actions recipe-actions"><button class="action" id="favorite" type="button" aria-pressed="false" disabled>☆ Favorite</button><a class="action" href="#family-feedback" id="open-feedback">Leave a note</a><span class="by" id="favorite-status" role="status"></span></div>')
+        parts.append('<div class="feedback-actions recipe-actions"><button class="action" id="favorite" type="button" aria-pressed="false" disabled>☆ Favorite</button><a class="action" href="#family-feedback" id="open-feedback">Leave a note</a><button class="action" id="print-recipe" type="button">Print</button><span class="by" id="favorite-status" role="status"></span></div>')
     caption=' · '.join(h(doc[k]) for k in ('credit','yield') if k in doc and (k!='credit' or not chips or doc.get('status')=='provisional' or doc['format']=='Printed'))
     if caption:parts.append(f'<div class="by">{caption}</div>')
     parts.append('<p class="story">'+h(doc['story'])+'</p>')
@@ -213,7 +213,8 @@ def recipe_html(book,doc,edges):
         parts.append(catalog.template('feedback-form.html'))
     parts.append('</article>')
     parts.append('<footer>Private family edition · US measures · Cooking drafts have not been kitchen-tested. Select ↗ for the source, or an amber label for an editorial note.</footer>')
-    return catalog.page(doc['title'],'Fairmont',''.join(parts),'../','<script src="../assets/feedback.js"></script><script src="../assets/recipe.js"></script>')
+    summary=doc['story'] or f"{doc['category']} · {doc['format']} family recipe from The Fairmont kitchen."
+    return catalog.page(doc['title'],'Fairmont',''.join(parts),'../','<script src="../assets/feedback.js"></script><script src="../assets/recipe.js"></script>',description=summary)
 
 def publish_local(book,folder):
     assets=folder/'assets'
