@@ -10,6 +10,10 @@ Run `.venv/bin/python src/kitchen.py` to rebuild the offline reader and structur
 
 Ignore struck-through writing without adding placeholders. Keep clipped and unreadable passages visible. Preserve the original words and distinguish family credits from the identity of the writer. Record uncertain modern amounts as estimates with evidence, giving priority to other family copies. Neither inferred measurements nor personal commentary belong in the transcription or benchmark reference. Public export is a separate explicit selection.
 
+## Host the recipe reader
+
+Cloudflare Pages builds from `main` with `sh scripts/build-site.sh` and serves `site-dist`. To update the hosted reader, regenerate the catalog locally, then commit the HTML and assets under `exports/private` and push them to `main`. The deployed reader includes the source images shown on recipe pages. The OCR workspace, raw JSON exports, and backup ZIPs stay local.
+
 ## Add another batch
 
 The pilot benchmark stays fixed. For future intake, copy new originals with unused four-digit `IMG_####.JPG` names to the photos directory. Keep the original names and map conflicting filenames before intake. Never overwrite another image.

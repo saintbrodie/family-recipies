@@ -1,4 +1,12 @@
 .DS_Store
 .venv/
 __pycache__/
+photos/
+archive/
+cache/
 backups/
+data/
+benchmarks/
+/exports/private/*.json
+/exports/publishable/
+/site-dist/
