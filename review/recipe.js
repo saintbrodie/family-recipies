@@ -1,5 +1,11 @@
 const modal=document.querySelector('dialog');
 modal.addEventListener('click',()=>modal.close());
+for (const peek of document.querySelectorAll('.card-peek')) {
+ peek.onclick=()=>{modal.querySelector('img').src=peek.dataset.src;modal.showModal()};
+}
+for (const link of document.querySelectorAll('.open-sources')) {
+ link.onclick=()=>{const d=document.getElementById('original-sources');if(d)d.open=true};
+}
 for (const fig of document.querySelectorAll('figure')) {
  const img=fig.querySelector('img');
 
@@ -61,7 +67,7 @@ async function setupFeedback(){
  window.addEventListener('hashchange',openNote);
  openNote();
  locationLabel.textContent=feedback.hosted?
-  'Your note goes to the family archive. You can edit it here in the same browser.':
+  'Saved privately for the family archive keeper (not shown to other visitors). You can edit your note here in this same browser.':
   feedback.local?'Your note is saved in the private archive.':'Your note is saved in this browser.';
  try{
   personal=await feedback.load();

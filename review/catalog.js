@@ -18,6 +18,7 @@ function readFilters(){
  const filter=new URLSearchParams();
  for(const name of fields)if($(name).value)filter.set(name,$(name).value);
  if($('favorites').getAttribute('aria-pressed')==='true')filter.set('favorites','1');
+ if($('needs-help')?.getAttribute('aria-pressed')==='true')filter.set('help','1');
  return filter;
 }
 function show(){
@@ -29,19 +30,21 @@ function show(){
  const state=new URLSearchParams(hash);
  for(const key of fields)$(key).value=state.get(key)||'';
  const onlyFavorites=state.get('favorites')==='1';
+ const onlyHelp=state.get('help')==='1';
  $('favorites').setAttribute('aria-pressed',String(onlyFavorites));
+ if($('needs-help'))$('needs-help').setAttribute('aria-pressed',String(onlyHelp));
  const favorites=new Set(personal.favorites);
  const filter=readFilters(), person=$('person').value, category=$('category').value, format=$('format').value, sort=$('sort').value;
  const terms=norm($('q').value).split(' ').filter(Boolean);
  const result=matches.filter(d=>
-  (!onlyFavorites||favorites.has(d.id))&&(!category||category===d.category)&&(!format||format===d.format)&&
+  (!onlyFavorites||favorites.has(d.id))&&(!onlyHelp||d.needs_help)&&(!category||category===d.category)&&(!format||format===d.format)&&
   (!person||(person==='unknown'?!d.people.length:d.people.includes(person)))&&terms.every(t=>d.search.includes(t)));
  result.sort((a,b)=>(sort==='category'&&a.category.localeCompare(b.category))||(sort==='desc'?-1:1)*a.title.localeCompare(b.title));
  const pages=Math.max(1,Math.ceil(result.length/size));
  const page=Math.min(pages,Math.max(1,parseInt(state.get('page'),10)||1));
  const start=(page-1)*size;
  if(page>1)filter.set('page',String(page));
- $('clear').hidden=!onlyFavorites&&!fields.some(k=>k!=='sort'&&$(k).value);
+ $('clear').hidden=!onlyFavorites&&!onlyHelp&&!fields.some(k=>k!=='sort'&&$(k).value);
  $('count').textContent=(pages>1?(start+1)+'–'+Math.min(start+size,result.length)+' of ':'')+result.length+(result.length===1?' recipe':' recipes');
  $('results').replaceChildren();
  if(!result.length){
@@ -58,6 +61,7 @@ function show(){
   const copy=element('div','copy');
   copy.append(element('small','',d.category),element('h2','',d.title),element('span','caption',d.caption));
   if(favorites.has(d.id))copy.append(element('span','saved-star','★ Favorite'));
+  if(d.needs_help)copy.append(element('span','needs-help-badge','Needs reading help'));
   card.append(img,copy);$('results').append(card);
  }
  $('pager').replaceChildren();
@@ -72,7 +76,14 @@ function show(){
  }
  if(pages>1){
   if(page>1)pageLink(page-1,'← Previous');
-  for(let n=Math.max(1,page-1);n<=Math.min(pages,page+1);n++)pageLink(n,String(n));
+  const shown=new Set([1,pages]);
+  for(let n=Math.max(1,page-1);n<=Math.min(pages,page+1);n++)shown.add(n);
+  let prev=0;
+  for(const n of [...shown].sort((a,b)=>a-b)){
+   if(prev&&n-prev>1)$('pager').append(element('span','by','…'));
+   pageLink(n,String(n));
+   prev=n;
+  }
   if(page<pages)pageLink(page+1,'Next →');
  }
 }
@@ -85,10 +96,15 @@ for(const key of fields)$(key).addEventListener(key==='q'?'input':'change',updat
 $('clear').onclick=()=>{
  for(const name of fields)$(name).value='';
  $('favorites').setAttribute('aria-pressed','false');
+ if($('needs-help'))$('needs-help').setAttribute('aria-pressed','false');
  update();$('q').focus();
 };
 $('favorites').onclick=()=>{
  $('favorites').setAttribute('aria-pressed',String($('favorites').getAttribute('aria-pressed')!=='true'));
+ update();
+};
+if($('needs-help'))$('needs-help').onclick=()=>{
+ $('needs-help').setAttribute('aria-pressed',String($('needs-help').getAttribute('aria-pressed')!=='true'));
  update();
 };
 

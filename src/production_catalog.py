@@ -3,17 +3,30 @@ import re
 from collections import Counter
 from references import read, latest, review_ids, ids, clean_text
 
-NUMBER = r'(?:\d+\s+)?\d+/\d+|\d+(?:\.\d+)?|[¼½¾⅛⅜⅝⅞⅓⅔]'
+NUMBER = r'(?:\d+\s+)?\d+/\d+|(?:\d+\s+)?[¼½¾⅛⅜⅝⅞⅓⅔]|\d+(?:\.\d+)?'
 AMOUNT = re.compile(rf'^({NUMBER}(?:\s*(?:to|[–-])\s*(?:{NUMBER}))?)\s*(.*)',re.I)
 UNIT = re.compile(r'^(cups?|c\.|tablespoons?|tablesp\.?|tbsps?\.?|tbls?\.?|T\b\.?|teaspoons?|teasps?\.?|tsps?\.?|teas\.?|ounces?|oz\.?|pounds?|lbs?\.?|quarts?|qts?\.?|pints?|pts?\.?|cans?|packages?|pkgs?\.?|sticks?|cloves?|boxes?|bags?)\s*',re.I)
-VERB = re.compile(r'^\s*(?:\(?\d+[.)]\s*)?(?:preheat|heat\s+(?:the\s+)?oven|mix\b|add\b|stir\b|beat\b|bake\b|roll\b|put\b|melt\b|combine\b|grease\b|blend\b|sift\b|cook\b|cream\s+(?:the|butter|sugar|shortening)|place\b|pour\b|bring\b|drain\b|dissolve\b|fold\b|sprinkle\b|chill\b|cut\b|refrigerate\b|boil\b|serve\b|on package\b|let\b|cover\b|peel\b|over med(?:ium)? heat|make a batter|preheated oven|remove\b|spread\b)',re.I)
-SECTION = re.compile(r'^(filling|topping|dough|icing|sauce|crust|frosting|glaze|ingredients)\s*[:.]*$',re.I)
+VERB = re.compile(r'^\s*(?:\(?\d+[.)]\s*)?(?:preheat|heat\s+(?:the\s+)?(?:oven|together|vinegar|water|oil|milk|butter|sugar|over|until|&)|mix\b|add\b|stir\b|beat\b|bake\b|roll\b|put\b|melt\b|combine\b|grease\b|generously\s+grease\b|blend\b|sift\b|cook\b|cream\s+(?:together|the|butter|margarine|oleo|cheese|sugar|shortening)|place\b|pour\b|bring\b|drain\b|dissolve\b|fold\b|sprinkle\b|chill\b|cut\b|refrigerate\b|boil\b|serve\b|on package\b|let\b|cover\b|peel\b|over med(?:ium)? heat|make a (?:batter|paste)\b|preheated oven|remove\b|spread\b|continue\s+baking\b|empty\b|press\b|tamp\b|saut[eé]\b|whip\b|brown\b|spoon\b|cool\b|drop\b|work\s+all\b|in\s+(?:a\s+)?(?:large|medium|small)\s+(?:bowl|saucepan|skillet|pan|pot)\b|herb\s+bag\s*:)',re.I)
+SECTION = re.compile(r'^(graham cracker crust|filling|topping|dough|icing|sauce|crust|frosting|glaze|ingredients)\s*[:.]*$',re.I)
+INLINE_SECTION = re.compile(r'^(graham cracker crust|filling|topping|dough|icing|sauce|crust|frosting|glaze|ingredients)\s*:\s*(.+)$',re.I)
+INLINE_METHOD = re.compile(r'^(.+?[.!?])\s+((?:cut|put|press|cream|saut[eé]|whip|brown|bake|mix|add|stir|beat|combine|cook|heat|place|pour|fold|chill|refrigerate|cool|drop|in\s+(?:a\s+)?(?:large|medium|small)\s+(?:bowl|saucepan|skillet|pan|pot))\b.+)$',re.I)
 UNITS = {'c':'cup','cup':'cup','cups':'cups','tbl':'tbsp','tbls':'tbsp','tablesp':'tbsp','tbs':'tbsp','tbsp':'tbsp','tbsps':'tbsp','tablespoon':'tbsp','tablespoons':'tbsp','tsp':'tsp','tsps':'tsp','teaspoon':'tsp','teaspoons':'tsp','teas':'tsp','teasp':'tsp','teasps':'tsp','ounce':'oz','ounces':'oz','pound':'lb','pounds':'lb','lbs':'lb','pkg':'package','pkgs':'packages'}
 FRACTIONS = {'1/2':'½','1/3':'⅓','2/3':'⅔','1/4':'¼','3/4':'¾','1/8':'⅛','3/8':'⅜','5/8':'⅝','7/8':'⅞'}
 
 def cooking_text(text):
     text = clean_text(text)
-    # Encode an unreadable glyph as a gap. Never infer a missing numeric glyph.
+    # Decode LaTeX math and control-character escapes emitted by vision OCR
+    # without ever inventing a missing numeric glyph.
+    text = re.sub(r'\$(\d+)\s*(?:\\f|\x0c)rac\{(\d+)\}\{(\d+)\}\$',r'\1 \2/\3',text)
+    text = re.sub(r'\$(?:\\f|\x0c)rac\{(\d+)\}\{(\d+)\}\$',r'\1/\2',text)
+    text = re.sub(r'\$(\d{3})\^(?:\\t|\x09)?ext\{o\}\$',r'\1°F',text)
+    text = re.sub(r'\$(?:\\+r|\x0d)?ightarrow\$|\$\\+rightarrow\$','',text)
+    text = re.sub(r'(\b[234]\d[05])[\x00\x02\x05]\s*F\b',r'\1°F',text)
+    text = re.sub(r'(\b[234]\d[05])[\x00\x02\x05](?![0-9])',r'\1°F',text)
+    text = re.sub(r'(?<=[A-Za-z])[\x00\x1d](?=\s|$)','®',text)
+    text = re.sub(r'(?<=[A-Za-z])\x1d(?=[A-Za-z])',' — ',text)
+    text = re.sub(r'(?<=\()\x1d\s*|\b(\d+)\x1d(?=\s*\d/\d)',lambda m:m.group(1)+' ' if m.group(1) else '',text)
+    # Encode any remaining unreadable glyph as a gap. Never infer a missing numeric glyph.
     text = re.sub(r'[\x00-\x08\x0b-\x1f]+',' [unclear] ',text)
     text = re.sub(r'\[\?\]','[illegible]',text)
     text = re.sub(r'(?<!\d)([137]/[248]|[12]/3)(?!\d)',lambda m:FRACTIONS.get(m[0],m[0]),text)
@@ -89,13 +102,20 @@ def rows_for(lines,title):
                      not AMOUNT.match(text) and not VERB.match(text)):
             continue
         if SECTION.fullmatch(text):
-            section=text.rstrip(': .')
+            section=text.rstrip(': .').title()
             method=False
             blocked=False
             continue
+        if (sec:=INLINE_SECTION.match(text)):
+            section=sec[1].title()
+            text=sec[2].strip()
+            method=False
+            blocked=False
         if re.search(r'\b(?:serves|makes|yield)\b',text,re.I) and not method and not steps:
             continue
-        if text.lower() in ('over','(over)','page 1') or text in ('→','2','(2)'):
+        if text.lower() in ('over','(over)','page 1','topping over') or text in ('→','2','(2)'):
+            continue
+        if not method and not ingredients and re.match(r'^\d+\s*g\s+fat\b',text,re.I):
             continue
         if VERB.match(text):
             method=True
@@ -107,8 +127,14 @@ def rows_for(lines,title):
                                     re.match(r'^(?:\d+\s+(?:eggs?|sticks?)|\d+\s*#)',next_line,re.I)):
             method=False
         if not method and (quantity_line or re.match(r'^(?:dash|pinch|salt|pepper|flour|butter|milk|water|oil|chopped|seasoned|vegetable cooking)\b',text,re.I)):
-            ingredients.append(ingredient(text,[s['id']],section))
-            blocked=False
+            if (split:=INLINE_METHOD.match(text)):
+                ingredients.append(ingredient(split[1],[s['id']],section))
+                method=True
+                blocked=False
+                steps.append(dict(text=split[2],segments=[s['id']],section=section,_spans=[(0,len(split[2]),s['id'])]))
+            else:
+                ingredients.append(ingredient(text,[s['id']],section))
+                blocked=False
         elif method:
             if steps and not VERB.match(text) and not blocked and steps[-1]['section']==section:
                 old = steps[-1]
@@ -123,20 +149,28 @@ def rows_for(lines,title):
             else:
                 steps.append(dict(text=text,segments=[s['id']],section=section,_spans=[(0,len(text),s['id'])]))
         elif ingredients and not blocked and not re.search(r'\b(?:from the kitchen|serves|yield)\b',text,re.I):
-            item=ingredients[-1]
-            item['item']+=' '+text
-            item['segments'].append(s['id'])
+            if (split:=INLINE_METHOD.match(text)):
+                item=ingredients[-1]
+                item['item']+=' '+split[1]
+                item['segments'].append(s['id'])
+                method=True
+                blocked=False
+                steps.append(dict(text=split[2],segments=[s['id']],section=section,_spans=[(0,len(split[2]),s['id'])]))
+            else:
+                item=ingredients[-1]
+                item['item']+=' '+text
+                item['segments'].append(s['id'])
         else:
             blocked=True
     return ingredients,[part for step in steps for part in split_directions(step)]
 
 def category(title):
     for kind, pattern in (
-        ('Preserves',r'pickle|jam\b|relish|canned|peppers? (?:\(|for jars)'),
+        ('Preserves',r'pickle|jam\b|relish|canned|four quarts? of peppers|four-quart pepper|hot stuff peppers|peppers? (?:\(|for jars)|dad[’\']s hot peppers'),
         ('Pasta',r'pasta|spaghetti|lasagn|noodles|raviol|linguin'),
-        ('Desserts',r'cake|pie\b|cookies?|candy|fudge|frosting|icing|brownie|pudding|brittle|fruit cocktail|bars\b|dessert|cobbler|turtle|sweet dough|cream puffs?|nut rolls'),
-        ('Bread traditions',r'bread|biscuits?|sourdough|dough|rolls\b|pancake|waffle|pretzel|flapjack|butter horns'),
-        ('Main dishes',r'chicken|turkey|sausage|dumpling|meat|ham\b|beef|stew|hot dog|casserole|wiener|fish|cod\b|haddock|enchilada|pigg'),
+        ('Desserts',r'cake|pie\b|cookies?|candy|fudge|frosting|icing|brownie|pudding|brittle|fruit cocktail|bars\b|dessert|cobbler|turtle|sweet dough|cream puffs?|nut rolls|jelly roll|pumpkin roll|pumpkin delight|christmas jello|cream cheese pinches|chocolate chip filling|orange ricotta cream|shortcake'),
+        ('Bread traditions',r'bread|sourdough|dough|rolls\b|pancake|waffle|pretzel|flapjack|butter horns|bubble loaf|puff pastry|(?<!chicken and )biscuits?'),
+        ('Main dishes',r'chicken|turkey|sausage|dumpling|meat|ham\b|beef|stew|hot dog|casserole|wiener|fish|cod\b|haddock|enchilada|pigg|pigs in a blanket|tiella|pepperoni and hot'),
         ('Drinks',r'punch|wine')):
         if re.search(pattern,title,re.I):return kind
     return 'Starters and sides'

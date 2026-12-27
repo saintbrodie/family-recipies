@@ -143,7 +143,17 @@ def recipe_html(book,doc,edges):
         if active is not None:output.append(f'</{tag}>')
         return ''.join(output)
     def originals(lines):
-        return ''.join(f'<p id="line-{r["id"]}" data-box="{",".join(map(str,r["box"]))}"><small>{r["id"]}</small> {h(r["text"])}</p>' for r in lines)
+        def clean_html_ctrl(text):
+            text=re.sub(r'\$(\d+)\s*(?:\\f|\x0c)rac\{(\d+)\}\{(\d+)\}\$',r'\1 \2/\3',text)
+            text=re.sub(r'\$(?:\\f|\x0c)rac\{(\d+)\}\{(\d+)\}\$',r'\1/\2',text)
+            text=re.sub(r'\$(\d{3})\^(?:\\t|\x09)?ext\{o\}\$',r'\1°',text)
+            text=re.sub(r'\$(?:\\+r|\x0d)?ightarrow\$|\$\\+rightarrow\$','→',text)
+            text=re.sub(r'(?<=\d)[\x00\x02\x05](?![0-9])','°',text)
+            text=re.sub(r'(?<=[A-Za-z])[\x00\x1d](?=\s|$)','®',text)
+            text=re.sub(r'(?<=[A-Za-z])\x1d(?=[A-Za-z])',' — ',text)
+            text=re.sub(r'[\x00-\x08\x0b-\x1f]+',' [?] ',text)
+            return text
+        return ''.join(f'<p id="line-{r["id"]}" data-box="{",".join(map(str,r["box"]))}"><small>{r["id"]}</small> {h(clean_html_ctrl(r["text"]))}</p>' for r in lines)
     parts=[f'<div class="crumb"><a class="back" href="../Fairmont.html">← All recipes</a><a href="../Fairmont.html#category={quote_plus(doc["category"])}">{h(doc["category"])}</a></div>' if doc["status"]!="cover" else '<div class="crumb"><a href="../Fairmont.html">← All recipes</a></div>',
            f'<article id="{slug}"><small>{h(doc["format"])}</small><h1>{h(doc["title"])}</h1>']
     chips=[]
@@ -162,10 +172,15 @@ def recipe_html(book,doc,edges):
     if caption:parts.append(f'<div class="by">{caption}</div>')
     parts.append('<p class="story">'+h(doc['story'])+'</p>')
     if doc['status']=='historical':
-        message='Historical record. The family directions are preserved below. Use a tested recipe for preservation or fermentation.'
+        message='Historical record. The family directions are preserved in <a class="open-sources" href="#original-sources">Original wording &amp; photographs</a> below. Use a tested recipe for preservation or fermentation.'
         parts.append(f'<aside>{message}</aside>')
     if doc.get('production'):
         parts.append('<aside>Cooking draft from the transcribed cards. Check any unclear quantities and directions against the sources below.</aside>' if doc['status']=='production draft' else '')
+    if doc in book['recipes'] and doc['photo_ids']:
+        first=doc['photo_ids'][0]
+        count=len(doc['photo_ids'])+len(doc.get('related',[]))
+        count_label=f'{count} original card photos' if count>1 else 'Original card photo'
+        parts.append(f'<div class="card-strip"><button class="card-peek" type="button" data-src="../assets/{first}.jpg"><img src="../assets/thumb-{slug}.jpg" alt=""><span><strong>View original card</strong><span>{count_label} · tap to enlarge</span></span></button><a class="action open-sources" href="#original-sources">Read full card &amp; wording</a></div>')
     if doc.get('pairing'):parts.append('<p class="by">'+h(doc['pairing'])+'</p>')
     if doc.get('duplicate_photos'):
         references=', '.join('IMG_'+i for i in doc['duplicate_photos'])
@@ -185,7 +200,7 @@ def recipe_html(book,doc,edges):
     for code,note in doc['notes'].items():
         parts.append(f'<aside id="{slug}-{code}"><b>{h(note["kind"])}</b> · {h(note["text"])}</aside>')
     if doc['sources']:parts.append(f'<footer>{catalog.bibliography(book,doc)}</footer>')
-    parts.append('<details><summary>Original wording &amp; photographs</summary>')
+    parts.append('<details id="original-sources"><summary>Original wording &amp; photographs</summary>')
     for key in doc['photo_ids']+doc.get('related',[]):
         other=book['companions'][key] if key in doc.get('related',[]) else None
         asset='companion-'+key if other else key

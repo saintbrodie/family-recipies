@@ -45,3 +45,20 @@ class KitchenTest(unittest.TestCase):
         changed['revision']+=1
         with patch('kitchen.latest',return_value=changed),self.assertRaises(ValueError):
             reviewed_pages(self.book)
+
+    def test_production_quality_and_layout_css(self):
+        css=Path('review/kitchen.css').read_text()
+        for rule in ('.opening{display:grid','.grid{display:grid','.source{display:grid'):
+            self.assertIn(rule,css)
+        if not Path('data/production/recipe-groups.json').is_file():
+            return
+        full=compile_book(include_production=True)
+        self.assertGreaterEqual(len(full['recipes']),190)
+        linked=sum(1 for r in full['recipes'] if r['people'])
+        self.assertGreaterEqual(linked,25)
+        for r in full['recipes']:
+            self.assertFalse(r['title'].isupper(),r['title'])
+            for field in ('ingredients','steps','variations'):
+                for row in r.get(field,[]):
+                    text=' '.join(str(row.get(k,'')) for k in ('quantity','unit','item','text','name'))
+                    self.assertNotRegex(text,r'[\x00-\x1f]|\\frac|\\rightarrow|\\text|rac\{|ightarrow|ext\{',r['id'])

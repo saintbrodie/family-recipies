@@ -15,12 +15,15 @@ def attribute(book,pages):
     slugs={d['id'] for d in docs}
     if len(slugs)!=len(docs) or any(not re.fullmatch('[a-z0-9]+(?:-[a-z0-9]+)*',s) for s in [*slugs,*people]):
         raise ValueError('Use unique URL-safe document and person IDs')
-    if set(directory['connections'])-slugs or set(directory['writers'])-pages.keys():
+    connections=dict(directory['connections'])
+    if 'production-drafts' in book.get('batches',{}):
+        connections.update(directory.get('production_connections',{}))
+    if set(connections)-slugs or set(directory['writers'])-pages.keys():
         raise ValueError('Unknown recipe or source in the directory')
     for doc in docs:
         doc['format']='Printed' if all(pages[i]['kind'] in ('cover','print') for i in doc['photo_ids']) else 'Handwritten'
         doc['people']=[]
-        for key,role,segment in directory['connections'].get(doc['id'],[]):
+        for key,role,segment in connections.get(doc['id'],[]):
             if key not in people or role not in ('credited','named','printed'):
                 raise ValueError('Unknown person or credit type')
             if not any(s['id']==segment for i in doc['photo_ids'] for s in pages[i]['segments']):
@@ -69,8 +72,10 @@ def search_row(doc,book):
     words += [n['text'] for n in doc['notes'].values()]
     for i in doc.get('related',[]):words.extend(s['text'] for s in book['companions'][i]['segments'])
     words += ['IMG_'+i for i in doc['photo_ids']+doc.get('related',[])]
+    cooking_blob=' '.join([*[r['item'] for r in doc['ingredients']],*[r['text'] for r in doc['steps']]])
+    needs_help=('incomplete' in doc['notes']) or any(mark in cooking_blob for mark in ('[unclear]','[illegible]','[ingredient unclear]'))
     return dict(id=doc['id'],title=doc['title'],category=doc['category'],caption=caption,
-                format=doc['format'],people=associations,text=' '.join(words))
+                format=doc['format'],people=associations,needs_help=needs_help,text=' '.join(words))
 
 def bibliography(book,obj):
     return ' · '.join(f'<a href="{h(url)}" target="_blank" rel="noreferrer">{h(title)}</a>'

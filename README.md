@@ -20,7 +20,7 @@ Cloudflare Pages builds from `main` with `sh scripts/build-site.sh` and serves `
 
 On the hosted site, relatives can open a recipe, choose **Leave a note**, write a comment, and select **Save note**. A note is editable by the browser that saved it. Each browser can leave a separate note on a recipe. Hosted favorites still live in the browser.
 
-Cloudflare Pages Functions save notes in the production D1 database `fairmont-family-feedback` using the `FAMILY_NOTES` binding and the schema in `migrations/0001_family_notes.sql`. The archive keeper can view submissions in D1 Studio or ask Codex to retrieve them through the Cloudflare connection before any AI-assisted revision. Use the recipe ID to match a suggestion to the archived recipe. Query `id, recipe, contributor, context, revision, created_at, updated_at` from `family_notes`. Save a private snapshot under `data/` when including the submissions in a local archive backup. The public reader offers access to the visitor's own note. The publishable export is a separate selection of approved recipe text.
+Cloudflare Pages Functions save notes in the production D1 database `fairmont-family-feedback` using the `FAMILY_NOTES` binding and the schema in `migrations/0001_family_notes.sql`. The archive keeper can view submissions in D1 Studio or run `sh scripts/export-d1-notes.sh` (with Wrangler signed in) to pull a private snapshot into `data/hosted-notes-snapshot.json` before any AI-assisted revision or local archive backup. Use the recipe ID to match a suggestion to the archived recipe. The public reader offers access to the visitor's own note. The publishable export is a separate selection of approved recipe text.
 
 ## Add another batch
 
