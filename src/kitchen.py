@@ -179,7 +179,7 @@ def recipe_html(book,doc,edges):
         key=link['person']
         label=catalog.ROLES[link['role']]
         name=book['people'][key]['name']
-        chip=f'{label} <a href="../Authors.html#{key}">{h(name)}</a>'
+        chip=f'{label} <a href="../Fairmont.html#person={key}">{h(name)}</a>'
         if chip not in meta_bits:meta_bits.append(chip)
     for k in ('credit','yield'):
         if k in doc and (k!='credit' or len(meta_bits)==1 or doc.get('status')=='provisional' or doc['format']=='Printed'):
@@ -334,7 +334,7 @@ def publish_local(book,folder):
         kept_assets.add(f'{asset}.jpg')
     for name in ['kitchen.css','catalog.js','recipe.js','feedback.js']:
         catalog.write(assets/name,Path('review',name).read_bytes())
-    for name in ['kitchen.css','recipe.js','catalog.js','feedback.js','featured.js']:
+    for name in ['kitchen.css','recipe.js','catalog.js','feedback.js','featured.js','cards.js']:
         versioned=catalog.versioned_asset(name)
         catalog.write(assets/versioned,Path('review',name).read_bytes())
         stem,suffix=name.split('.')
@@ -349,7 +349,7 @@ def publish_local(book,folder):
         if stale.name not in kept_recipes:stale.unlink()
     for stale in assets.glob('*.jpg'):
         if stale.name not in kept_assets:stale.unlink()
-    home,directory=catalog.index_html(book)
+    home,collection,directory=catalog.collection_pages(book)
     catalog.write(assets/'recipe-ids.json',json.dumps([doc['id'] for doc in book['recipes']]))
     story=catalog.template('story.html',subtitle=h(book['subtitle']),intro=h(book['introduction']),context=h(book['context']),
                            writer=h(book['people']['dorothy-preston']['description']),links=catalog.bibliography(book,book))
@@ -363,7 +363,8 @@ def publish_local(book,folder):
         catalog.write(folder/'_redirects','\n'.join(lines)+'\n')
     if not book.get('hosted'):
         save(folder/'recipes.json',book)
-    catalog.write(folder/'Fairmont.html',home)
+    catalog.write(folder/'index.html',home)
+    catalog.write(folder/'Fairmont.html',collection)
 
 def build():
     parser=argparse.ArgumentParser(description=__doc__)

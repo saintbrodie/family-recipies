@@ -27,29 +27,10 @@ if(!feedback.hosted)$('revision-notes').hidden=false;
 let personal=feedback.empty();
 let shared=[];
 const titles=new Map(rows.map(row=>[row.id,row.title]));
-function element(tag,cls,text){
- const e=document.createElement(tag);
- if(cls)e.className=cls;
- if(text)e.textContent=text;
- return e;
-}
-function recipeCard(recipe, {from='', heading='h2', favorite=false, needsHelp=false}={}){
- const card=element('a','card');
- card.href='recipes/'+recipe.id+'.html'+(from?'?from='+encodeURIComponent(from):'');
- const img=element('img');
- img.src='assets/thumb-'+recipe.id+'.jpg';img.alt='';img.loading='lazy';
- const copy=element('div','copy');
- copy.append(element('small','',recipe.category),element(heading,'',recipe.title),element('span','caption',recipe.caption));
- if(favorite)copy.append(element('span','saved-star','★ Favorite'));
- if(needsHelp)copy.append(element('span','needs-help-badge','Needs reading help'));
- card.append(img,copy);
- return card;
-}
 function readFilters(){
  const filter=new URLSearchParams();
  for(const name of fields)if($(name).value)filter.set(name,$(name).value);
  if($('favorites').getAttribute('aria-pressed')==='true')filter.set('favorites','1');
- if($('needs-help')?.getAttribute('aria-pressed')==='true')filter.set('help','1');
  return filter;
 }
 function show(){
@@ -70,25 +51,21 @@ function show(){
    btn.setAttribute('aria-pressed',String(btn.dataset.category===activeCat));
  }
  const onlyFavorites=state.get('favorites')==='1'||state.get('family')==='1';
- const onlyHelp=state.get('help')==='1';
  $('favorites').setAttribute('aria-pressed',String(onlyFavorites));
- if($('needs-help'))$('needs-help').setAttribute('aria-pressed',String(onlyHelp));
  const favorites=new Set([...personal.favorites,...shared]);
- const helpTotal=matches.filter(d=>d.needs_help).length;
  $('favorites').textContent=favorites.size?`Favorites (${favorites.size})`:'Favorites';
- if($('needs-help'))$('needs-help').textContent=helpTotal?`Needs help (${helpTotal})`:'Needs help';
  const filter=readFilters(), person=$('person').value, category=$('category').value, format=$('format').value, sort=$('sort').value;
  const terms=norm($('q').value).split(' ').filter(Boolean);
  const result=matches.filter(d=>
   (!onlyFavorites||favorites.has(d.id))&&
-  (!onlyHelp||d.needs_help)&&(!category||category===d.category)&&(!format||format===d.format)&&
+  (!category||category===d.category)&&(!format||format===d.format)&&
   (!person||(person==='unknown'?!d.people.length:d.people.includes(person)))&&terms.every(t=>d.search.includes(t)));
  result.sort((a,b)=>(sort==='category'&&a.category.localeCompare(b.category))||(sort==='desc'?-1:1)*a.title.localeCompare(b.title));
  const pages=Math.max(1,Math.ceil(result.length/size));
  const page=Math.min(pages,Math.max(1,parseInt(state.get('page'),10)||1));
  const start=(page-1)*size;
  if(page>1)filter.set('page',String(page));
- $('clear').hidden=!onlyFavorites&&!onlyHelp&&!fields.some(k=>k!=='sort'&&$(k).value);
+ $('clear').hidden=!onlyFavorites&&!fields.some(k=>k!=='sort'&&$(k).value);
  $('count').textContent=(pages>1?(start+1)+'–'+Math.min(start+size,result.length)+' of ':'')+result.length+(result.length===1?' recipe':' recipes');
  $('results').replaceChildren();
  if(!result.length){
@@ -98,7 +75,7 @@ function show(){
   $('results').append(empty);
  }
  for(const d of result.slice(start,start+size)){
-  $('results').append(recipeCard(d,{from:filter.toString(),favorite:favorites.has(d.id),needsHelp:d.needs_help}));
+  $('results').append(recipeCard(d,{from:filter.toString(),favorite:favorites.has(d.id)}));
  }
  $('pager').replaceChildren();
  function pageLink(n,label){
@@ -132,15 +109,10 @@ for(const key of fields)$(key).addEventListener(key==='q'?'input':'change',updat
 $('clear').onclick=()=>{
  for(const name of fields)$(name).value='';
  $('favorites').setAttribute('aria-pressed','false');
- if($('needs-help'))$('needs-help').setAttribute('aria-pressed','false');
  update();$('q').focus();
 };
 $('favorites').onclick=()=>{
  $('favorites').setAttribute('aria-pressed',String($('favorites').getAttribute('aria-pressed')!=='true'));
- update();
-};
-if($('needs-help'))$('needs-help').onclick=()=>{
- $('needs-help').setAttribute('aria-pressed',String($('needs-help').getAttribute('aria-pressed')!=='true'));
  update();
 };
 
@@ -197,4 +169,3 @@ window.addEventListener('hashchange',show);
 window.addEventListener('pageshow',event=>{if(event.persisted)refresh()});
 window.addEventListener('storage',refresh);
 refresh();
-setupFeatured(rows,recipeCard);

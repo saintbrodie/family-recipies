@@ -48,10 +48,14 @@ class Review(BaseHTTPRequestHandler):
             p=Path('review')/('index.html' if path=='/' else path[1:])
         elif path in ('/family','/family/'):
             self.send_response(302)
-            self.send_header('Location','/family/Fairmont.html')
+            self.send_header('Location','/family/index.html')
             self.end_headers()
             return
-        elif re.fullmatch(r'/family/(?:(?:Fairmont|Authors|Story)\.html|recipes/[a-z0-9-]+(?:\.html)?|assets/(?:[a-z0-9-]+\.jpg|kitchen\.css|(?:catalog|recipe|feedback)\.js))',path):
+        elif re.fullmatch(
+            r'/family/(?:(?:index|Fairmont|Authors|Story)\.html|recipes/[a-z0-9-]+(?:\.html)?|'
+            r'assets/(?:[a-z0-9-]+\.jpg|kitchen(?:-[a-f0-9]{12})?\.css|'
+            r'(?:catalog|recipe|feedback|featured|cards)(?:-[a-f0-9]{12})?\.js))',path
+        ):
             root=Path('exports/private').resolve()
             if path.startswith('/family/recipes/'):
                 slug=path.rsplit('/',1)[1].removesuffix('.html')

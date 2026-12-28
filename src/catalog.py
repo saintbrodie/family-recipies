@@ -55,10 +55,10 @@ def template(name,**values):
     return re.sub(r'{{(\w+)}}',lambda m:values[m[1]],source)
 
 def nav(active,prefix=''):
-    links=[('Fairmont','Recipes'),('Authors','Authors &amp; sources'),('Story','Family story')]
+    links=[('index','Home'),('Fairmont','Recipes')]
     items=''.join(f'<a href="{prefix}{key}.html"'+(' aria-current="page"' if key==active else '')+f'>{label}</a>' for key,label in links)
     toggle='<button class="text-toggle" id="text-size" type="button" aria-pressed="false" title="Switch to larger print"><span aria-hidden="true">Aa</span> Larger text</button>'
-    return f'''<header><div class="mast"><a class="brand" href="{prefix}Fairmont.html"><svg aria-hidden="true" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 8h28M13 4h20M6 12h34a3 3 0 0 1 3 3v23a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z M9 22h13M9 28h20M9 34h11"/><path fill="currentColor" d="M33 25l-4-4c-3-4 2-6 4-3 2-3 7-1 4 3Z"/></svg>{h(SITE_NAME)}</a><nav aria-label="Main">{items}</nav>{toggle}</div></header>'''
+    return f'''<header><div class="mast"><a class="brand" href="{prefix}index.html"><svg aria-hidden="true" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 8h28M13 4h20M6 12h34a3 3 0 0 1 3 3v23a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z M9 22h13M9 28h20M9 34h11"/><path fill="currentColor" d="M33 25l-4-4c-3-4 2-6 4-3 2-3 7-1 4 3Z"/></svg>{h(SITE_NAME)}</a><nav aria-label="Main">{items}</nav>{toggle}</div></header>'''
 
 def page(title,active,body,prefix='',script='',description='Family recipes from Fairmont, West Virginia.'):
     return template('kitchen.html',title=h(title),site_name=h(SITE_NAME),description=h(description),prefix=prefix,nav=nav(active,prefix),body=body,script=script,stylesheet=versioned_asset('kitchen.css'),feedback_script=versioned_asset('feedback.js'))
@@ -82,11 +82,8 @@ def search_row(doc,book):
     words += [n['text'] for n in doc['notes'].values()]
     for i in doc.get('related',[]):words.extend(s['text'] for s in book['companions'][i]['segments'])
     words += ['IMG_'+i for i in doc['photo_ids']+doc.get('related',[])]
-    cooking_blob=' '.join([*[r['item'] for r in doc['ingredients']],*[r['text'] for r in doc['steps']]])
-    needs_help=(doc.get('cooking_review')=='needs clarification' or 'incomplete' in doc['notes']
-                or any(mark in cooking_blob for mark in ('[unclear]','[illegible]','[ingredient unclear]')))
     return dict(id=doc['id'],title=doc['title'],category=doc['category'],caption=caption,
-                format=doc['format'],people=associations,needs_help=needs_help,text=' '.join(words))
+                format=doc['format'],people=associations,text=' '.join(words))
 
 def bibliography(book,obj):
     return ' · '.join(f'<a href="{h(url)}" target="_blank" rel="noreferrer">{h(title)}</a>'
@@ -107,7 +104,13 @@ def directory_html(book,rows):
     body+='<a class="browse" href="Fairmont.html#format=Handwritten">Browse all handwritten recipes →</a>'
     return body
 
-def index_html(book):
+def recipe_scripts(data, app):
+    payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+    return (f'<script type="application/json" id="data">{payload}</script>'
+            f'<script src="assets/{versioned_asset("cards.js")}"></script>'
+            f'<script src="assets/{versioned_asset(app)}"></script>')
+
+def collection_pages(book):
     rows=[search_row(doc,book) for doc in book['recipes']]
     categories=sorted(set(d['category'] for d in rows))
     def options(items):
@@ -115,11 +118,13 @@ def index_html(book):
     people=sorted(((k,p['name']) for k,p in book['people'].items() if any(k in r['people'] for r in rows)),key=lambda p:p[1])
     body=template('collection.html',categories=options([(c,c) for c in categories]),people=options(people),
                   extras=''.join(f'<a href="recipes/{d["id"]}.html">{h(d["title"])} ↗</a>' for d in book['ephemera']))
-    payload=json.dumps({'rows':rows,'other':[d['id'] for d in book['ephemera']],'aliases':book.get('aliases',{})} ,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-    script=(f'<script type="application/json" id="data">{payload}</script>'
-            f'<script src="assets/{versioned_asset("featured.js")}"></script>'
-            f'<script src="assets/{versioned_asset("catalog.js")}"></script>')
-    return page('Recipes','Fairmont',body,script=script),page('Authors & sources','Authors',directory_html(book,rows))
+    data={'rows':rows,'other':[d['id'] for d in book['ephemera']],'aliases':book.get('aliases',{})}
+    collection=page('Recipes','Fairmont',body,script=recipe_scripts(data,'catalog.js'))
+    directory=page('Authors & sources','Authors',directory_html(book,rows))
+    featured_rows=[{key:row[key] for key in ('id','title','category','caption')} for row in rows]
+    home=page('Home','index',template('home.html',site_name=h(SITE_NAME)),
+              script=recipe_scripts(dict(data,rows=featured_rows),'featured.js'))
+    return home,collection,directory
 
 def thumbnail(doc,jpeg):
     with Image.open(io.BytesIO(jpeg)) as im:

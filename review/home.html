@@ -1,0 +1,29 @@
+<section class="home-intro" aria-labelledby="home-title">
+ <div class="home-copy">
+  <p class="home-place">Fairmont, West Virginia</p>
+  <h1 id="home-title">{{site_name}}</h1>
+  <p>These recipes come from our Appalachian and Italian family in and around Fairmont. Our great-grandmother Dorothy Preston wrote most of the cards we’ve saved.</p>
+  <p>On a sheet dated February 15, 1977, Dorothy’s name appears at the top. On the back, two lines give credit to Cristy for the Sloppy Joes and Rose Ann for the cake.</p>
+  <a class="action primary" href="Fairmont.html">Browse all recipes <span aria-hidden="true">→</span></a>
+ </div>
+ <div class="home-photo">
+  <a href="recipes/sloppy-joes.html" aria-label="See Cristy’s Sloppy Joes and the original recipe sheet">
+   <img src="assets/0518.jpg" alt="Handwritten page with recipes for Sloppy Joes and Bakeless Cake" fetchpriority="high">
+  </a>
+  <p class="by">Dorothy Preston’s recipe sheet, February 15, 1977</p>
+ </div>
+</section>
+<section id="featured" class="featured" aria-labelledby="featured-heading" hidden>
+ <div class="featured-heading"><h2 id="featured-heading">Featured Recipes</h2><button id="edit-featured" class="action" type="button" hidden>Manage featured</button></div>
+ <div class="featured-grid" id="featured-recipes"></div>
+ <p id="featured-status" class="by" role="status"></p>
+</section>
+<dialog id="featured-editor" aria-labelledby="featured-editor-heading">
+ <form id="featured-form">
+  <div class="featured-editor-head"><h2 id="featured-editor-heading">Choose featured recipes</h2><button id="close-featured" class="action" type="button">Close</button></div>
+  <label class="search"><input id="featured-search" type="search" placeholder="Find a recipe" aria-label="Find a recipe"></label>
+  <p id="featured-selection" class="by" role="status"></p>
+  <div id="featured-options"></div>
+  <div class="featured-editor-actions"><button id="save-featured" class="action primary" type="submit">Save featured recipes</button><p class="by" id="featured-editor-status" role="status"></p></div>
+ </form>
+</dialog>

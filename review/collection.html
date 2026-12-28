@@ -1,18 +1,4 @@
 <div class="lead" id="top"><h1>Recipe collection</h1><p class="by">Fairmont, West Virginia — tap a category or search by ingredient or name.</p></div>
-<section id="featured" class="featured" aria-labelledby="featured-heading" hidden>
- <div class="featured-heading"><h2 id="featured-heading">Featured Recipes</h2><button id="edit-featured" class="action" type="button" hidden>Manage featured</button></div>
- <div class="featured-grid" id="featured-recipes"></div>
- <p id="featured-status" class="by" role="status"></p>
-</section>
-<dialog id="featured-editor" aria-labelledby="featured-editor-heading">
- <form id="featured-form">
-  <div class="featured-editor-head"><h2 id="featured-editor-heading">Choose featured recipes</h2><button id="close-featured" class="action" type="button">Close</button></div>
-  <label class="search"><input id="featured-search" type="search" placeholder="Find a recipe" aria-label="Find a recipe"></label>
-  <p id="featured-selection" class="by" role="status"></p>
-  <div id="featured-options"></div>
-  <div class="featured-editor-actions"><button id="save-featured" class="action primary" type="submit">Save featured recipes</button><p class="by" id="featured-editor-status" role="status"></p></div>
- </form>
-</dialog>
 <div id="filters" role="search">
 <label class="search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="Search recipes, ingredients or names" aria-label="Search recipes, ingredients or names"></label>
 <div class="filter-more">
@@ -25,7 +11,6 @@
 <div class="tools"><span id="count" role="status"></span><button id="clear" hidden>Clear</button>
 <div class="tool-buttons">
 <button id="favorites" class="action" type="button" aria-pressed="false">Favorites</button>
-<button id="needs-help" class="action" type="button" aria-pressed="false" title="Recipes with unclear or missing handwriting">Needs help</button>
 </div>
 <select id="sort" aria-label="Sort recipes"><option value="">Title A–Z</option><option value="desc">Title Z–A</option><option value="category">Category</option></select></div>
 <div id="results"></div>

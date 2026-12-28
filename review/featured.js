@@ -1,6 +1,16 @@
 'use strict';
 
-async function setupFeatured(rows, recipeCard) {
+async function setupFeatured() {
+ const {rows,other,aliases}=JSON.parse(document.getElementById('data').textContent);
+ const hash=location.hash.slice(1);
+ const params=new URLSearchParams(hash);
+ const key=params.get('edit-featured');
+ const filters=['q','person','category','format','sort','favorites','family','help','page'];
+ if(key===null&&(filters.some(filter=>params.has(filter))||Object.hasOwn(aliases,hash)||
+  other.includes(hash)||rows.some(row=>row.id===hash))){
+  location.replace('Fairmont.html'+location.hash);
+  return;
+ }
  if(!feedback.hosted)return;
  const section=document.getElementById('featured');
  const cards=document.getElementById('featured-recipes');
@@ -104,7 +114,6 @@ async function setupFeatured(rows, recipeCard) {
   finally{fields.forEach(field=>field.disabled=false);showCount()}
  };
 
- const key=new URLSearchParams(location.hash.slice(1)).get('edit-featured');
  if(key!==null)history.replaceState(null,'','#featured');
  try{
   state=await request(key===null?{}:{method:'POST',headers:{Authorization:'Bearer '+key}});
@@ -115,3 +124,5 @@ async function setupFeatured(rows, recipeCard) {
   status.textContent=error.message;
  }
 }
+
+setupFeatured();

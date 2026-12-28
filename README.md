@@ -20,7 +20,7 @@ Start the private reader from the project root using Python 3.12.
 .venv/bin/python src/server.py --port 8799
 ```
 
-Open the [private reader](http://127.0.0.1:8799/family/). For offline browsing, open [Fairmont.html](exports/private/Fairmont.html) and keep its folder together. Use search for recipe names, ingredients, people, and photo numbers. **Authors & sources** shows credited people and printed sources. On a recipe, use the arrow beside a line to find its source region, or open **Original wording & photographs** to see the cards and the transcription together.
+Open the [private reader](http://127.0.0.1:8799/family/). For offline browsing, open [index.html](exports/private/index.html) and keep its folder together. Choose **Recipes** to search for recipe names, ingredients, people, and photo numbers. On a recipe, use the arrow beside a line to find its source region, or open **Original wording & photographs** to see the cards and the transcription together.
 
 - **Favorite** shortlists a recipe. Use **Favorites** in the catalog to review the shortlist. Hosted and offline favorites are specific to the browser. The local server saves favorites in the archive.
 - **Assign an author** accepts an existing name or a new one. A family member can identify who wrote the card, who shared the recipe, or both. Their own name and a comment are optional. Author suggestions are private until the archive keeper reviews them and updates the recipe credit.
@@ -28,7 +28,7 @@ Open the [private reader](http://127.0.0.1:8799/family/). For offline browsing, 
 
 ## Improve an existing recipe
 
-1. Open **Needs help** in the catalog, or start from a relative’s note. The filter is a starting queue for flagged text and incomplete recipes. Other drafts can still need corrections.
+1. Start from a relative’s note or an entry flagged by the [recipe audit](src/audit_recipes.py).
 2. Read the relevant photo first. Compare the reverse and alternate copies before researching a missing detail. Read critical amounts, fractions, units, temperatures, and timings independently from the image. Model agreement helps prioritize review.
 3. Keep the transcription faithful. Retain original spelling and measures, omit struck-through writing, and mark unreadable or clipped text in brackets. Put modern units, substitutions such as margarine for oleo, and estimates in the cooking version or a separate note. Attribute estimates and historical context to their evidence.
 4. Record the correction at the appropriate layer. Use the photo review app for transcription or source-region edits. Use the editorial files for grouping, standardized ingredients, directions, and credits. Keep recipe IDs and existing links stable.
@@ -84,7 +84,7 @@ Hosted feedback lives in Cloudflare D1, in `fairmont-family-feedback` under the 
 
 The hosted **Favorite** button saves a recipe for that browser and counts it once toward the archive keeper’s suggestions. Earlier saves and votes are still available under **Favorites**. The API stores shared counts in the [favorites table](migrations/0003_family_favorites.sql).
 
-To choose the homepage highlights, run [Manage Featured Recipes.command](Manage%20Featured%20Recipes.command) on the archive Mac. It opens the editor using the private key in `data/featured-editor.key`. After opening it once, use **Manage featured** from the hosted collection in the same browser. Favorites help order the suggestions. Only the saved selection appears in **Featured Recipes**. Back up the private editor key with the archive.
+To choose the homepage highlights, run [Manage Featured Recipes.command](Manage%20Featured%20Recipes.command) on the archive Mac. It opens the editor using the private key in `data/featured-editor.key`. After opening it once, use **Manage featured** on the hosted homepage in the same browser. Favorites help order the suggestions. The saved selection appears in **Featured Recipes**. Back up the private editor key with the archive.
 
 ```sh
 sh scripts/export-d1-notes.sh

@@ -7,8 +7,7 @@ output=site-dist
 
 rm -rf -- "$output"
 mkdir -p "$output/assets" "$output/recipes"
-cp "$source/Fairmont.html" "$source/Authors.html" "$source/Story.html" "$output/"
-cp "$source/Fairmont.html" "$output/index.html"
+cp "$source/index.html" "$source/Fairmont.html" "$source/Authors.html" "$source/Story.html" "$output/"
 if [ -f "$source/_redirects" ]; then
     cp "$source/_redirects" "$output/_redirects"
 fi
@@ -16,7 +15,8 @@ for page in "$source"/recipes/*.html; do
     sed 's|<a class="local-photo" href="\.\./\.\./\.\./photos/IMG_[0-9][0-9][0-9][0-9]\.JPG" target="_blank" rel="noreferrer">Full original photo ↗</a>||g' "$page" > "$output/recipes/$(basename "$page")"
 done
 cp "$source"/assets/*.jpg "$source/assets/kitchen.css" "$source"/assets/kitchen-*.css "$source"/assets/recipe-*.js \
-    "$source"/assets/catalog-*.js "$source"/assets/feedback-*.js "$source"/assets/featured-*.js "$source/assets/recipe-ids.json" \
+    "$source"/assets/catalog-*.js "$source"/assets/feedback-*.js "$source"/assets/featured-*.js \
+    "$source"/assets/cards-*.js "$source/assets/recipe-ids.json" \
     "$source/assets/catalog.js" "$source/assets/recipe.js" "$source/assets/feedback.js" "$output/assets/"
 
 cat > "$output/_headers" <<'EOF'
