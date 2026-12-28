@@ -9,7 +9,7 @@ trap 'rm -f "$temporary"' 0
 trap 'exit 1' HUP INT TERM
 
 npx --yes wrangler d1 execute fairmont-family-feedback --remote --json \
-    --command "SELECT id, recipe, contributor, context, revision, created_at, updated_at FROM family_notes ORDER BY updated_at DESC" \
+    --command "SELECT id, recipe, contributor, writer, credit, context, revision, created_at, updated_at FROM family_notes ORDER BY updated_at DESC" \
     > "$temporary" || {
         wrangler_status=$?
         printf '%s\n' 'Could not export family notes. Check your Wrangler sign-in and try again.' >&2

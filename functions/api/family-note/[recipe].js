@@ -1,5 +1,5 @@
 const cookieName = '__Host-fairmont-notes';
-const noteFields = 'contributor, context, revision';
+const noteFields = 'contributor, context, writer, credit, revision';
 
 function reply(data, status = 200, extra = {}) {
  return Response.json(data, {
@@ -77,33 +77,42 @@ export async function onRequest({request, env, params}) {
   if (!token) return reply({error: 'Allow cookies for this site to save and edit your note.'}, 403);
 
   const data = await readBody(request).catch(() => null);
-  if (typeof data?.context !== 'string' || !data.context.trim() || data.context.length > 4000 ||
+  if (typeof data?.context !== 'string' || data.context.length > 4000 ||
       typeof data.contributor !== 'string' || data.contributor.length > 120 ||
+      ['writer', 'credit'].some(field => data[field] !== undefined &&
+       (typeof data[field] !== 'string' || data[field].length > 120)) ||
       !Number.isSafeInteger(data.revision) || data.revision < 0)
-   return reply({error: 'Enter a note of up to 4,000 characters.'}, 400);
+   return reply({error: 'Use up to 120 characters per name and 4,000 characters for your note.'}, 400);
+
+  const contributor = data.contributor.trim();
+  const context = data.context.trim();
+  const writer = data.writer?.trim() ?? null;
+  const credit = data.credit?.trim() ?? null;
+  if (!context && !writer && !credit)
+   return reply({error: 'Enter an author name or write a note before saving.'}, 400);
 
   const page = await env.ASSETS.fetch(new URL('/recipes/' + recipe, url));
   if (!page.ok || !(await page.text()).includes('id="revision-form"'))
    return reply({error: 'Recipe not found.'}, 404);
 
   const digest = await editorDigest(token);
-  const contributor = data.contributor.trim();
-  const context = data.context.trim();
   const note = data.revision === 0
    ? await env.FAMILY_NOTES.prepare(
-    `INSERT INTO family_notes (id, recipe, editor_digest, contributor, context)
-     VALUES (?, ?, ?, ?, ?) ON CONFLICT (recipe, editor_digest) DO NOTHING RETURNING ${noteFields}`
-   ).bind(crypto.randomUUID(), recipe, digest, contributor, context).first()
+    `INSERT INTO family_notes (id, recipe, editor_digest, contributor, context, writer, credit)
+     VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (recipe, editor_digest) DO NOTHING RETURNING ${noteFields}`
+   ).bind(crypto.randomUUID(), recipe, digest, contributor, context, writer ?? '', credit ?? '').first()
    : await env.FAMILY_NOTES.prepare(
-    `UPDATE family_notes SET contributor = ?, context = ?, revision = revision + 1,
+    `UPDATE family_notes SET contributor = ?, context = ?, writer = COALESCE(?, writer),
+     credit = COALESCE(?, credit), revision = revision + 1,
      updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
      WHERE recipe = ? AND editor_digest = ? AND revision = ? RETURNING ${noteFields}`
-   ).bind(contributor, context, recipe, digest, data.revision).first();
+   ).bind(contributor, context, writer, credit, recipe, digest, data.revision).first();
   if (!note) {
    const previous = await env.FAMILY_NOTES.prepare(
     `SELECT ${noteFields} FROM family_notes WHERE recipe = ? AND editor_digest = ?`
    ).bind(recipe, digest).first();
-   if (previous?.contributor === contributor && previous.context === context)
+   if (previous?.contributor === contributor && previous.context === context &&
+       (writer === null || writer === previous.writer) && (credit === null || credit === previous.credit))
     return reply({note: previous});
    return reply({error: 'This note has changed. Copy your text, then reload the recipe to edit the saved note.'}, 409);
   }

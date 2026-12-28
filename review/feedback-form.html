@@ -1,12 +1,19 @@
 <details class="feedback" id="family-feedback">
 <summary>Leave a family note or correction</summary>
-<p>Know who wrote this card, a missing ingredient, or a family memory? Write it below and tap <strong>Save note</strong>. Your note goes privately to the archive keeper to help update the family cookbook.</p>
+<p>Share a correction or a family memory with the archive keeper.</p>
 <form id="revision-form">
 <fieldset disabled>
+<details id="author-fields">
+<summary>Assign an author</summary>
+<p class="by">Fill in whichever name you know. The archive keeper reviews suggested names.</p>
+<label>Who wrote the card? <input name="writer" list="family-authors" maxlength="120"></label>
+<label>Who shared the recipe? <input name="credit" list="family-authors" maxlength="120"></label>
+<datalist id="family-authors">{{author_options}}</datalist>
+</details>
 <label>Your name <span>(optional)</span><input name="contributor" maxlength="120" autocomplete="name"></label>
-<label>Your note<textarea name="context" rows="4" maxlength="4000" required></textarea></label>
+<label>Your note <span>(optional with an author suggestion)</span><textarea name="context" rows="4" maxlength="4000"></textarea></label>
 <div class="feedback-actions">
-<button class="action primary" type="submit">Save note</button>
+<button class="action primary" id="save-feedback" type="submit">Save note</button>
 </div>
 </fieldset>
 <p class="by" id="note-location"></p>

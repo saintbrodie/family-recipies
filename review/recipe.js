@@ -107,8 +107,11 @@ async function setupFeedback(){
  const locationLabel=document.getElementById('note-location');
  const received=document.getElementById('received-notes');
  const fieldset=form.querySelector('fieldset');
+ const authorFields=document.getElementById('author-fields');
+ const saveButton=document.getElementById('save-feedback');
  let personal=feedback.empty();
  let revision=0;
+ let requestedFocus;
 
  function drawFavorite(){
   const selected=personal.favorites.includes(recipe);
@@ -117,20 +120,34 @@ async function setupFeedback(){
   if(label)label.textContent=selected?'Favorited':'Favorite';
   else favorite.textContent=selected?'Favorited':'Favorite';
  }
- function openNote(){
-  if(window.location.hash==='#family-feedback')details.open=true;
- }
- document.getElementById('open-feedback').addEventListener('click',e=>{
-  e.preventDefault();
+ function reveal(forAuthor){
   details.open=true;
-  details.scrollIntoView({behavior:'smooth',block:'start'});
-  setTimeout(()=>form.elements.context?.focus(),120);
- });
+  if(forAuthor)authorFields.open=true;
+ }
+ function openNote(){
+  if(location.hash==='#author-fields')reveal(true);
+  if(location.hash==='#family-feedback')reveal(false);
+ }
+ function focusRequestedField(){
+  if(!requestedFocus||fieldset.disabled)return;
+  requestedFocus.focus({preventScroll:true});
+  requestedFocus.scrollIntoView({block:'center'});
+  requestedFocus=null;
+ }
+ for(const [id,forAuthor] of [['open-feedback',false],['open-author',true]]){
+  document.getElementById(id).addEventListener('click',event=>{
+   event.preventDefault();
+   reveal(forAuthor);
+   requestedFocus=form.elements[forAuthor?'writer':'context'];
+   (forAuthor?authorFields:details).scrollIntoView({block:'start'});
+   focusRequestedField();
+  });
+ }
  window.addEventListener('hashchange',openNote);
  openNote();
  locationLabel.textContent=feedback.hosted?
-  'Your note is sent privately to the archive keeper (not shown publicly on this page). You can edit it here anytime from this browser.':
-  feedback.local?'Your note is saved in the private archive.':'Your note is saved in this browser.';
+  'Your note and suggested names go privately to the archive keeper. You can edit them here from the same browser.':
+  feedback.local?'Your changes are saved in the private archive.':'Your changes are saved in this browser.';
  try{
   personal=await feedback.load();
   drawFavorite();
@@ -158,8 +175,16 @@ async function setupFeedback(){
  });
  function fillNote(note){
   form.elements.contributor.value=note.contributor;
-  form.elements.context.value=[note.writer&&'Card writer: '+note.writer,
-   note.credit&&'Recipe contributor: '+note.credit,note.context].filter(Boolean).join('\n');
+  form.elements.context.value=note.context;
+  form.elements.writer.value=note.writer||'';
+  form.elements.credit.value=note.credit||'';
+  if(note.writer||note.credit)authorFields.open=true;
+ }
+ function suggestNames(){
+  return ['writer','credit'].some(field=>form.elements[field].value.trim());
+ }
+ function updateSaveLabel(){
+  saveButton.textContent=suggestNames()?'Save author suggestion':'Save note';
  }
  if(feedback.hosted){
   try{
@@ -181,30 +206,36 @@ async function setupFeedback(){
  async function saveNote(){
   const contributor=form.elements.contributor.value.trim();
   const context=form.elements.context.value.trim();
-  if(!context){
-   status.textContent='Write a note before saving.';
+  const writer=form.elements.writer.value.trim();
+  const credit=form.elements.credit.value.trim();
+  if(!context&&!writer&&!credit){
+   status.textContent='Enter an author name or write a note before saving.';
    return;
   }
   fieldset.disabled=true;
   status.textContent='Saving…';
   try{
    if(feedback.hosted){
-    const saved=await feedback.hostedNote(recipe,{contributor,context,revision});
+    const saved=await feedback.hostedNote(recipe,{contributor,context,writer,credit,revision});
     revision=saved.revision;
     status.className='by status-saved';
-    status.textContent='Saved! Thank you — your note was sent to the family archive. You can edit it here anytime from this device.';
+    status.textContent=writer||credit?'Author suggestion saved for the archive keeper.':'Note saved for the archive keeper.';
    }else{
     const note={id:personal.notes[recipe]?.id||crypto.randomUUID(),recipe,contributor,
-     context,writer:'',credit:''};
+     context,writer,credit};
     personal=await feedback.update({type:'note',note});
     status.className='by status-saved';
-    status.textContent=feedback.local?'Saved! Your note is in the private archive.':'Saved! Your note is stored in this browser.';
+    const savedLabel=writer||credit?'Author suggestion':'Note';
+    status.textContent=feedback.local?savedLabel+' saved in the private archive.':savedLabel+' saved in this browser.';
    }
   }catch(error){status.className='by';status.textContent=error.message||'Could not save the note.'}
   finally{fieldset.disabled=false}
  }
  form.addEventListener('submit',event=>{event.preventDefault();saveNote()});
+ form.addEventListener('input',updateSaveLabel);
+ updateSaveLabel();
  fieldset.disabled=false;
+ focusRequestedField();
 }
 
 setupFeedback();

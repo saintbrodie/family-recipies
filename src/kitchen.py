@@ -185,7 +185,7 @@ def recipe_html(book,doc,edges):
         note_svg='<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.8 3.2a2.1 2.1 0 0 1 3 3L7.5 15.5l-4 1 1-4Z"/></svg>'
         print_svg='<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V3.5h10V7M5 14H3.5A1.5 1.5 0 0 1 2 12.5v-3A1.5 1.5 0 0 1 3.5 8h13A1.5 1.5 0 0 1 18 9.5v3a1.5 1.5 0 0 1-1.5 1.5H15M5 11.5h10v5H5Z"/></svg>'
         share_svg='<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V3.5m0 0L6.5 7M10 3.5 13.5 7M4 12.5v3a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg>'
-        parts.append(f'<div class="feedback-actions recipe-actions"><button class="action" id="favorite" type="button" aria-pressed="false" disabled>{star_svg}<span>Favorite</span></button><a class="action" href="#family-feedback" id="open-feedback">{note_svg}<span>Leave a note</span></a><button class="action ghost" id="print-recipe" type="button">{print_svg}<span>Print</span></button><button class="action ghost" id="share-recipe" type="button">{share_svg}<span>Share</span></button><span class="by" id="favorite-status" role="status"></span></div>')
+        parts.append(f'<div class="feedback-actions recipe-actions"><button class="action" id="favorite" type="button" aria-pressed="false" disabled>{star_svg}<span>Favorite</span></button><a class="action" href="#family-feedback" id="open-feedback">{note_svg}<span>Leave a note</span></a><a class="action" href="#author-fields" id="open-author">Assign an author</a><button class="action ghost" id="print-recipe" type="button">{print_svg}<span>Print</span></button><button class="action ghost" id="share-recipe" type="button">{share_svg}<span>Share</span></button><span class="by" id="favorite-status" role="status"></span></div>')
     if doc['story']:parts.append('<p class="story">'+h(doc['story'])+'</p>')
     if doc['status']=='historical':
         message='Historical record. The family directions are preserved in <a class="open-sources" href="#original-sources">Original wording &amp; photographs</a> below. Use a tested recipe for preservation or fermentation.'
@@ -236,7 +236,10 @@ def recipe_html(book,doc,edges):
         parts.append(f'<h3>IMG_{key} · {h(label)}</h3>{full_photo}<div class="source"><figure data-photo="{key}" data-edge="{edges[asset]}"><img src="../assets/{asset}.jpg" alt="Source photograph {key}"></figure><div class="transcript">{originals(lines)}</div></div>')
     parts.append('</details>')
     if doc in book['recipes']:
-        parts.append(catalog.template('feedback-form.html'))
+        names=sorted({person['name'] for person in book['people'].values()
+                      if person['role']!='Printed source'},key=str.casefold)
+        options=''.join(f'<option value="{h(name)}"></option>' for name in names)
+        parts.append(catalog.template('feedback-form.html',author_options=options))
     parts.append('<a class="back-top" href="#top">↑ Back to top</a></article>')
     parts.append('<footer>The Fairmont kitchen · US measures · Drafts have not been kitchen-tested. Tap ↗ to view a line on the original card, or an amber label for a note.</footer>')
     summary=doc['story'] or f"{doc['category']} · {doc['format']} family recipe from The Fairmont kitchen."

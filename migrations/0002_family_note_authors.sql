@@ -1,0 +1,2 @@
+ALTER TABLE family_notes ADD COLUMN writer TEXT NOT NULL DEFAULT '';
+ALTER TABLE family_notes ADD COLUMN credit TEXT NOT NULL DEFAULT '';
