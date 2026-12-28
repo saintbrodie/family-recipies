@@ -41,6 +41,10 @@ aside:target,.hit{background:#ffe1a3}
 .recipe-notes p:target{background:#ffe1a3;box-shadow:0 0 0 .3rem #ffe1a3;border-radius:2px}
 .recipe-notes .note-sources{border-top:1px solid var(--line);padding-top:.65rem}
 footer{margin:1.3rem 0;font-size:.85rem}
+.site-footer{max-width:1280px;margin:0 auto;padding-inline:clamp(1rem,5vw,4rem);font-size:.82rem}
+.site-footer-inner{display:flex;align-items:center;justify-content:center;gap:.6rem;border-top:1px solid var(--line);padding:.35rem 0 .7rem}
+.site-footer .github-link{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.site-footer .github-link:hover{background:#ece5d6}
 details{border-top:1px solid var(--line);margin-top:1.5rem}
 summary{cursor:pointer;font-weight:600;padding:1.1rem 0 0}
 details h3{margin:1.5rem 0 .6rem}
@@ -221,7 +225,7 @@ article{padding:1.2rem}
 @media(max-width:545px){#results,.profiles,.featured-grid{grid-template-columns:1fr}.copy h2{font-size:1.65rem}}
 @media print{
 body,article{background:white;color:black;font-size:11pt}article{border:0;padding:0}
-.trace,.crumb,.mast nav,.tag,details,dialog,#filters,.tools,#pager,.recipe-actions,.card-links,.card-strip,.pills,.back-top,.text-toggle{display:none}header,main{max-width:none;padding:0}
+.trace,.crumb,.mast nav,.tag,details,dialog,#filters,.tools,#pager,.recipe-actions,.card-links,.card-strip,.pills,.back-top,.text-toggle,.site-footer{display:none}header,main{max-width:none;padding:0}
 .recipe-page{padding:0}.recipe-page .recipe-header{margin:0;background:none}.recipe-page .recipe-heading{padding:0}
 main:has(>.recipe-page),body:has(.recipe-page)>header{max-width:none;padding:0}
 article .grid ul li{display:list-item}article .grid ul li::before{display:none}
