@@ -87,6 +87,14 @@ class KitchenTest(unittest.TestCase):
         self.assertIn('350°F', amish['steps'][0]['text'])
         self.assertIn('40 minutes', amish['steps'][2]['text'])
         self.assertTrue(all(amish['notes'][step['note']]['kind'] == 'Estimate' for step in amish['steps']))
+        broccoli = recipes['broccoli-casserole']
+        self.assertNotIn('broccoli-casseroles', recipes)
+        self.assertEqual(set(broccoli['photo_ids']), {'0540','0541','0703','0768','0769'})
+        self.assertEqual(book['aliases']['broccoli-casseroles'], 'broccoli-casserole')
+        self.assertEqual(book['aliases']['img-0703'], 'broccoli-casserole')
+        self.assertIn('8-ounce jar', broccoli['variations'][0]['text'])
+        self.assertIn('350°F', broccoli['steps'][0]['text'])
+        self.assertIn('30 minutes', broccoli['steps'][-1]['text'])
 
     def test_production_quality_and_layout_css(self):
         css=Path('review/kitchen.css').read_text()

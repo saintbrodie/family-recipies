@@ -399,6 +399,10 @@ def collect(book,pages,companions):
         doc['id']=slug
         if legacy!=slug:
             aliases[legacy]=slug
+    for old, target in config.get('aliases',{}).items():
+        if old in used_slugs or old in aliases or target not in aliases:
+            raise ValueError('Invalid recipe alias '+old)
+        aliases[old]=aliases[target]
     book['aliases']=aliases
     book['catalog_sources']=extra_sources
     book['batches']['production-drafts']=len(production)

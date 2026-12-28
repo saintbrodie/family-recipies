@@ -15,7 +15,7 @@ fi
 for page in "$source"/recipes/*.html; do
     sed 's|<a class="local-photo" href="\.\./\.\./\.\./photos/IMG_[0-9][0-9][0-9][0-9]\.JPG" target="_blank" rel="noreferrer">Full original photo ↗</a>||g' "$page" > "$output/recipes/$(basename "$page")"
 done
-cp "$source"/assets/*.jpg "$source/assets/kitchen.css" \
+cp "$source"/assets/*.jpg "$source/assets/kitchen.css" "$source"/assets/kitchen-*.css "$source"/assets/recipe-*.js \
     "$source/assets/catalog.js" "$source/assets/recipe.js" "$source/assets/feedback.js" "$output/assets/"
 
 cat > "$output/_headers" <<'EOF'

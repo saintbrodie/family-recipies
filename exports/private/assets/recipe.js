@@ -102,7 +102,8 @@ async function setupFeedback(){
  if(!favorite)return;
  const article=document.querySelector('article');
  const recipe=article.id;
- if(article.dataset.legacyId)feedback.setAliases({[article.dataset.legacyId]:recipe});
+ if(article.dataset.recipeAliases)feedback.setAliases(JSON.parse(article.dataset.recipeAliases));
+ else if(article.dataset.legacyId)feedback.setAliases({[article.dataset.legacyId]:recipe});
  const details=document.getElementById('family-feedback');
  const form=document.getElementById('revision-form');
  const status=document.getElementById('feedback-status');

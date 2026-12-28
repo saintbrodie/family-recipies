@@ -2,7 +2,7 @@
 from collections import Counter
 from pathlib import Path
 from html import escape as h
-import argparse, io, re
+import argparse, io, json, re
 from urllib.parse import quote_plus, urlsplit
 import catalog
 from production_catalog import collect
@@ -131,6 +131,8 @@ def recipe_html(book,doc,edges):
         return [key for key in keys if urlsplit(sources[key][1]).hostname not in ('foodsafety.gov','www.foodsafety.gov')]
 
     legacy_id=f' data-legacy-id="{h(doc["legacy_id"])}"' if doc.get('legacy_id') else ''
+    aliases={old:target for old,target in book.get('aliases',{}).items() if target==slug}
+    alias_data=f' data-recipe-aliases="{h(json.dumps(aliases,separators=(",",":")))}"' if aliases else ''
     trace_svg='<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg>'
     def row(r,tag='ul'):
         body=' '.join(h(r[k]) for k in ('quantity','unit','item','text') if r.get(k))
@@ -168,7 +170,7 @@ def recipe_html(book,doc,edges):
             return text
         return ''.join(f'<p id="line-{r["id"]}" data-box="{",".join(map(str,r["box"]))}"><small>{r["id"]}</small> {h(clean_html_ctrl(r["text"]))}</p>' for r in lines)
     parts=[f'<div class="crumb" id="top"><a class="back" href="../Fairmont.html">← All recipes</a><a href="../Fairmont.html#category={quote_plus(doc["category"])}">{h(doc["category"])}</a></div>' if doc["status"]!="cover" else '<div class="crumb" id="top"><a href="../Fairmont.html">← All recipes</a></div>',
-           f'<article id="{slug}"{legacy_id}><div class="recipe-header"><div class="recipe-heading"><h1>{h(doc["title"])}</h1>']
+           f'<article id="{slug}"{legacy_id}{alias_data}><div class="recipe-header"><div class="recipe-heading"><h1>{h(doc["title"])}</h1>']
     meta_bits=[h(doc['format'])]
     for link in doc['people']:
         key=link['person']
@@ -244,14 +246,16 @@ def recipe_html(book,doc,edges):
         if version.get('note'):
             parts.append(f'<p class="by">{h(version["note"])}</p>')
         parts.append('</details>')
-    cited=set()
-    for code,note in doc['notes'].items():
-        keys=reading_sources(note['sources']) if code.startswith('review-') else []
-        cited.update(keys)
-        links=catalog.bibliography(book,{'sources':keys})
-        parts.append(f'<aside id="{slug}-{code}"><b>{h(note["kind"])}</b> · {h(note["text"])}'+(f'<br>{links}' if links else '')+'</aside>')
-    remaining=[key for key in reading_sources(doc['sources']) if key not in cited]
-    if remaining:parts.append(f'<footer>{catalog.bibliography(book,{"sources":remaining})}</footer>')
+    note_sources=doc['sources']+[key for note in doc['notes'].values() for key in note['sources']]
+    by_url={sources[key][1]:key for key in reading_sources(note_sources)}
+    if doc['notes'] or by_url:
+        parts.append('<section class="recipe-notes" aria-labelledby="recipe-notes-heading"><h3 id="recipe-notes-heading">Recipe notes</h3>')
+        for code,note in doc['notes'].items():
+            parts.append(f'<p id="{slug}-{code}"><b>{h(note["kind"])}</b> · {h(note["text"])}</p>')
+        if by_url:
+            links=catalog.bibliography(book,{'sources':list(by_url.values())})
+            parts.append(f'<p class="note-sources"><b>References</b> · {links}</p>')
+        parts.append('</section>')
     parts.append('<details id="original-sources"><summary>Original wording &amp; photographs</summary>')
     if provenance:
         parts.append('<p class="by provenance">'+h(' '.join(provenance))+'</p>')
@@ -276,7 +280,8 @@ def recipe_html(book,doc,edges):
     parts.append('<a class="back-top" href="#top">↑ Back to top</a></article>')
     parts.append(f'<footer>{h(catalog.SITE_NAME)} · US measures · Tap ↗ to view a line on the original card.</footer>')
     summary=doc['story'] or f"{doc['category']} · {doc['format']} family recipe from {catalog.SITE_NAME}."
-    return catalog.page(doc['title'],'Fairmont',''.join(parts),'../','<script src="../assets/recipe.js"></script>',description=summary)
+    script=f'<script src="../assets/{catalog.versioned_asset("recipe.js")}"></script>'
+    return catalog.page(doc['title'],'Fairmont',''.join(parts),'../',script,description=summary)
 
 def prepare_hosted(book):
     policy=read('config/hosted-preview-policy.json')
@@ -325,6 +330,12 @@ def publish_local(book,folder):
         kept_assets.add(f'{asset}.jpg')
     for name in ['kitchen.css','catalog.js','recipe.js','feedback.js']:
         catalog.write(assets/name,Path('review',name).read_bytes())
+    for name in ['kitchen.css','recipe.js']:
+        versioned=catalog.versioned_asset(name)
+        catalog.write(assets/versioned,Path('review',name).read_bytes())
+        stem,suffix=name.split('.')
+        for stale in assets.glob(f'{stem}-*.{suffix}'):
+            if stale.name!=versioned:stale.unlink()
     kept_recipes=set()
     for doc in docs:
         name=doc['id']+'.html'

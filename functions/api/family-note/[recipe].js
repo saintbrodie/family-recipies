@@ -1,5 +1,6 @@
 const cookieName = '__Host-fairmont-notes';
 const noteFields = 'contributor, context, writer, credit, revision';
+const mergedNoteRecipes = {'broccoli-casserole': 'broccoli-casseroles'};
 
 function reply(data, status = 200, extra = {}) {
  return Response.json(data, {
@@ -59,6 +60,7 @@ export async function onRequest({request, env, params}) {
 
  const url = new URL(request.url);
  const token = editorToken(request);
+ const mergedRecipe = Object.hasOwn(mergedNoteRecipes, recipe) ? mergedNoteRecipes[recipe] : recipe;
  try {
   if (request.method === 'GET') {
    if (!token) {
@@ -66,8 +68,9 @@ export async function onRequest({request, env, params}) {
     return reply({note: null}, 200, editorCookie(issued));
    }
    const note = await env.FAMILY_NOTES.prepare(
-    `SELECT ${noteFields} FROM family_notes WHERE recipe = ? AND editor_digest = ?`
-   ).bind(recipe, await editorDigest(token)).first();
+    `SELECT ${noteFields} FROM family_notes
+     WHERE recipe IN (?, ?) AND editor_digest = ? ORDER BY recipe = ? DESC LIMIT 1`
+   ).bind(recipe, mergedRecipe, await editorDigest(token), recipe).first();
    return reply({note});
   }
 
@@ -96,6 +99,13 @@ export async function onRequest({request, env, params}) {
    return reply({error: 'Recipe not found.'}, 404);
 
   const digest = await editorDigest(token);
+  let storageRecipe = recipe;
+  if (data.revision > 0 && mergedRecipe !== recipe) {
+   const existing = await env.FAMILY_NOTES.prepare(
+    'SELECT recipe FROM family_notes WHERE recipe IN (?, ?) AND editor_digest = ? ORDER BY recipe = ? DESC LIMIT 1'
+   ).bind(recipe, mergedRecipe, digest, recipe).first();
+   storageRecipe = existing?.recipe || recipe;
+  }
   const note = data.revision === 0
    ? await env.FAMILY_NOTES.prepare(
     `INSERT INTO family_notes (id, recipe, editor_digest, contributor, context, writer, credit)
@@ -106,11 +116,11 @@ export async function onRequest({request, env, params}) {
      credit = COALESCE(?, credit), revision = revision + 1,
      updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
      WHERE recipe = ? AND editor_digest = ? AND revision = ? RETURNING ${noteFields}`
-   ).bind(contributor, context, writer, credit, recipe, digest, data.revision).first();
+   ).bind(contributor, context, writer, credit, storageRecipe, digest, data.revision).first();
   if (!note) {
    const previous = await env.FAMILY_NOTES.prepare(
     `SELECT ${noteFields} FROM family_notes WHERE recipe = ? AND editor_digest = ?`
-   ).bind(recipe, digest).first();
+   ).bind(storageRecipe, digest).first();
    if (previous?.contributor === contributor && previous.context === context &&
        (writer === null || writer === previous.writer) && (credit === null || credit === previous.credit))
     return reply({note: previous});

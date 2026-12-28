@@ -99,10 +99,15 @@ const assert=require('node:assert/strict');
    await open('recipes/amish-cake.html');
    const preview=page.locator('.recipe-header .card-preview img');
    assert(await preview.evaluate(async img=>{await img.decode();return img.clientHeight>=140}));
+   assert.match(await page.locator('link[rel="stylesheet"]').getAttribute('href'),/kitchen-[0-9a-f]{12}\.css$/);
    assert.equal(await page.locator('.recipe-header aside').count(),0);
    assert.match((await page.locator('.grid ul').allTextContents()).join(' '),/1 \(20-oz\) can crushed pineapple.*8 oz brick-style cream cheese/);
    assert.equal(await page.locator('.grid ol li').count(),5);
    assert(await page.locator('.grid ol .tag').first().isVisible());
+   await page.locator('.grid ol .tag').first().click();
+   assert.equal(await page.locator('.recipe-notes').count(),1);
+   assert(await page.locator('.recipe-notes p:target').isVisible());
+   assert.equal(await page.locator('.recipe-notes a[href*="speedy-pineapple-cake"]').count(),1);
    await page.getByRole('button',{name:'Card back ↗'}).click();
    assert.equal(await page.locator('#dialog-count').textContent(),'Card 2 of 2');
    await page.locator('dialog img').evaluate(img=>img.decode());
@@ -110,6 +115,14 @@ const assert=require('node:assert/strict');
    await open('recipes/baked-cod-or-haddock.html');
    assert.equal(await page.locator('a[href*="foodsafety.gov"], .recipe-header aside').count(),0);
    assert.match(await page.locator('.grid ol').textContent(),/145°F/);
+   await open('recipes/broccoli-casserole.html');
+   assert.equal(await page.locator('figure[data-photo]').count(),5);
+   assert.match(await page.locator('article > .grid ol').textContent(),/breadcrumbs.*30 minutes/);
+   await page.evaluate(()=>localStorage.setItem('fairmont-feedback-v1',JSON.stringify({
+    favorites:['broccoli-casseroles'],notes:{},received:[]
+   })));
+   await page.reload();
+   await page.getByRole('button',{name:'Favorited'}).waitFor();
    await page.evaluate(()=>localStorage.setItem('fairmont-feedback-v1',JSON.stringify({
     favorites:['img-0440'],notes:{},received:[]
    })));
