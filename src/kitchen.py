@@ -289,8 +289,7 @@ def recipe_html(book,doc,edges):
                       if person['role']!='Printed source'},key=str.casefold)
         options=''.join(f'<option value="{h(name)}"></option>' for name in names)
         parts.append(catalog.template('feedback-form.html',author_options=options))
-    parts.append('<a class="back-top" href="#top">↑ Back to top</a></article>')
-    parts.append(f'<footer>{h(catalog.SITE_NAME)} · US measures · Tap ↗ to view a line on the original card.</footer>')
+    parts.append('</article>')
     summary=doc['story'] or f"{doc['category']} · {doc['format']} family recipe from {catalog.SITE_NAME}."
     script=f'<script src="../assets/{catalog.versioned_asset("recipe.js")}"></script>'
     return catalog.page(doc['title'],'Fairmont',''.join(parts),'../',script,description=summary)
