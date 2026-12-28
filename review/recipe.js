@@ -97,7 +97,9 @@ if(previous && document.querySelector('.back')){
 async function setupFeedback(){
  const favorite=document.getElementById('favorite');
  if(!favorite)return;
- const recipe=document.querySelector('article').id;
+ const article=document.querySelector('article');
+ const recipe=article.id;
+ if(article.dataset.legacyId)feedback.setAliases({[article.dataset.legacyId]:recipe});
  const details=document.getElementById('family-feedback');
  const form=document.getElementById('revision-form');
  const status=document.getElementById('feedback-status');

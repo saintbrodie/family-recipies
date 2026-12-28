@@ -92,6 +92,20 @@ const assert=require('node:assert/strict');
    });
    await width();
   }
+  if(total>19){
+   await page.evaluate(()=>localStorage.setItem('fairmont-feedback-v1',JSON.stringify({
+    favorites:['img-0440'],notes:{},received:[]
+   })));
+   await open('Fairmont.html#favorites=1');
+   await page.getByText('1 recipe',{exact:true}).waitFor();
+   assert.equal(await page.locator('.card h2').textContent(),'Cream Cheese Cookies');
+   await page.locator('.card').click();
+   assert.equal(await page.locator('#favorite').getAttribute('aria-pressed'),'true');
+   await page.locator('#favorite').click();
+   await page.getByText('Removed from Favorites.').waitFor();
+   await page.locator('.back').click();
+   await page.getByText('0 recipes',{exact:true}).waitFor();
+  }
   assert.deepEqual(errors,[]);console.log('Catalog passed, '+count+' source links checked.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

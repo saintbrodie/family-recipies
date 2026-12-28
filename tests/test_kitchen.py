@@ -53,6 +53,16 @@ class KitchenTest(unittest.TestCase):
         if not Path('data/production/recipe-groups.json').is_file():
             return
         full=compile_book(include_production=True)
+        by_id={recipe['id']:recipe for recipe in full['recipes']}
+        cookies=by_id['cream-cheese-cookies']
+        self.assertEqual([(row['quantity'],row['unit'],row['item']) for row in cookies['ingredients']],
+                         [('1','','small package cream cheese'),('¼','lb','butter'),('1','cup','flour')])
+        self.assertEqual([r['segments'] for r in cookies['ingredients']],
+                         [['0440-02'],['0440-03'],['0440-03']])
+        wheat=by_id['wheat-bread-half-recipe']
+        self.assertIn('incomplete',wheat['notes'])
+        self.assertIn(('¾','cup'),[(r['quantity'],r['unit']) for r in wheat['ingredients']])
+        self.assertIn('cinnamon',[r['item'] for r in by_id['blackberry-cake']['ingredients']])
         self.assertGreaterEqual(len(full['recipes']),190)
         self.assertFalse(any(r['id'].startswith('img-') for r in full['recipes']))
         self.assertGreaterEqual(len(full.get('aliases',{})),170)

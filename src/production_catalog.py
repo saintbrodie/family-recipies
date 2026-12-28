@@ -1,6 +1,7 @@
 """Build provisional cooking drafts from production transcriptions and explicit source groups."""
 import re, unicodedata
 from collections import Counter
+from pathlib import Path
 from references import read, latest, review_ids, ids, clean_text
 
 def slugify(title):
@@ -11,15 +12,18 @@ def slugify(title):
         slug = slug[:64].rsplit('-', 1)[0] or slug[:64]
     return slug or 'recipe'
 
-NUMBER = r'(?:\d+\s+)?\d+/\d+|(?:\d+\s+)?[¼½¾⅛⅜⅝⅞⅓⅔]|\d+(?:\.\d+)?'
+NUMBER = r'(?:\d+\s+)?\d+/\d+|(?:\d+\s*)?[¼½¾⅛⅜⅝⅞⅓⅔]|\d+(?:\.\d+)?'
 AMOUNT = re.compile(rf'^({NUMBER}(?:\s*(?:to|[–-])\s*(?:{NUMBER}))?)\s*(.*)',re.I)
-UNIT = re.compile(r'^(cups?|c\.|tables\s+spoon|tablespoons?|tablesp\.?|tables\.?|tbsps?\.?|tbls?\.?|T\b\.?|teaspoons?|teasps?\.?|teasy\.?|tsps?\.?|teas\.?|ounces?|oz\.?|pounds?|lbs?\.?|quarts?|qts?\.?|pints?|pts?\.?|cans?|packages?|pkgs?\.?|sticks?|cloves?|boxes?|bags?)\s*',re.I)
+UNIT = re.compile(r'^(?:#|(?:cups?|c|tables\s+spoon|tablespoons?|tablesp|tables|tbsps?|tblep|tbls?|T|'
+                  r'teaspoons?|teasps?|tesps?|teasy|tsps?|teas|ounces?|oz|pounds?|lbs?|quarts?|qts?|'
+                  r'pints?|pts?|cans?|packages?|pkgs?|sticks?|cloves?|boxes?|bags?)(?![\w])\.?)\s*',re.I)
 VERB = re.compile(r'^\s*(?:\(?\d+[.)]\s*)?(?:preheat|heat\s+(?:the\s+)?(?:oven|together|vinegar|water|oil|milk|butter|sugar|over|until|&)|mix\b|add\b|stir\b|beat\b|bake\b|roll\b|put\b|melt\b|combine\b|grease\b|generously\s+grease\b|blend\b|sift\b|cook\b|cream\s+(?:together|the|butter|margarine|oleo|cheese|sugar|shortening)|place\b|pour\b|bring\b|drain\b|dissolve\b|fold\b|sprinkle\b|chill\b|cut\b|refrigerate\b|boil\b|serve\b|on package\b|let\b|cover\b|peel\b|over med(?:ium)? heat|make a (?:batter|paste)\b|preheated oven|remove\b|spread\b|continue\s+baking\b|empty\b|press\b|tamp\b|saut[eé]\b|whip\b|brown\b|spoon\b|cool\b|drop\b|work\s+all\b|in\s+(?:a\s+)?(?:large|medium|small)\s+(?:bowl|saucepan|skillet|pan|pot)\b|herb\s+bag\s*:)',re.I)
 SECTION = re.compile(r'^(graham cracker crust|filling|topping|dough|icing|sauce|crust|frosting|glaze|ingredients)\s*[:.]*$',re.I)
 INLINE_SECTION = re.compile(r'^(graham cracker crust|filling|topping|dough|icing|sauce|crust|frosting|glaze|ingredients)\s*:\s*(.+)$',re.I)
-INLINE_METHOD = re.compile(r'^(.+?[.!?])\s+((?:cut|put|press|cream|saut[eé]|whip|brown|bake|mix|add|stir|beat|combine|cook|heat|place|pour|fold|chill|refrigerate|cool|drop|in\s+(?:a\s+)?(?:large|medium|small)\s+(?:bowl|saucepan|skillet|pan|pot))\b.+)$',re.I)
-UNITS = {'c':'cup','cup':'cup','cups':'cups','tbl':'tbsp','tbls':'tbsp','tables':'tbsp','tables spoon':'tbsp','tablesp':'tbsp','tbs':'tbsp','tbsp':'tbsp','tbsps':'tbsp','tablespoon':'tbsp','tablespoons':'tbsp','tsp':'tsp','tsps':'tsp','teaspoon':'tsp','teaspoons':'tsp','teas':'tsp','teasp':'tsp','teasps':'tsp','teasy':'tsp','ounce':'oz','ounces':'oz','pound':'lb','pounds':'lb','lbs':'lb','pkg':'package','pkgs':'packages'}
+INLINE_METHOD = re.compile(r'[.!?]\s+(?=(?:cut|put|press|cream|saut[eé]|whip|brown|bake|mix|add|stir|beat|combine|cook|heat|place|pour|fold|chill|refrigerate|cool|drop|in\s+(?:a\s+)?(?:large|medium|small)\s+(?:bowl|saucepan|skillet|pan|pot))\b)',re.I)
+UNITS = {'c':'cup','#':'lb','tbl':'tbsp','tbls':'tbsp','tblep':'tbsp','tables':'tbsp','tables spoon':'tbsp','tablesp':'tbsp','tbs':'tbsp','tbsps':'tbsp','tablespoon':'tbsp','tablespoons':'tbsp','tsps':'tsp','teaspoon':'tsp','teaspoons':'tsp','teas':'tsp','teasp':'tsp','teasps':'tsp','tesp':'tsp','tesps':'tsp','teasy':'tsp','ounce':'oz','ounces':'oz','pound':'lb','pounds':'lb','lbs':'lb','pkg':'package','pkgs':'packages'}
 FRACTIONS = {'1/2':'½','1/3':'⅓','2/3':'⅔','1/4':'¼','3/4':'¾','1/8':'⅛','3/8':'⅜','5/8':'⅝','7/8':'⅞'}
+YIELD_LINE = re.compile(rf'^(?:{NUMBER})(?:\s*(?:to|[–-])\s*(?:{NUMBER}))?\s+servings?\.?$',re.I)
 
 def cooking_text(text):
     text = clean_text(text)
@@ -70,6 +74,13 @@ ACTION = (
 SENTENCE_BREAK = re.compile(r'[.!?](?:["”)]*)\s+(?=[A-Z])')
 CLAUSE_BREAK = re.compile(rf";\s+(?=(?:{ACTION})\b)|\s+(?=then\s+(?:{ACTION})\b)",re.I)
 
+def inline_method(text):
+    for match in INLINE_METHOD.finditer(text):
+        prefix=text[:match.start()+1]
+        if not ABBREVIATION.search(prefix):
+            return prefix,text[match.end():]
+    return None
+
 def split_directions(step):
     text = step['text']
     starts=[0]
@@ -93,11 +104,18 @@ def split_directions(step):
         output.append(dict(text=excerpt,segments=list(dict.fromkeys(refs)),section=step['section']))
     return output
 
-def cooking_rows(lines,title,photo):
+def cooking_rows(lines,title,photo,card_edits):
     ingredients,steps=rows_for(lines,title)
     file='data/production/direction-edits.json'
     if (edits:=read(file).get(photo)):
         steps=[dict(text=text,segments=refs.split()) for refs,text in edits]
+    card=card_edits.get(photo,{})
+    if 'ingredients' in card:
+        ingredients=[ingredient(text,refs.split(),section[0] if section else '')
+                     for refs,text,*section in card['ingredients']]
+    if 'steps' in card:
+        steps=[dict(text=text,segments=refs.split(),section=section[0] if section else '')
+               for refs,text,*section in card['steps']]
     return ingredients,steps
 
 def rows_for(lines,title):
@@ -106,10 +124,12 @@ def rows_for(lines,title):
     method = False
     blocked = False
     normalized=[cooking_text(s['text']) for s in lines]
+    title_stem=re.sub(r'\s*\(half recipe\)$','',title,flags=re.I).casefold()
     for n,s in enumerate(lines):
         text = normalized[n]
         if not text:continue
-        if n==0 and (s['kind']=='title' or bool(re.search(r'^from the kitchen|^my favorite recipe|^untitled',text,re.I)) or title.casefold()==text.casefold() or
+        if n==0 and (s['kind']=='title' or bool(re.search(r'^from the kitchen|^my favorite recipe|^untitled',text,re.I)) or
+                     title_stem==re.sub(r'^½\s+recipe\s+','',text,flags=re.I).casefold() or
                      not AMOUNT.match(text) and not VERB.match(text)):
             continue
         if SECTION.fullmatch(text):
@@ -122,7 +142,7 @@ def rows_for(lines,title):
             text=sec[2].strip()
             method=False
             blocked=False
-        if re.search(r'\b(?:serves|makes|yield)\b',text,re.I) and not method and not steps:
+        if not method and not steps and (YIELD_LINE.fullmatch(text) or re.search(r'\b(?:serves|makes|yield)\b',text,re.I)):
             continue
         if text.lower() in ('over','(over)','page 1','topping over') or text in ('→','2','(2)'):
             continue
@@ -144,11 +164,11 @@ def rows_for(lines,title):
                                     re.match(r'^(?:\d+\s+(?:eggs?|sticks?)|\d+\s*#)',next_line,re.I)):
             method=False
         if not method and (quantity_line or re.match(r'^(?:dash|pinch|salt|pepper|flour|butter|milk|water|oil|chopped|seasoned|vegetable cooking)\b',text,re.I)):
-            if (split:=INLINE_METHOD.match(text)):
-                ingredients.append(ingredient(split[1],[s['id']],section,finalize=False))
+            if (split:=inline_method(text)):
+                ingredients.append(ingredient(split[0],[s['id']],section,finalize=False))
                 method=True
                 blocked=False
-                steps.append(dict(text=split[2],segments=[s['id']],section=section,_spans=[(0,len(split[2]),s['id'])]))
+                steps.append(dict(text=split[1],segments=[s['id']],section=section,_spans=[(0,len(split[1]),s['id'])]))
             else:
                 ingredients.append(ingredient(text,[s['id']],section,finalize=False))
                 blocked=False
@@ -166,13 +186,13 @@ def rows_for(lines,title):
             else:
                 steps.append(dict(text=text,segments=[s['id']],section=section,_spans=[(0,len(text),s['id'])]))
         elif ingredients and not blocked and not re.search(r'\b(?:from the kitchen|serves|yield)\b',text,re.I):
-            if (split:=INLINE_METHOD.match(text)):
+            if (split:=inline_method(text)):
                 item=ingredients[-1]
-                item['item']=(item['item']+' '+split[1]).strip()
+                item['item']=(item['item']+' '+split[0]).strip()
                 item['segments'].append(s['id'])
                 method=True
                 blocked=False
-                steps.append(dict(text=split[2],segments=[s['id']],section=section,_spans=[(0,len(split[2]),s['id'])]))
+                steps.append(dict(text=split[1],segments=[s['id']],section=section,_spans=[(0,len(split[1]),s['id'])]))
             else:
                 item=ingredients[-1]
                 item['item']=(item['item']+' '+text).strip()
@@ -197,6 +217,8 @@ def category(title):
 
 def collect(book,pages,companions):
     config=read('data/production/recipe-groups.json')
+    edits_file=Path('config/production-card-edits.json')
+    card_edits=read(edits_file) if edits_file.is_file() else {}
     production={i:latest(i) for i in review_ids() if i not in ids and i not in pages}
     if not production:return
     printed={'0386','0387','0388','0389','0390','0391','0392','0393','0394','0420','0433','0486','0488',
@@ -258,7 +280,7 @@ def collect(book,pages,companions):
 
     def version(doc,keys,title):
         lines=[s for key in keys for s in source_line(key)]
-        ingredients,steps=cooking_rows(lines,title,keys[0])
+        ingredients,steps=cooking_rows(lines,title,keys[0],card_edits)
         doc.setdefault('versions',[]).append(dict(title=title,photo_ids=keys,ingredients=ingredients,steps=steps))
 
     for slug, roots in config['pilot_copies'].items():
@@ -293,12 +315,12 @@ def collect(book,pages,companions):
             for start,end,label in config['splits'][primary]:
                 selected=[s for s in lines if start<=int(s['id'].rsplit('-',1)[1])<=end]
                 count+=len(selected)
-                make(book,primary,label,selected,keys,notes_for,False,suffix=f'-{start}')
+                make(book,primary,label,selected,keys,notes_for,False,card_edits,suffix=f'-{start}')
             if count!=len(lines):raise ValueError('Split missed lines '+primary)
             coverage[primary]+=1
             continue
         archival=primary in config['source_only']
-        doc=make(book,primary,title,[s for i in keys for s in source_line(i)],keys,notes_for,archival)
+        doc=make(book,primary,title,[s for i in keys for s in source_line(i)],keys,notes_for,archival,card_edits)
         for i in keys:coverage[i]+=1
         if len(keys)>1:
             doc['pairing']='Grouped by photo sequence and matching text. The source views show the order used in this draft.'
@@ -347,7 +369,7 @@ def collect(book,pages,companions):
         for view in [doc,*doc.get('versions',[])]:
             for field in ('ingredients','steps','variations'):
                 for row in view.get(field,[]):
-                    if set(row['segments'])-known:
+                    if not row['segments'] or set(row['segments'])-known:
                         raise ValueError('Trace without a source in '+doc['id'])
     if set(completion)-applied:
         raise ValueError('Unmatched completion edits: '+str(set(completion)-applied))
@@ -372,12 +394,12 @@ def collect(book,pages,companions):
     book['batches']['production-drafts']=len(production)
     pages.update(production)
 
-def make(book,i,title,lines,keys,notes_for,archival,suffix=''):
+def make(book,i,title,lines,keys,notes_for,archival,card_edits,suffix=''):
     kind=category(title)
     status='archive record' if archival else 'production draft'
     historical=(kind=='Preserves' or bool(re.search(r'salt rising|salt risin\b|pepperoni and hot|peppers.*(?:weiners|wieners)|hot stuff peppers',title,re.I)))
     cooking_lines=[s for s in lines if '-v' in s['id']] if i=='0526' else lines
-    ing,steps=cooking_rows(cooking_lines,'ZUCCHINI BARS' if i=='0526' else title,i) if not archival else ([],[])
+    ing,steps=cooking_rows(cooking_lines,'ZUCCHINI BARS' if i=='0526' else title,i,card_edits) if not archival else ([],[])
     if historical:
         steps=[]
         status='historical'
@@ -387,7 +409,8 @@ def make(book,i,title,lines,keys,notes_for,archival,suffix=''):
     if i=='0704':
         doc['credit']='P. A. Preston · named on the card'
     notes_for(doc,keys)
-    if not archival and not historical and (not ing or not steps):
-        doc['notes']['incomplete']=dict(kind='Incomplete source',text='Some ingredients or directions are missing from the available transcription. Read the original cards before cooking.',sources=[])
+    incomplete=card_edits.get(i,{}).get('incomplete')
+    if not archival and not historical and (incomplete or not ing or not steps):
+        doc['notes']['incomplete']=dict(kind='Incomplete source',text=incomplete or 'Some ingredients or directions are missing from the available transcription. Read the original cards before cooking.',sources=[])
     book['ephemera' if archival else 'recipes'].append(doc)
     return doc

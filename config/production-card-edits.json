@@ -1,0 +1,277 @@
+{
+  "0386": {
+    "ingredients": [
+      ["0386-03", "1 (3 oz) package lemon gelatin", "Lemon gelatin mixture"],
+      ["0386-04", "1¾ cups hot water", "Lemon gelatin mixture"],
+      ["0386-05", "½ cup granulated sugar", "Lemon gelatin mixture"],
+      ["0386-06", "¼ cup lemon juice", "Lemon gelatin mixture"],
+      ["0386-07", "1 tbsp plain gelatin, dissolved in ½ cup cold water", "Lemon gelatin mixture"],
+      ["0386-08 0386-09", "2 cups crushed graham cracker crumbs (about 12 double crackers)", "Crust"],
+      ["0386-10", "½ cup powdered sugar", "Crust"],
+      ["0386-11", "½ cup melted butter", "Crust"],
+      ["0386-13", "2 cups whipping cream", "Filling"],
+      ["0386-14", "1 (15 oz) container part-skim ricotta, whipped", "Filling"],
+      ["0386-19", "Strawberries for garnish"]
+    ],
+    "steps": [
+      ["0386-02 0386-03 0386-04 0386-05 0386-06 0386-07", "Combine the lemon gelatin mixture ingredients and chill until syrupy."],
+      ["0386-08 0386-09 0386-10 0386-11 0386-12", "Mix the crust ingredients. Reserve ½ cup of the crumbs and press the rest into a 9 × 13-inch pan."],
+      ["0386-15 0386-16 0386-17", "Beat the gelatin mixture and let it stand while whipping the cream. Fold the cream into the gelatin, then add the whipped ricotta."],
+      ["0386-17 0386-18 0386-19", "Pour into the crust, sprinkle with the reserved crumbs, and refrigerate several hours until firm. Garnish with strawberries."]
+    ]
+  },
+  "0409": {
+    "ingredients": [
+      ["0409-03", "2 eggs"],
+      ["0409-04", "1½ cups milk"],
+      ["0409-05", "1 cup dry bread crumbs"],
+      ["0409-07", "1½ lb lean ground cured ham"],
+      ["0409-08", "1 lb lean ground fresh pork"],
+      ["0410-02", "1 cup brown sugar", "Glaze"],
+      ["0410-03", "¼ cup vinegar", "Glaze"],
+      ["0410-04", "¼ cup water", "Glaze"],
+      ["0410-05", "1 tsp dry mustard", "Glaze"]
+    ],
+    "steps": [
+      ["0409-02 0409-03 0409-04 0409-05 0409-06 0409-07 0409-08", "Blend the eggs, milk, and bread crumbs. Mix in the ground ham and pork."],
+      ["0409-09 0409-10 0409-11", "Brown the loaf under the broiler, then bake at 350°F for 30 minutes."],
+      ["0410-01 0410-02 0410-03 0410-04 0410-05 0410-06 0410-07", "Cover with the glaze and continue baking for 1 hour, basting every 15 minutes."],
+      ["0410-07 0410-08 0410-09", "For a crustier loaf, the card suggests increasing the heat and baking 15 minutes longer."]
+    ]
+  },
+  "0413": {
+    "ingredients": [
+      ["0413-02 0413-03", "1 (1 lb) can shredded sauerkraut"],
+      ["0413-04", "1 cup thinly sliced onions"],
+      ["0413-05", "1 cup sliced green pepper"],
+      ["0413-06", "2 tbsp chopped pimento"],
+      ["0413-07", "½ cup sugar"],
+      ["0413-07", "½ cup vinegar"],
+      ["0413-08", "½ cup salad oil"]
+    ]
+  },
+  "0427": {
+    "ingredients": [
+      ["0427-03", "1 cup milk"],
+      ["0427-04", "2 tbsp flour"],
+      ["0427-06", "½ cup margarine"],
+      ["0427-06", "½ shortening (unit unspecified on card)"],
+      ["0427-07", "1 cup sugar"],
+      ["0427-07", "1 tsp vanilla"]
+    ],
+    "steps": [
+      ["0427-02 0427-03 0427-04 0427-05", "Cook the milk and flour until thick. Set aside to cool."],
+      ["0427-06 0427-07 0427-08 0427-09", "Beat the margarine, shortening, sugar, and vanilla until the mixture looks like whipped cream."],
+      ["0427-09 0427-10", "Add the cooled flour mixture and beat."]
+    ],
+    "incomplete": "The card gives ½ for the shortening and leaves its unit unspecified."
+  },
+  "0440": {
+    "ingredients": [
+      ["0440-02", "1 small package cream cheese"],
+      ["0440-03", "¼ lb butter"],
+      ["0440-03", "1 cup flour"]
+    ]
+  },
+  "0470": {
+    "ingredients": [
+      ["0470-02", "1½ cups blackberries"],
+      ["0470-03", "½ cup butter"],
+      ["0470-04", "1 cup sour milk"],
+      ["0470-05", "2 cups sugar"],
+      ["0470-06", "2 tsp baking soda"],
+      ["0470-02", "3 cups flour"],
+      ["0470-03", "1 tsp cinnamon"],
+      ["0470-04", "1 tsp cloves"],
+      ["0470-05", "1 tsp nutmeg"],
+      ["0470-06", "4 eggs"]
+    ],
+    "steps": [
+      ["0470-07 0470-08", "Beat together the butter, eggs, and sugar. Add the sour milk and stir well."],
+      ["0470-09 0470-10 0471-01", "Sift the dry ingredients together, add them to the creamed mixture, and beat well."],
+      ["0471-02 0471-03", "Fold in the berries and bake at 350°F for about 1 hour."]
+    ]
+  },
+  "0481": {
+    "ingredients": [
+      ["0481-02", "7½ cups white flour"],
+      ["0481-03", "1½ cups whole wheat flour"],
+      ["0481-04", "½ cup rolled oats"],
+      ["0481-07", "¾ cup water (½ cup plus ¼ cup on the card)", "Liquid mixture"],
+      ["0481-08", "¼ cup sugar", "Liquid mixture"],
+      ["0481-09", "¼ cup shortening", "Liquid mixture"],
+      ["0481-10", "2 tbsp salt", "Liquid mixture"],
+      ["0481-11", "2 cups cold water", "Liquid mixture"],
+      ["0481-12", "2 dry yeast (unit unspecified on card)", "Yeast"],
+      ["0481-13", "¼ cup lukewarm water", "Yeast"]
+    ],
+    "steps": [
+      ["0481-02 0481-03 0481-04 0481-05", "Stir together the flours and rolled oats."],
+      ["0481-07 0481-08 0481-09 0481-10", "Heat the ¾ cup water with the sugar, shortening, and salt to a boil, until the sugar dissolves."],
+      ["0481-11 0481-12 0481-13 0481-14", "Add the cold water to the liquid mixture. Dissolve the dry yeast in the lukewarm water, add it to the liquid, and stir."]
+    ],
+    "incomplete": "The card leaves the dry yeast unit unspecified and ends after the liquid mixture is stirred."
+  },
+  "0486": {
+    "ingredients": [
+      ["0486-18 0486-19", "2 tbsp unsalted butter (¼ stick)"],
+      ["0486-20", "3 tbsp olive oil"],
+      ["0486-21", "1½ carrots, peeled and finely chopped"],
+      ["0486-22", "1½ celery stalks, finely chopped"],
+      ["0486-23", "1 medium onion, finely chopped"],
+      ["0486-24 0486-25", "2 fresh parsley sprigs, finely chopped"],
+      ["0486-26 0486-27 0486-28", "1½ lb boneless chicken breasts, skinned and cut into bite-size pieces"],
+      ["0486-29 0486-30", "1 large green bell pepper, cut into 1-inch squares"],
+      ["0486-31 0486-32", "1 large red bell pepper, cut into 1-inch squares"],
+      ["0486-33", "½ tsp ground sage"],
+      ["0486-34 0486-35", "½ tsp dried oregano, crumbled"],
+      ["0486-36", "½ tsp dried basil, crumbled"],
+      ["0486-37", "½ tsp cayenne pepper"],
+      ["0486-38", "Salt and freshly ground pepper"],
+      ["0486-39", "½ cup dry white wine"],
+      ["0486-40", "1 (8 oz) can tomato sauce"],
+      ["0486-41", "2 tbsp tomato paste"],
+      ["0486-42", "2 cups canned chicken broth"],
+      ["0486-43", "½ cup whipping cream"],
+      ["0486-44 0486-45", "1 lb linguine or other pasta, freshly cooked"]
+    ]
+  },
+  "0510": {
+    "ingredients": [
+      ["0510-03", "1 can sweetened condensed milk (Eagle Brand on card)", "Filling"],
+      ["0510-04", "1 (8 oz) package cream cheese", "Filling"],
+      ["0510-05", "½ cup lemon juice", "Filling"],
+      ["0510-06", "1 tsp vanilla", "Filling"],
+      ["0510-12", "2 cups graham cracker crumbs", "Crust"],
+      ["0510-13", "¼ cup sugar", "Crust"],
+      ["0510-14", "¼ cup melted butter", "Crust"],
+      ["0511-01", "1 (3 oz) package strawberry gelatin", "Topping"],
+      ["0511-02", "1 cup boiling water", "Topping"],
+      ["0511-04", "Sliced strawberries", "Topping"],
+      ["0511-06 0511-07 0511-08", "Cherry, blueberry, or another pie filling (alternative topping)", "Topping"]
+    ],
+    "steps": [
+      ["0510-12 0510-13 0510-14 0510-15 0510-16 0510-17 0510-18", "Mix the crust ingredients, press into a pie pan with a fork, and refrigerate while mixing the filling."],
+      ["0510-03 0510-04 0510-05 0510-06 0510-07 0510-08 0510-09 0510-10", "Soften the cream cheese. Mix the filling ingredients until smooth, about 5 minutes. Pour into the crust and chill."],
+      ["0511-01 0511-02 0511-03 0511-04 0511-05 0511-09 0511-10 0511-11", "Mix the strawberry gelatin and boiling water. Chill until almost firm, stir in the sliced strawberries, and pour over the filling once the filling has set enough to hold the topping, about 30 minutes."],
+      ["0511-06 0511-07 0511-08 0511-12", "For an alternate topping, use pie filling. A double batch fills a 9 × 12-inch pan."]
+    ]
+  },
+  "0538": {
+    "ingredients": [
+      ["0538-02 0538-03", "1 package frozen puff pastry (2 sheets)"],
+      ["0538-04", "2 tbsp finely chopped onion"],
+      ["0538-05", "1 tbsp margarine or butter"],
+      ["0538-06", "1 beaten egg"],
+      ["0538-07", "1 cup shredded Swiss cheese"],
+      ["0538-08", "⅔ cup finely chopped cooked ham (3 oz)"],
+      ["0538-09", "1 tbsp snipped parsley"],
+      ["0538-10", "1 tsp dried dillweed"],
+      ["0539-01", "Dash of garlic powder"],
+      ["0539-02", "Dash of pepper"]
+    ]
+  },
+  "0555": {
+    "ingredients": [
+      ["0555-02", "2 medium onions, chopped"],
+      ["0555-02 0555-03", "6 medium potatoes"],
+      ["0555-03", "6 medium carrots"],
+      ["0555-03 0555-04", "6 tbsp shortening"],
+      ["0555-04", "3 lb beef"],
+      ["0555-04 0555-05", "1 cup red wine"],
+      ["0555-05", "2 bouillon cubes"],
+      ["0555-06", "1 clove garlic"],
+      ["0555-06", "2 tbsp parsley"],
+      ["0555-07", "⅛ tsp thyme"],
+      ["0555-07", "1 tbsp salt"],
+      ["0555-08", "¼ tsp pepper"],
+      ["0555-08", "10 small onions"],
+      ["0555-09", "3 stalks celery"],
+      ["0555-09", "2 medium green peppers"],
+      ["0555-10", "2 medium tomatoes or 1 (8 oz) can of tomatoes"],
+      ["0556-03", "4 cups water"]
+    ]
+  },
+  "0559": {
+    "ingredients": [
+      ["0559-02", "2 medium onions, chopped"],
+      ["0559-02 0559-03", "6 medium potatoes"],
+      ["0559-03", "6 medium carrots"],
+      ["0559-03 0559-04", "6 tbsp shortening"],
+      ["0559-04", "3 lb beef"],
+      ["0559-04 0559-05", "1 cup red wine"],
+      ["0559-05", "2 beef bouillon cubes"],
+      ["0559-06", "1 clove garlic"],
+      ["0559-06 0559-07", "2 tbsp parsley"],
+      ["0559-07", "⅛ tsp thyme"],
+      ["0559-08", "¼ tsp pepper"],
+      ["0559-08", "10 small onions"],
+      ["0559-08 0559-09", "3 stalks celery"],
+      ["0559-09", "2 medium green peppers"],
+      ["0559-10", "2 medium tomatoes or 1 (8 oz) can of tomatoes"],
+      ["0560-03", "4 cups water"],
+      ["0560-05", "Salt (amount unspecified in this version)"]
+    ]
+  },
+  "0610": {
+    "ingredients": [
+      ["0610-02", "1½ cups sugar", "Cake"],
+      ["0610-03", "1 cup salad oil", "Cake"],
+      ["0610-04", "3 egg yolks", "Cake"],
+      ["0610-05", "2½ tbsp hot water", "Cake"],
+      ["0610-06", "1 cup grated carrots", "Cake"],
+      ["0610-07 0610-08", "1½ cups flour", "Cake"],
+      ["0610-09", "1½ tsp ground cinnamon", "Cake"],
+      ["0610-10", "1 tsp nutmeg", "Cake"],
+      ["0610-11", "1 tsp allspice", "Cake"],
+      ["0611-01", "½ tsp baking soda", "Cake"],
+      ["0611-02", "½ tsp salt", "Cake"],
+      ["0611-03", "1 cup nuts", "Cake"],
+      ["0611-03 0611-04", "3 egg whites, stiffly beaten", "Cake"],
+      ["0611-07", "¾ stick margarine, melted", "Creamy frosting"],
+      ["0611-07", "1¾ tbsp flour", "Creamy frosting"],
+      ["0611-08", "Pinch of salt", "Creamy frosting"],
+      ["0611-08 0611-09", "⅓ cup milk", "Creamy frosting"],
+      ["0611-10", "2 cups powdered sugar", "Creamy frosting"],
+      ["0611-11", "½ cup nuts", "Creamy frosting"],
+      ["0611-11", "1 tsp vanilla", "Creamy frosting"]
+    ]
+  },
+  "0620": {
+    "ingredients": [
+      ["0620-02", "Flour (card says to use a medium bowl)"],
+      ["0620-04", "4 tbsp vegetable shortening or oil"],
+      ["0620-05", "2 eggs"],
+      ["0620-06", "Salt to taste"],
+      ["0620-07", "1 tsp baking powder"],
+      ["0620-08", "A little water to mix"]
+    ],
+    "steps": [
+      ["0620-02 0620-03", "Put the flour in a medium bowl and make a well in the center."],
+      ["0620-04 0620-05 0620-06 0620-07 0620-08", "Add the remaining ingredients and use a little water to bring the dough together."],
+      ["0620-09", "Roll out the dough and cut it into strips."]
+    ],
+    "incomplete": "The card gives no measured amount for the flour and ends after the dough is cut into strips."
+  },
+  "0627": {
+    "ingredients": [
+      ["0627-10", "1 cup water"],
+      ["0627-11", "1 cup vinegar"],
+      ["0627-12", "½ cup sugar"],
+      ["0627-13", "½ tsp salt"]
+    ]
+  },
+  "0669": {
+    "ingredients": [
+      ["0669-03", "1 small head of cabbage"],
+      ["0669-04", "1 lb ground beef"],
+      ["0669-05", "¾ cup rice"],
+      ["0669-06", "½ cup onion"],
+      ["0669-07", "1 can tomato soup"],
+      ["0669-08", "1½ cups water"],
+      ["0669-09", "½ tsp salt"],
+      ["0669-09", "¼ tsp pepper"],
+      ["0669-10", "¼ cup Parmesan cheese"]
+    ]
+  }
+}

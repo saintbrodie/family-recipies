@@ -38,7 +38,8 @@ class Review(BaseHTTPRequestHandler):
         return self.headers.get('Host') in [f'{h}:{self.server.server_port}' for h in ('localhost','127.0.0.1')]
     def do_GET(self):
         if not self.allowed():return self.send_error(403)
-        path=urlsplit(self.path).path
+        url=urlsplit(self.path)
+        path=url.path
         if path=='/api/pages':
             return self.reply(dict(pages=[latest(i) for i in review_ids()],token=token,triage=load_triage()))
         if path=='/family/api/feedback':
@@ -50,8 +51,19 @@ class Review(BaseHTTPRequestHandler):
             self.send_header('Location','/family/Fairmont.html')
             self.end_headers()
             return
-        elif re.fullmatch(r'/family/(?:(?:Fairmont|Authors|Story)\.html|recipes/[a-z0-9-]+\.html|assets/(?:[a-z0-9-]+\.jpg|kitchen\.css|(?:catalog|recipe|feedback)\.js))',path):
+        elif re.fullmatch(r'/family/(?:(?:Fairmont|Authors|Story)\.html|recipes/[a-z0-9-]+(?:\.html)?|assets/(?:[a-z0-9-]+\.jpg|kitchen\.css|(?:catalog|recipe|feedback)\.js))',path):
             root=Path('exports/private').resolve()
+            if path.startswith('/family/recipes/'):
+                slug=path.rsplit('/',1)[1].removesuffix('.html')
+                alias=feedback.recipe_aliases().get(slug)
+                if alias:
+                    target=f'/family/recipes/{alias}.html'
+                    self.send_response(302)
+                    self.send_header('Location',target+('?' + url.query if url.query else ''))
+                    self.end_headers()
+                    return
+                if not path.endswith('.html'):
+                    path+='.html'
             p=(root/path.removeprefix('/family/')).resolve()
             if not p.is_relative_to(root):return self.send_error(404)
         elif re.fullmatch(r'/photos/IMG_\d{4}\.JPG',path):

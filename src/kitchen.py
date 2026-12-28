@@ -122,6 +122,7 @@ def preview(key,book,companion=False):
 
 def recipe_html(book,doc,edges):
     slug=doc['id']
+    legacy_id=f' data-legacy-id="{h(doc["legacy_id"])}"' if doc.get('legacy_id') else ''
     trace_svg='<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg>'
     def row(r,tag='ul'):
         body=' '.join(h(r[k]) for k in ('quantity','unit','item','text') if r.get(k))
@@ -159,7 +160,7 @@ def recipe_html(book,doc,edges):
             return text
         return ''.join(f'<p id="line-{r["id"]}" data-box="{",".join(map(str,r["box"]))}"><small>{r["id"]}</small> {h(clean_html_ctrl(r["text"]))}</p>' for r in lines)
     parts=[f'<div class="crumb" id="top"><a class="back" href="../Fairmont.html">← All recipes</a><a href="../Fairmont.html#category={quote_plus(doc["category"])}">{h(doc["category"])}</a></div>' if doc["status"]!="cover" else '<div class="crumb" id="top"><a href="../Fairmont.html">← All recipes</a></div>',
-           f'<article id="{slug}"><h1>{h(doc["title"])}</h1>']
+           f'<article id="{slug}"{legacy_id}><h1>{h(doc["title"])}</h1>']
     meta_bits=[h(doc['format'])]
     for link in doc['people']:
         key=link['person']

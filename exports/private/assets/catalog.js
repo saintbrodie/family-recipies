@@ -1,6 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const {rows,other,aliases={}}=JSON.parse($('data').textContent);
+feedback.setAliases(aliases);
 const fields=['q','person','category','format','sort'];
 const size=12;
 const norm=text=>text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -40,7 +41,7 @@ function readFilters(){
 }
 function show(){
  const hash=location.hash.slice(1);
- if(aliases[hash]){
+ if(Object.hasOwn(aliases,hash)){
   location.replace('recipes/'+aliases[hash]+'.html');
   return;
  }

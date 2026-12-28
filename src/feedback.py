@@ -6,13 +6,40 @@ from common import read, save
 
 FILE = Path('data/family-feedback.json')
 RECIPES = Path('exports/private/recipes')
+REDIRECTS = RECIPES.parent / '_redirects'
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 UUID = re.compile(r'[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}')
 FIELDS = {'contributor': 120, 'writer': 120, 'credit': 120, 'context': 4000}
 
 
-def load():
-    return read(FILE) if FILE.is_file() else {'favorites': [], 'notes': {}, 'received': []}
+def recipe_aliases():
+    if not REDIRECTS.is_file():
+        return {}
+    aliases = {}
+    for line in REDIRECTS.read_text().splitlines():
+        match = re.fullmatch(r'/recipes/([a-z0-9-]+) /recipes/([a-z0-9-]+) 301', line)
+        if match:
+            aliases[match[1]] = match[2]
+    return aliases
+
+
+def load(aliases=None):
+    if aliases is None:
+        aliases = recipe_aliases()
+    state = read(FILE) if FILE.is_file() else {'favorites': [], 'notes': {}, 'received': []}
+    state['favorites'] = sorted({aliases.get(recipe, recipe) for recipe in state['favorites']})
+    received = [{**note, 'recipe': aliases.get(note['recipe'], note['recipe'])} for note in state['received']]
+    known = {note['id'] for note in received}
+    notes = {}
+    for recipe, note in sorted(state['notes'].items(), key=lambda entry: entry[0] in aliases):
+        target = aliases.get(recipe, recipe)
+        note = {**note, 'recipe': target}
+        if target not in notes:
+            notes[target] = note
+        elif note['id'] != notes[target]['id'] and note['id'] not in known:
+            received.append(note)
+            known.add(note['id'])
+    return dict(favorites=state['favorites'], notes=notes, received=received)
 
 
 def valid_recipe(recipe):
@@ -36,10 +63,14 @@ def clean_note(note):
 
 
 def update(change):
-    state = load()
+    aliases = recipe_aliases()
+    state = load(aliases)
     if change['type'] == 'favorite':
         recipe = change.get('recipe')
-        if not valid_recipe(recipe) or not (RECIPES / (recipe + '.html')).is_file():
+        if not valid_recipe(recipe):
+            raise ValueError('Unknown recipe.')
+        recipe = aliases.get(recipe, recipe)
+        if not (RECIPES / (recipe + '.html')).is_file():
             raise ValueError('Unknown recipe.')
         if not isinstance(change.get('selected'), bool):
             raise ValueError('Invalid favorite selection.')
@@ -51,6 +82,7 @@ def update(change):
         state['favorites'] = sorted(favorites)
     elif change['type'] == 'note':
         note = clean_note(change.get('note'))
+        note['recipe'] = aliases.get(note['recipe'], note['recipe'])
         if not (RECIPES / (note['recipe'] + '.html')).is_file():
             raise ValueError('Unknown recipe.')
         state['notes'][note['recipe']] = note
@@ -61,12 +93,14 @@ def update(change):
         for recipe in change['favorites']:
             if not valid_recipe(recipe):
                 raise ValueError('Invalid recipe in favorites.')
+            recipe = aliases.get(recipe, recipe)
             if (RECIPES / (recipe + '.html')).is_file():
                 favorites.add(recipe)
         state['favorites'] = sorted(favorites)
         known = {note['id'] for note in [*state['notes'].values(), *state['received']]}
         for item in change['notes']:
             note = clean_note(item)
+            note['recipe'] = aliases.get(note['recipe'], note['recipe'])
             if note['id'] not in known:
                 state['received'].append(note)
                 known.add(note['id'])

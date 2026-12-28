@@ -10,6 +10,28 @@ const feedback = (() => {
  const fields = {contributor: 120, writer: 120, credit: 120, context: 4000};
  const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
  const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
+ let aliases = {};
+ const setAliases = mapping => { aliases = mapping; };
+ const recipeId = id => Object.hasOwn(aliases, id) ? aliases[id] : id;
+ const canonicalNote = note => ({...note, recipe: recipeId(note.recipe)});
+
+ function canonicalState(state) {
+  const received = state.received.map(canonicalNote);
+  const known = new Set(received.map(note => note.id));
+  const notes = new Map();
+  const entries = Object.entries(state.notes).sort(([a], [b]) =>
+   Number(a !== recipeId(a)) - Number(b !== recipeId(b)));
+  for (const [id, saved] of entries) {
+   const recipe = recipeId(id);
+   const note = canonicalNote(saved);
+   if (!notes.has(recipe)) notes.set(recipe, note);
+   else if (notes.get(recipe).id !== note.id && !known.has(note.id)) {
+    received.push(note);
+    known.add(note.id);
+   }
+  }
+  return {favorites: [...new Set(state.favorites.map(recipeId))], notes: Object.fromEntries(notes), received};
+ }
 
  function validNote(note) {
   return note && typeof note.id === 'string' && uuid.test(note.id) &&
@@ -29,7 +51,7 @@ const feedback = (() => {
  }
 
  async function load() {
-  return local ? request() : JSON.parse(localStorage.getItem(key)) || empty();
+  return local ? request() : canonicalState(JSON.parse(localStorage.getItem(key)) || empty());
  }
 
  async function hostedNote(recipe, change) {
@@ -60,10 +82,10 @@ const feedback = (() => {
    const known = new Set([...Object.values(state.notes), ...state.received].map(n => n.id));
    for (const note of change.notes) {
     if (known.has(note.id)) continue;
-    state.received.push(note);
+    state.received.push(canonicalNote(note));
     known.add(note.id);
    }
-   state.favorites = [...new Set([...state.favorites, ...change.favorites])];
+   state.favorites = [...new Set([...state.favorites, ...change.favorites.map(recipeId)])];
   }
   localStorage.setItem(key, JSON.stringify(state));
   return state;
@@ -84,10 +106,10 @@ const feedback = (() => {
       (file.favorites !== undefined && (!Array.isArray(file.favorites) ||
        !file.favorites.every(id => typeof id === 'string' && id.length < 150 && slug.test(id)))))
    throw Error('Choose a revision note downloaded from the Fairmont Kitchen.');
-  return {notes: file.notes, favorites: file.favorites || []};
+  return {notes: file.notes.map(canonicalNote), favorites: (file.favorites || []).map(recipeId)};
  }
 
- return {load, update, local, hosted, hostedNote, download, readFile, empty};
+ return {load, update, local, hosted, hostedNote, download, readFile, empty, setAliases};
 })();
 
 (() => {
