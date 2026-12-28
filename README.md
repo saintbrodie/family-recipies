@@ -82,7 +82,9 @@ Cloudflare Pages builds `main` using [scripts/build-site.sh](scripts/build-site.
 
 Hosted feedback lives in Cloudflare D1, in `fairmont-family-feedback` under the `FAMILY_NOTES` binding. The archive keeper can read submissions in D1 Studio or export a private snapshot with Wrangler signed in.
 
-**Family Favorites** ranks recipes by anonymous votes from the hosted reader. Each browser can add or remove one vote per recipe. Personal favorites remain browser bookmarks. The shared list reads the `family_favorites` table, which the API creates on first use. The schema is also available in [the D1 migration](migrations/0003_family_favorites.sql).
+The hosted **Favorite** button saves a recipe for that browser and counts it once toward the archive keeper’s suggestions. Earlier saves and votes are still available under **Favorites**. The API stores shared counts in the [favorites table](migrations/0003_family_favorites.sql).
+
+To choose the homepage highlights, run [Manage Featured Recipes.command](Manage%20Featured%20Recipes.command) on the archive Mac. It opens the editor using the private key in `data/featured-editor.key`. After opening it once, use **Manage featured** from the hosted collection in the same browser. Favorites help order the suggestions. Only the saved selection appears in **Featured Recipes**. Back up the private editor key with the archive.
 
 ```sh
 sh scripts/export-d1-notes.sh

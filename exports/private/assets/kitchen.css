@@ -61,8 +61,6 @@ main:has(>.recipe-page),body:has(.recipe-page)>header{max-width:1400px;padding-i
 .card-preview:hover>span span{text-decoration:underline}
 .card-links{display:flex;flex-wrap:wrap;gap:0 .65rem}
 .card-links button{background:none;border:0;cursor:pointer}
-.family-favorite:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .65rem;margin-top:.7rem}
-.family-favorite .by{font-size:.82rem}
 .direction-version{margin-top:.45rem}
 .link-quiet{font:600 .9rem/1.3 system-ui,sans-serif;color:var(--rust);text-decoration:none;padding:.5rem .35rem;min-height:44px;display:inline-flex;align-items:center}
 .link-quiet:hover{text-decoration:underline}
@@ -117,7 +115,18 @@ select,button{cursor:pointer}
 .tool-buttons{gap:.5rem;flex-wrap:wrap}
 .tools select{margin-left:auto;min-height:2.4rem;background:transparent;border:0;padding:0 .25rem;font-size:.88rem}
 #clear{color:var(--rust);border:none;background:none;font-size:.85rem;text-decoration:underline;padding:0}
-#results,.profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+#results,.profiles,.featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.featured{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1rem 0 1.4rem;margin:0 0 1.4rem}
+.featured-heading,.featured-editor-head,.featured-editor-actions{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+#edit-featured[hidden]{display:none}
+.featured-heading h2,.featured-editor-head h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 .55rem}
+.featured-grid .copy h3{font:normal clamp(1.35rem,2.6vw,1.9rem)/1.12 Georgia,serif;letter-spacing:-.02em;text-transform:none;color:var(--ink);margin:.45rem 0}
+#featured-editor{width:min(94vw,42rem);max-height:90dvh;padding:clamp(1rem,4vw,1.8rem);overscroll-behavior:contain;color:var(--ink)}
+#featured-editor .search{margin:.65rem 0}
+#featured-options{overflow:auto;max-height:43dvh;margin:.5rem 0 .85rem;border-block:1px solid var(--line)}
+#featured-options label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.6rem;min-height:44px;padding:.45rem .5rem;cursor:pointer}
+#featured-options label+label{border-top:1px dotted var(--line)}
+#featured-options input{width:1.1rem;height:1.1rem;accent-color:var(--ink)}
 .card,.profile,.empty{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:9px;overflow:hidden}
 .card:hover,.profile:target{border-color:#a66a48;box-shadow:0 5px 15px #3929100c}
 .card img{display:block;width:100%;aspect-ratio:2.22;object-fit:cover;object-position:center top;border-bottom:1px solid var(--line);background:#e6ddc9}
@@ -170,7 +179,7 @@ select,button{cursor:pointer}
 .saved-star{margin-top:.35rem;color:var(--rust);font:600 .83rem/1.4 system-ui,sans-serif}
 @media(max-width:1000px){
 #filters{grid-template-columns:1fr}.filter-more{grid-template-columns:repeat(2,minmax(0,1fr))}
-#results,.profiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+#results,.profiles,.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:730px){
 .mast{padding:.75rem 0 .15rem;gap:.35rem .5rem}
@@ -194,14 +203,14 @@ select,.search{min-height:2.75rem;padding-inline:.65rem}
 select,input{font-size:.9rem}
 .pills{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.25rem;margin-top:.65rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .pills::-webkit-scrollbar{display:none}
-#results,.profiles{gap:1rem}
+#results,.profiles,.featured-grid{gap:1rem}
 .tools{gap:.5rem;flex-wrap:wrap;margin:.7rem 0 .75rem}
 article{padding:1.2rem}
 }
-@media(max-width:545px){#results,.profiles{grid-template-columns:1fr}.copy h2{font-size:1.65rem}}
+@media(max-width:545px){#results,.profiles,.featured-grid{grid-template-columns:1fr}.copy h2{font-size:1.65rem}}
 @media print{
 body,article{background:white;color:black;font-size:11pt}article{border:0;padding:0}
-.trace,.crumb,.mast nav,.tag,details,dialog,#filters,.tools,#pager,.recipe-actions,.family-favorite,.card-links,.card-strip,.pills,.back-top,.text-toggle{display:none}header,main{max-width:none;padding:0}
+.trace,.crumb,.mast nav,.tag,details,dialog,#filters,.tools,#pager,.recipe-actions,.card-links,.card-strip,.pills,.back-top,.text-toggle{display:none}header,main{max-width:none;padding:0}
 .recipe-page{padding:0}.recipe-page .recipe-header{margin:0;background:none}.recipe-page .recipe-heading{padding:0}
 main:has(>.recipe-page),body:has(.recipe-page)>header{max-width:none;padding:0}
 article .grid ul li{display:list-item}article .grid ul li::before{display:none}

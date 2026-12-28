@@ -47,7 +47,7 @@ async function voteFrom(request) {
 }
 
 export async function onRequest({request, env}) {
- if (!env.FAMILY_NOTES) return respond({error: 'Family favorites are unavailable.'}, 503);
+ if (!env.FAMILY_NOTES) return respond({error: 'Favorites are unavailable.'}, 503);
  if (request.method !== 'GET' && request.method !== 'PUT') return respond({}, 405, {Allow: 'GET, PUT'});
  const url = new URL(request.url);
  const prefix = cookieName + '=';
@@ -66,10 +66,10 @@ export async function onRequest({request, env}) {
   if (request.method === 'PUT') {
    if (request.headers.get('Origin') !== url.origin ||
        request.headers.get('Content-Type')?.split(';')[0] !== 'application/json')
-    return respond({error: 'Open the recipe to vote.'}, 403);
-   if (!token) return respond({error: 'Allow cookies to mark a family favorite.'}, 403);
+    return respond({error: 'Open the recipe to save a favorite.'}, 403);
+   if (!token) return respond({error: 'Allow cookies to save a favorite.'}, 403);
    const vote = await voteFrom(request);
-   if (!vote) return respond({error: 'Choose a recipe to vote for.'}, 400);
+   if (!vote) return respond({error: 'Choose a recipe to favorite.'}, 400);
    const page = await env.ASSETS.fetch(new URL('/recipes/' + vote.recipe, url));
    if (!page.ok || !(await page.text()).includes(`<article id="${vote.recipe}" class="recipe-page"`))
     return respond({error: 'Recipe not found.'}, 404);
@@ -84,6 +84,6 @@ export async function onRequest({request, env}) {
   return respond({counts: Object.fromEntries(results.map(row => [row.recipe, row.votes])),
    selected: results.filter(row => row.selected).map(row => row.recipe)}, 200, headers);
  } catch {
-  return respond({error: 'Family favorites are unavailable. Try again shortly.'}, 503);
+  return respond({error: 'Favorites are unavailable. Try again shortly.'}, 503);
  }
 }

@@ -97,34 +97,6 @@ if(previous && document.querySelector('.back')){
  back.textContent='← Back to results';
 }
 
-const familyButton=document.getElementById('family-favorite');
-if(feedback.hosted && familyButton){
- const recipe=familyButton.closest('article').id;
- const familyStatus=document.getElementById('family-favorite-hint');
- const render=state=>{
-  const selected=state.selected.includes(recipe);
-  const count=state.counts[recipe]||0;
-  familyButton.setAttribute('aria-pressed',String(selected));
-  familyStatus.textContent=count?`${count} family ${count===1?'vote':'votes'}`:'Mark a recipe your family made often.';
- };
- familyButton.parentElement.hidden=false;
- async function refreshFamily(){
-  try{
-   render(await feedback.familyFavorites({voter:true}));
-   familyButton.disabled=false;
-  }catch(error){familyStatus.textContent=error.message}
- }
- familyButton.addEventListener('click',async()=>{
-  const selected=familyButton.getAttribute('aria-pressed')!=='true';
-  familyButton.disabled=true;
-  try{render(await feedback.familyFavorites({vote:{recipe,selected}}))}
-  catch(error){familyStatus.textContent=error.message}
-  finally{familyButton.disabled=false}
- });
- window.addEventListener('pageshow',event=>{if(event.persisted)refreshFamily()});
- refreshFamily();
-}
-
 async function setupFeedback(){
  const favorite=document.getElementById('favorite');
  if(!favorite)return;
@@ -142,11 +114,13 @@ async function setupFeedback(){
  const authorFields=document.getElementById('author-fields');
  const saveButton=document.getElementById('save-feedback');
  let personal=feedback.empty();
+ let shared=[];
  let revision=0;
  let requestedFocus;
 
+ const isFavorite=()=>personal.favorites.includes(recipe)||shared.includes(recipe);
  function drawFavorite(){
-  const selected=personal.favorites.includes(recipe);
+  const selected=isFavorite();
   favorite.setAttribute('aria-pressed',String(selected));
   const label=favorite.querySelector('span');
   if(label)label.textContent=selected?'Favorited':'Favorite';
@@ -183,7 +157,7 @@ async function setupFeedback(){
  try{
   personal=await feedback.load();
   drawFavorite();
-  favorite.disabled=false;
+  if(!feedback.hosted)favorite.disabled=false;
   for(const note of personal.received.filter(n=>n.recipe===recipe)){
    const entry=document.createElement('div');
    entry.className='received-note';
@@ -196,13 +170,28 @@ async function setupFeedback(){
  }catch{
   favoriteStatus.textContent='Saved favorites are unavailable.';
  }
+ async function refreshShared(){
+  try{
+   shared=(await feedback.favorites({voter:true})).selected;
+   drawFavorite();
+   favoriteStatus.textContent='';
+  }catch(error){favoriteStatus.textContent=error.message}
+  finally{favorite.disabled=false}
+ }
+ if(feedback.hosted){
+  refreshShared();
+  window.addEventListener('pageshow',event=>{if(event.persisted&& !favorite.disabled)refreshShared()});
+ }
  favorite.addEventListener('click',async()=>{
   favorite.disabled=true;
+  const selected=!isFavorite();
   try{
-   personal=await feedback.update({type:'favorite',recipe,selected:!personal.favorites.includes(recipe)});
+   if(feedback.hosted)shared=(await feedback.favorites({vote:{recipe,selected}})).selected;
+   if(!feedback.hosted||(!selected&&personal.favorites.includes(recipe)))
+    personal=await feedback.update({type:'favorite',recipe,selected});
    drawFavorite();
-   favoriteStatus.textContent=personal.favorites.includes(recipe)?'Added to Favorites.':'Removed from Favorites.';
-  }catch{favoriteStatus.textContent='Could not save your favorite.'}
+   favoriteStatus.textContent=selected?'Added to Favorites.':'Removed from Favorites.';
+  }catch(error){favoriteStatus.textContent=error.message||'Could not save your favorite.'}
   finally{favorite.disabled=false}
  });
  function fillNote(note){

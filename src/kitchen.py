@@ -203,8 +203,6 @@ def recipe_html(book,doc,edges):
         print_svg='<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V3.5h10V7M5 14H3.5A1.5 1.5 0 0 1 2 12.5v-3A1.5 1.5 0 0 1 3.5 8h13A1.5 1.5 0 0 1 18 9.5v3a1.5 1.5 0 0 1-1.5 1.5H15M5 11.5h10v5H5Z"/></svg>'
         share_svg='<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V3.5m0 0L6.5 7M10 3.5 13.5 7M4 12.5v3a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg>'
         parts.append(f'<div class="feedback-actions recipe-actions"><button class="action" id="favorite" type="button" aria-pressed="false" disabled>{star_svg}<span>Favorite</span></button><a class="action" href="#family-feedback" id="open-feedback">{note_svg}<span>Leave a note</span></a><a class="action" href="#author-fields" id="open-author">Assign an author</a><button class="action ghost" id="print-recipe" type="button">{print_svg}<span>Print</span></button><button class="action ghost" id="share-recipe" type="button">{share_svg}<span>Share</span></button><span class="by" id="favorite-status" role="status"></span></div>')
-        if book.get('hosted'):
-            parts.append(f'<div class="family-favorite" hidden><button class="action" id="family-favorite" type="button" aria-pressed="false" aria-describedby="family-favorite-hint" disabled>{star_svg}<span>Family favorite</span></button><span class="by" id="family-favorite-hint" role="status">Mark a recipe your family made often.</span></div>')
     if is_recipe and doc['photo_ids']:
         all_photos=doc['photo_ids']+doc.get('related',[])
         available=[(idx,key) for idx,key in enumerate(all_photos) if key not in withheld]
@@ -336,7 +334,7 @@ def publish_local(book,folder):
         kept_assets.add(f'{asset}.jpg')
     for name in ['kitchen.css','catalog.js','recipe.js','feedback.js']:
         catalog.write(assets/name,Path('review',name).read_bytes())
-    for name in ['kitchen.css','recipe.js','catalog.js','feedback.js']:
+    for name in ['kitchen.css','recipe.js','catalog.js','feedback.js','featured.js']:
         versioned=catalog.versioned_asset(name)
         catalog.write(assets/versioned,Path('review',name).read_bytes())
         stem,suffix=name.split('.')
@@ -352,6 +350,7 @@ def publish_local(book,folder):
     for stale in assets.glob('*.jpg'):
         if stale.name not in kept_assets:stale.unlink()
     home,directory=catalog.index_html(book)
+    catalog.write(assets/'recipe-ids.json',json.dumps([doc['id'] for doc in book['recipes']]))
     story=catalog.template('story.html',subtitle=h(book['subtitle']),intro=h(book['introduction']),context=h(book['context']),
                            writer=h(book['people']['dorothy-preston']['description']),links=catalog.bibliography(book,book))
     catalog.write(folder/'Story.html',catalog.page('Family story','Story',story))
