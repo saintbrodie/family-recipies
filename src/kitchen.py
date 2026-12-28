@@ -9,6 +9,7 @@ from production_catalog import collect
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from references import read, save, sha, digest, ids, cfg, latest, reading_copy, scoped, validate
 from recipe_review import apply_cooking_review, apply_copyedit
+from source_highlights import apply_highlights, box_for_line
 
 def reviewed_pages(book, pilot=True):
     if not re.fullmatch('[a-f0-9]{16}',book['reference']):raise ValueError('Invalid snapshot ID')
@@ -104,6 +105,7 @@ def compile_book(include_production=True):
     if include_production:
         apply_cooking_review(book, companions, sources)
         apply_copyedit(book, companions, sources)
+        apply_highlights(book)
     catalog.attribute(book,pages)
     book['bibliography']=sources
     book['companions']=companions
@@ -169,7 +171,13 @@ def recipe_html(book,doc,edges):
             text=re.sub(r'(?<=[A-Za-z])\x1d(?=[A-Za-z])',' — ',text)
             text=re.sub(r'[\x00-\x08\x0b-\x1f]+',' [?] ',text)
             return text
-        return ''.join(f'<p id="line-{r["id"]}" data-box="{",".join(map(str,r["box"]))}"><small>{r["id"]}</small> {h(clean_html_ctrl(r["text"]))}</p>' for r in lines)
+        rows=[]
+        for line in lines:
+            boxes=line.get('highlight', [line['box']] if box_for_line(line['box']) else [])
+            encoded=h(json.dumps(boxes,separators=(',',':')),quote=True)
+            rows.append(f'<p id="line-{line["id"]}" tabindex="0" data-boxes="{encoded}">'
+                        f'<small>{line["id"]}</small> {h(clean_html_ctrl(line["text"]))}</p>')
+        return ''.join(rows)
     is_recipe=doc in book['recipes']
     page_class=' class="recipe-page"' if is_recipe else ''
     parts=[f'<div class="crumb" id="top"><a class="back" href="../Fairmont.html">← All recipes</a><a href="../Fairmont.html#category={quote_plus(doc["category"])}">{h(doc["category"])}</a></div>' if doc["status"]!="cover" else '<div class="crumb" id="top"><a href="../Fairmont.html">← All recipes</a></div>',

@@ -1,13 +1,19 @@
 import Foundation
 import Vision
 import ImageIO
-for path in CommandLine.arguments.dropFirst() {
+let arguments = CommandLine.arguments.dropFirst()
+let findRegions = arguments.first == "--find-regions"
+for path in arguments.dropFirst(findRegions ? 1 : 0) {
     autoreleasepool {
         let url = URL(fileURLWithPath:path)
         let start=Date()
         let request=VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
-        request.usesLanguageCorrection = false
+        request.usesLanguageCorrection = findRegions
+        if findRegions {
+            request.recognitionLanguages = ["en-US"]
+            request.automaticallyDetectsLanguage = false
+        }
         do {
             try VNImageRequestHandler(url:url,options:[:]).perform([request])
             var lines=[[String:Any]]()

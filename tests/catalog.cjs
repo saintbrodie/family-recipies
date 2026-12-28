@@ -93,9 +93,16 @@ const assert=require('node:assert/strict');
    await open('recipes/'+name);await width();
    await page.evaluate(()=>Promise.all([...document.querySelectorAll('figure img')].map(img=>img.decode())));
    count+=await page.evaluate(()=>{
+    for(const line of document.querySelectorAll('[data-boxes]')){
+     if(JSON.parse(line.dataset.boxes).some(([, , width, height])=>height>.32||width*height>.24))throw Error(line.id);
+    }
     for(const b of document.querySelectorAll('[data-refs]')){
      b.click();const refs=b.dataset.refs.split(' ');
-     const highlights=refs.filter(id=>!document.getElementById('line-'+id).closest('.source').querySelector('figure').dataset.withheld).length;
+     const highlights=refs.reduce((count,id)=>{
+      const line=document.getElementById('line-'+id);
+      const figure=line.closest('.source').querySelector('figure');
+      return count+(figure.dataset.withheld?0:JSON.parse(line.dataset.boxes).filter(box=>box[0]<Number(figure.dataset.edge)).length);
+     },0);
      if(document.querySelectorAll('.hit').length!==refs.length||document.querySelectorAll('figure i').length!==highlights)throw Error(b.dataset.refs);
     }
     return document.querySelectorAll('[data-refs]').length

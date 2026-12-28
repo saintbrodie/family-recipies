@@ -74,6 +74,14 @@ The catalog build checks source links and accounts for all processed photos. The
 .venv/bin/python src/archive.py restore backups/batch-0709-0777.zip ../restored-family-recipes
 ```
 
+To refine missing source highlights after intake, run the following from the archive Mac. The alignment uses local Apple Vision and saves the coordinates separately in `data/production/source-highlights.json`. Pass photo IDs after `--close-gaps` to limit the run. Then rebuild the reader. When a line cannot be located reliably, the reader highlights its transcription alone.
+
+```sh
+swiftc -module-cache-path cache/swift-module-cache src/vision.swift -o cache/vision-regions
+.venv/bin/python src/source_highlights.py --close-gaps
+.venv/bin/python src/kitchen.py
+```
+
 Keep the ZIP and its SHA-256 sidecar together on a trusted volume. Snapshots contain private photos, drafts, corrections, configuration, and cached readings. They are unencrypted. Restore into a new directory and regenerate the reader with `src/kitchen.py`.
 
 ## Maintain the hosted edition

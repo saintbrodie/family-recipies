@@ -42,23 +42,34 @@ for (const link of document.querySelectorAll('.open-sources')) {
 function showLines(ids) {
  document.querySelectorAll('.hit').forEach(row=>row.classList.remove('hit'));
  document.querySelectorAll('figure i').forEach(box=>box.remove());
- const lines=ids.map(id=>document.getElementById('line-'+id));
+ const lines=ids.map(id=>document.getElementById('line-'+id)).filter(Boolean);
+ if(!lines.length)return;
  for(const line of lines){
   line.closest('details').open=true;
   line.classList.add('hit');
   const fig=line.closest('.source').querySelector('figure');
   if(fig.dataset.withheld)continue;
-  const [x,y,w,height]=line.dataset.box.split(',').map(Number), edge=Number(fig.dataset.edge);
-  const box=document.createElement('i');
-  Object.assign(box.style,{left:100*x/edge+'%',top:100*y+'%',width:100*Math.min(w,edge-x)/edge+'%',height:100*height+'%'});
-  fig.append(box);
+  const edge=Number(fig.dataset.edge);
+  for(const [x,y,w,height] of JSON.parse(line.dataset.boxes)){
+   const visibleWidth=Math.min(w,edge-x);
+   if(visibleWidth<=0)continue;
+   const box=document.createElement('i');
+   box.setAttribute('aria-hidden','true');
+   Object.assign(box.style,{left:100*x/edge+'%',top:100*y+'%',width:100*visibleWidth/edge+'%',height:100*height+'%'});
+   fig.append(box);
+  }
  }
  const figure=lines[0].closest('.source').querySelector('figure');
- const target=matchMedia('(max-width:730px)').matches&&!figure.dataset.withheld?figure:lines[0];
+ const target=matchMedia('(max-width:730px)').matches&&!figure.dataset.withheld?(figure.querySelector('i')||figure):lines[0];
  target.scrollIntoView({block:'center'});
 }
 for(const b of document.querySelectorAll('[data-refs]'))b.onclick=()=>showLines(b.dataset.refs.split(' '));
-for(const line of document.querySelectorAll('[data-box]'))line.onclick=()=>showLines([line.id.slice(5)]);
+for(const line of document.querySelectorAll('[data-boxes]')){
+ line.onclick=()=>showLines([line.id.slice(5)]);
+ line.onkeydown=event=>{
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();line.click()}
+ };
+}
 for(const li of document.querySelectorAll('article .grid ul li')){
  li.setAttribute('role','checkbox');
  li.setAttribute('aria-checked','false');
