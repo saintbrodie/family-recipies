@@ -4,6 +4,46 @@ from pathlib import Path
 from references import read
 
 
+def apply_copyedit(book, companions, bibliography):
+    path = Path('data/production/recipe-copyedit.json')
+    if not path.is_file():
+        return
+    edition = read(path)
+    recipes = {doc['id']: doc for doc in book['recipes']}
+    bibliography.update(edition.get('sources', {}))
+    for slug, edit in edition['recipes'].items():
+        doc = recipes[slug]
+        if 'title' in edit:
+            doc['source_title'] = doc['title']
+            doc['title'] = edit['title']
+        if 'yield' in edit:
+            doc['yield'] = edit['yield']
+        for name, note in edit.get('notes', {}).items():
+            doc['notes'][name] = note
+            for key in note['sources']:
+                if key not in bibliography:
+                    raise ValueError(f'Missing copyedit citation for {slug}: {key}')
+                if key not in doc['sources']:
+                    doc['sources'].append(key)
+        available = {line['id'] for line in doc['original']}
+        for photo in doc.get('related', []):
+            available.update(line['id'] for line in companions[photo]['segments'])
+        by_photo = {version['photo_ids'][0]: version for version in doc.get('versions', [])}
+        views = [(doc, edit)]
+        views += [(by_photo[photo], patch) for photo, patch in edit.get('versions', {}).items()]
+        for view, patch in views:
+            for field in ('ingredients', 'steps', 'variations'):
+                if field not in patch:
+                    continue
+                for row in patch[field]:
+                    refs = row['segments']
+                    if not refs or set(refs) - available or ('note' in row and row['note'] not in doc['notes']):
+                        raise ValueError(f'Invalid copyedited {field} in {slug}')
+                view[field] = patch[field]
+            if view is not doc and 'title' in patch:
+                view['title'] = patch['title']
+
+
 def apply_cooking_review(book, companions, bibliography):
     path = Path('data/production/cooking-review.json')
     if not path.is_file():

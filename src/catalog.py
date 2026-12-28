@@ -61,7 +61,7 @@ def nav(active,prefix=''):
     return f'''<header><div class="mast"><a class="brand" href="{prefix}Fairmont.html"><svg aria-hidden="true" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 8h28M13 4h20M6 12h34a3 3 0 0 1 3 3v23a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z M9 22h13M9 28h20M9 34h11"/><path fill="currentColor" d="M33 25l-4-4c-3-4 2-6 4-3 2-3 7-1 4 3Z"/></svg>{h(SITE_NAME)}</a><nav aria-label="Main">{items}</nav>{toggle}</div></header>'''
 
 def page(title,active,body,prefix='',script='',description='Family recipes from Fairmont, West Virginia.'):
-    return template('kitchen.html',title=h(title),site_name=h(SITE_NAME),description=h(description),prefix=prefix,nav=nav(active,prefix),body=body,script=script,stylesheet=versioned_asset('kitchen.css'))
+    return template('kitchen.html',title=h(title),site_name=h(SITE_NAME),description=h(description),prefix=prefix,nav=nav(active,prefix),body=body,script=script,stylesheet=versioned_asset('kitchen.css'),feedback_script=versioned_asset('feedback.js'))
 
 def versioned_asset(name):
     source=Path('review',name)
@@ -73,7 +73,7 @@ def search_row(doc,book):
     names=[book['people'][k]['name'] for k in associations]
     identity=next((l for l in doc['people'] if l['role'] in ('credited','printed')),None)
     caption=book['people'][identity['person']]['name'] if identity else doc['format']
-    words=[doc['title'],*names,doc.get('credit',''),doc['category'],doc['format'],doc['story'],doc.get('yield','')]
+    words=[doc['title'],doc.get('source_title',''),*names,doc.get('credit',''),doc['category'],doc['format'],doc['story'],doc.get('yield','')]
     words += [r['text'] for r in doc['original']]
     words += [r['item'] for r in doc['ingredients']]
     words += [r.get('name','')+' '+r['text'] for r in doc['steps']+doc['variations']]
@@ -116,7 +116,7 @@ def index_html(book):
     body=template('collection.html',categories=options([(c,c) for c in categories]),people=options(people),
                   extras=''.join(f'<a href="recipes/{d["id"]}.html">{h(d["title"])} ↗</a>' for d in book['ephemera']))
     payload=json.dumps({'rows':rows,'other':[d['id'] for d in book['ephemera']],'aliases':book.get('aliases',{})} ,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-    script=f'<script type="application/json" id="data">{payload}</script><script src="assets/catalog.js"></script>'
+    script=f'<script type="application/json" id="data">{payload}</script><script src="assets/{versioned_asset("catalog.js")}"></script>'
     return page('Recipes','Fairmont',body,script=script),page('Authors & sources','Authors',directory_html(book,rows))
 
 def thumbnail(doc,jpeg):

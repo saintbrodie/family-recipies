@@ -6,8 +6,8 @@ A family recipe archive from the Appalachian and Italian branches of our family 
 
 | Edition | Contents | Access |
 | --- | --- | --- |
-| [Private reader](http://127.0.0.1:8799/family/) | 217 recipes, 8 archive records, and 388 original photos across the collection | Local to this Mac |
-| [Hosted family site](https://family-recipies.logansmith.me/) | 217 recipes and 8 archive records with card previews and transcriptions | Anyone with the link can browse and leave feedback |
+| [Private reader](http://127.0.0.1:8799/family/) | 216 recipes, 8 archive records, and 388 original photos across the collection | Local to this Mac |
+| [Hosted family site](https://family-recipies.logansmith.me/) | 216 recipes and 8 archive records with card previews and transcriptions | Anyone with the link can browse and leave feedback |
 | Publishable JSON | A separate selection of explicitly approved recipe text, currently empty | Generated locally from [config/release.json](config/release.json) |
 
 Counts checked December 27, 2026. The latest 65-photo batch added 27 recipes to the private reader and supplied alternate versions or clearer photos for 16 existing entries. The 24 pilot photos have human-approved transcriptions. Most of the collection is presented as cooking drafts.
@@ -81,6 +81,8 @@ Keep the ZIP and its SHA-256 sidecar together on a trusted volume. Snapshots con
 Cloudflare Pages builds `main` using [scripts/build-site.sh](scripts/build-site.sh) and serves `site-dist`. Use `.venv/bin/python src/kitchen.py --hosted /path/to/staging` to generate the HTML and previews, then copy them into `exports/private` in the release checkout. The [hosted preview policy](config/hosted-preview-policy.json) replaces selected photos with a notice and omits address lines from the hosted transcription and search. The private reader keeps the originals. Check the recipe count, estimate labels, existing URLs, source images, and feedback form before and after deployment.
 
 Hosted feedback lives in Cloudflare D1, in `fairmont-family-feedback` under the `FAMILY_NOTES` binding. The archive keeper can read submissions in D1 Studio or export a private snapshot with Wrangler signed in.
+
+**Family Favorites** ranks recipes by anonymous votes from the hosted reader. Each browser can add or remove one vote per recipe. Personal favorites remain browser bookmarks. The shared list reads the `family_favorites` table, which the API creates on first use. The schema is also available in [the D1 migration](migrations/0003_family_favorites.sql).
 
 ```sh
 sh scripts/export-d1-notes.sh

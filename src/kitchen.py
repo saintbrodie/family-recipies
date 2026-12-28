@@ -8,7 +8,7 @@ import catalog
 from production_catalog import collect
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from references import read, save, sha, digest, ids, cfg, latest, reading_copy, scoped, validate
-from recipe_review import apply_cooking_review
+from recipe_review import apply_cooking_review, apply_copyedit
 
 def reviewed_pages(book, pilot=True):
     if not re.fullmatch('[a-f0-9]{16}',book['reference']):raise ValueError('Invalid snapshot ID')
@@ -103,6 +103,7 @@ def compile_book(include_production=True):
     sources.update(book.pop("catalog_sources",{}))
     if include_production:
         apply_cooking_review(book, companions, sources)
+        apply_copyedit(book, companions, sources)
     catalog.attribute(book,pages)
     book['bibliography']=sources
     book['companions']=companions
@@ -169,8 +170,10 @@ def recipe_html(book,doc,edges):
             text=re.sub(r'[\x00-\x08\x0b-\x1f]+',' [?] ',text)
             return text
         return ''.join(f'<p id="line-{r["id"]}" data-box="{",".join(map(str,r["box"]))}"><small>{r["id"]}</small> {h(clean_html_ctrl(r["text"]))}</p>' for r in lines)
+    is_recipe=doc in book['recipes']
+    page_class=' class="recipe-page"' if is_recipe else ''
     parts=[f'<div class="crumb" id="top"><a class="back" href="../Fairmont.html">← All recipes</a><a href="../Fairmont.html#category={quote_plus(doc["category"])}">{h(doc["category"])}</a></div>' if doc["status"]!="cover" else '<div class="crumb" id="top"><a href="../Fairmont.html">← All recipes</a></div>',
-           f'<article id="{slug}"{legacy_id}{alias_data}><div class="recipe-header"><div class="recipe-heading"><h1>{h(doc["title"])}</h1>']
+           f'<article id="{slug}"{page_class}{legacy_id}{alias_data}><div class="recipe-header"><div class="recipe-heading"><h1>{h(doc["title"])}</h1>']
     meta_bits=[h(doc['format'])]
     for link in doc['people']:
         key=link['person']
@@ -194,17 +197,23 @@ def recipe_html(book,doc,edges):
         provenance.append('The pairing and the quantities in Part I are provisional.')
     if doc['status']=='historical' and not doc.get('adaptation'):
         provenance.append('Historical recipe preserved in its original wording.')
-    if doc in book['recipes']:
+    if is_recipe:
         star_svg='<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m10 2.5 2.3 4.7 5.2.7-3.8 3.6.9 5.2L10 14.2 5.4 16.7l.9-5.2L2.5 7.9l5.2-.7Z"/></svg>'
         note_svg='<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.8 3.2a2.1 2.1 0 0 1 3 3L7.5 15.5l-4 1 1-4Z"/></svg>'
         print_svg='<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V3.5h10V7M5 14H3.5A1.5 1.5 0 0 1 2 12.5v-3A1.5 1.5 0 0 1 3.5 8h13A1.5 1.5 0 0 1 18 9.5v3a1.5 1.5 0 0 1-1.5 1.5H15M5 11.5h10v5H5Z"/></svg>'
         share_svg='<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V3.5m0 0L6.5 7M10 3.5 13.5 7M4 12.5v3a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-3"/></svg>'
         parts.append(f'<div class="feedback-actions recipe-actions"><button class="action" id="favorite" type="button" aria-pressed="false" disabled>{star_svg}<span>Favorite</span></button><a class="action" href="#family-feedback" id="open-feedback">{note_svg}<span>Leave a note</span></a><a class="action" href="#author-fields" id="open-author">Assign an author</a><button class="action ghost" id="print-recipe" type="button">{print_svg}<span>Print</span></button><button class="action ghost" id="share-recipe" type="button">{share_svg}<span>Share</span></button><span class="by" id="favorite-status" role="status"></span></div>')
-    parts.append('</div>')
-    if doc in book['recipes'] and doc['photo_ids']:
+        if book.get('hosted'):
+            parts.append(f'<div class="family-favorite" hidden><button class="action" id="family-favorite" type="button" aria-pressed="false" aria-describedby="family-favorite-hint" disabled>{star_svg}<span>Family favorite</span></button><span class="by" id="family-favorite-hint" role="status">Mark a recipe your family made often.</span></div>')
+    if is_recipe and doc['photo_ids']:
         all_photos=doc['photo_ids']+doc.get('related',[])
         available=[(idx,key) for idx,key in enumerate(all_photos) if key not in withheld]
-        parts.append('<div class="card-strip">')
+        parts.append('<div class="card-links">')
+        if len(all_photos)==2 and len(available)==2:
+            parts.append('<button class="card-peek link-quiet" type="button" data-index="1">Card back ↗</button>')
+        source_label='Original cards &amp; wording' if len(all_photos)>1 else 'Original wording'
+        parts.append(f'<a class="link-quiet open-sources" href="#original-sources">{source_label}</a></div>')
+        parts.append('</div>')
         if available:
             idx,key=available[0]
             asset='companion-'+key if key in doc.get('related',[]) else key
@@ -214,18 +223,13 @@ def recipe_html(book,doc,edges):
                 label='Card front' if idx==0 else 'Card back'
             else:
                 label=f'Card {idx+1} of {len(all_photos)}'
-            parts.append(f'<button class="card-peek card-preview" type="button" data-index="{idx}">'
+            parts.append(f'<div class="card-strip"><button class="card-peek card-preview" type="button" data-index="{idx}">'
                          f'<img src="../assets/{asset}.jpg" alt="" decoding="async">'
-                         f'<span><strong>{label}</strong><span>Enlarge ↗</span></span></button>')
-        parts.append('<div class="card-links">')
-        if len(all_photos)==2 and len(available)==2:
-            parts.append('<button class="card-peek link-quiet" type="button" data-index="1">Card back ↗</button>')
-        source_label='Original cards &amp; wording' if len(all_photos)>1 else 'Original wording'
-        parts.append(f'<a class="link-quiet open-sources" href="#original-sources">{source_label}</a></div></div>')
+                         f'<span><strong>{label}</strong><span>Enlarge ↗</span></span></button></div>')
+    else:
+        parts.append('</div>')
     parts.append('</div>')
     if doc['story']:parts.append('<p class="story">'+h(doc['story'])+'</p>')
-    if doc['ingredients'] or doc['steps']:
-        parts.append('<p class="cooking-tip">Tap any ingredient to check it off while cooking.</p>')
     parts.append('<div class="grid">')
     for title,field,tag in [('Ingredients','ingredients','ul'),('Directions','steps','ol'),('Family variations' if doc.get('cooking_review') else 'Variations','variations','ul')]:
         if doc[field]:
@@ -257,6 +261,8 @@ def recipe_html(book,doc,edges):
             parts.append(f'<p class="note-sources"><b>References</b> · {links}</p>')
         parts.append('</section>')
     parts.append('<details id="original-sources"><summary>Original wording &amp; photographs</summary>')
+    if doc.get('source_title'):
+        parts.append(f'<p class="by provenance">Earlier archive title · {h(doc["source_title"])}</p>')
     if provenance:
         parts.append('<p class="by provenance">'+h(' '.join(provenance))+'</p>')
     for key in doc['photo_ids']+doc.get('related',[]):
@@ -330,7 +336,7 @@ def publish_local(book,folder):
         kept_assets.add(f'{asset}.jpg')
     for name in ['kitchen.css','catalog.js','recipe.js','feedback.js']:
         catalog.write(assets/name,Path('review',name).read_bytes())
-    for name in ['kitchen.css','recipe.js']:
+    for name in ['kitchen.css','recipe.js','catalog.js','feedback.js']:
         versioned=catalog.versioned_asset(name)
         catalog.write(assets/versioned,Path('review',name).read_bytes())
         stem,suffix=name.split('.')

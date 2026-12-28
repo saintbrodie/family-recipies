@@ -25,6 +25,9 @@ if(pillContainer){
 }
 if(!feedback.hosted)$('revision-notes').hidden=false;
 let personal=feedback.empty();
+const familyButton=$('family-favorites');
+let familyCounts={}, familyStatus='';
+familyButton.hidden=!feedback.hosted;
 const titles=new Map(rows.map(row=>[row.id,row.title]));
 function element(tag,cls,text){
  const e=document.createElement(tag);
@@ -36,6 +39,7 @@ function readFilters(){
  const filter=new URLSearchParams();
  for(const name of fields)if($(name).value)filter.set(name,$(name).value);
  if($('favorites').getAttribute('aria-pressed')==='true')filter.set('favorites','1');
+ if(!familyButton.hidden && familyButton.getAttribute('aria-pressed')==='true')filter.set('family','1');
  if($('needs-help')?.getAttribute('aria-pressed')==='true')filter.set('help','1');
  return filter;
 }
@@ -57,6 +61,8 @@ function show(){
    btn.setAttribute('aria-pressed',String(btn.dataset.category===activeCat));
  }
  const onlyFavorites=state.get('favorites')==='1';
+ const onlyFamily=feedback.hosted && state.get('family')==='1';
+ familyButton.setAttribute('aria-pressed',String(onlyFamily));
  const onlyHelp=state.get('help')==='1';
  $('favorites').setAttribute('aria-pressed',String(onlyFavorites));
  if($('needs-help'))$('needs-help').setAttribute('aria-pressed',String(onlyHelp));
@@ -67,19 +73,23 @@ function show(){
  const filter=readFilters(), person=$('person').value, category=$('category').value, format=$('format').value, sort=$('sort').value;
  const terms=norm($('q').value).split(' ').filter(Boolean);
  const result=matches.filter(d=>
-  (!onlyFavorites||favorites.has(d.id))&&(!onlyHelp||d.needs_help)&&(!category||category===d.category)&&(!format||format===d.format)&&
+  (!onlyFavorites||favorites.has(d.id))&&(!onlyFamily||familyCounts[d.id]>0)&&
+  (!onlyHelp||d.needs_help)&&(!category||category===d.category)&&(!format||format===d.format)&&
   (!person||(person==='unknown'?!d.people.length:d.people.includes(person)))&&terms.every(t=>d.search.includes(t)));
- result.sort((a,b)=>(sort==='category'&&a.category.localeCompare(b.category))||(sort==='desc'?-1:1)*a.title.localeCompare(b.title));
+ result.sort((a,b)=>(onlyFamily&&(familyCounts[b.id]-familyCounts[a.id]))||
+  (sort==='category'&&a.category.localeCompare(b.category))||(sort==='desc'?-1:1)*a.title.localeCompare(b.title));
  const pages=Math.max(1,Math.ceil(result.length/size));
  const page=Math.min(pages,Math.max(1,parseInt(state.get('page'),10)||1));
  const start=(page-1)*size;
  if(page>1)filter.set('page',String(page));
- $('clear').hidden=!onlyFavorites&&!onlyHelp&&!fields.some(k=>k!=='sort'&&$(k).value);
+ $('clear').hidden=!onlyFavorites&&!onlyFamily&&!onlyHelp&&!fields.some(k=>k!=='sort'&&$(k).value);
  $('count').textContent=(pages>1?(start+1)+'–'+Math.min(start+size,result.length)+' of ':'')+result.length+(result.length===1?' recipe':' recipes');
  $('results').replaceChildren();
  if(!result.length){
   const empty=element('section','empty');
-  empty.append(element('h2','','No recipes found'),element('p','',onlyFavorites&&!favorites.size?
+  empty.append(element('h2','',onlyFamily?'Family Favorites':'No recipes found'),element('p','',
+   onlyFamily&&familyStatus?familyStatus:onlyFamily&&!Object.keys(familyCounts).length?
+   'Open a recipe and select Family favorite to start the list.':onlyFavorites&&!favorites.size?
    'Open a recipe and select Favorite to add it here.':'Try another ingredient or clear your filters.'));
   $('results').append(empty);
  }
@@ -91,6 +101,7 @@ function show(){
   const copy=element('div','copy');
   copy.append(element('small','',d.category),element('h2','',d.title),element('span','caption',d.caption));
   if(favorites.has(d.id))copy.append(element('span','saved-star','★ Favorite'));
+  if(onlyFamily)copy.append(element('span','saved-star',`${familyCounts[d.id]} family ${familyCounts[d.id]===1?'vote':'votes'}`));
   if(d.needs_help)copy.append(element('span','needs-help-badge','Needs reading help'));
   card.append(img,copy);$('results').append(card);
  }
@@ -126,12 +137,20 @@ for(const key of fields)$(key).addEventListener(key==='q'?'input':'change',updat
 $('clear').onclick=()=>{
  for(const name of fields)$(name).value='';
  $('favorites').setAttribute('aria-pressed','false');
+ familyButton.setAttribute('aria-pressed','false');
  if($('needs-help'))$('needs-help').setAttribute('aria-pressed','false');
  update();$('q').focus();
 };
 $('favorites').onclick=()=>{
  $('favorites').setAttribute('aria-pressed',String($('favorites').getAttribute('aria-pressed')!=='true'));
+ familyButton.setAttribute('aria-pressed','false');
  update();
+};
+familyButton.onclick=()=>{
+ familyButton.setAttribute('aria-pressed',String(familyButton.getAttribute('aria-pressed')!=='true'));
+ $('favorites').setAttribute('aria-pressed','false');
+ update();
+ refreshFamilyFavorites();
 };
 if($('needs-help'))$('needs-help').onclick=()=>{
  $('needs-help').setAttribute('aria-pressed',String($('needs-help').getAttribute('aria-pressed')!=='true'));
@@ -183,7 +202,18 @@ async function refresh(){
  show();
  updateNotes();
 }
+async function refreshFamilyFavorites(){
+ if(!feedback.hosted)return;
+ familyStatus='Loading family favorites…';
+ show();
+ try{
+  familyCounts=(await feedback.familyFavorites()).counts;
+  familyStatus='';
+ }catch(error){familyStatus=error.message}
+ show();
+}
 window.addEventListener('hashchange',show);
-window.addEventListener('pageshow',event=>{if(event.persisted)refresh()});
+window.addEventListener('pageshow',event=>{if(event.persisted){refresh();refreshFamilyFavorites()}});
 window.addEventListener('storage',refresh);
 refresh();
+refreshFamilyFavorites();

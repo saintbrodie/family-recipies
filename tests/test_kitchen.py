@@ -85,7 +85,7 @@ class KitchenTest(unittest.TestCase):
         self.assertEqual((cream_cheese['quantity'], cream_cheese['unit'], cream_cheese['segments']),
                          ('8', 'oz', ['0577-02']))
         self.assertIn('350°F', amish['steps'][0]['text'])
-        self.assertIn('40 minutes', amish['steps'][2]['text'])
+        self.assertTrue(any('40 minutes' in step['text'] for step in amish['steps']))
         self.assertTrue(all(amish['notes'][step['note']]['kind'] == 'Estimate' for step in amish['steps']))
         broccoli = recipes['broccoli-casserole']
         self.assertNotIn('broccoli-casseroles', recipes)
@@ -129,3 +129,20 @@ class KitchenTest(unittest.TestCase):
                     text=' '.join(str(row.get(k,'')) for k in ('quantity','unit','item','text','name'))
                     self.assertNotIn('[ingredient unclear]',text,r['id'])
                     self.assertNotRegex(text,r'[\x00-\x1f]|\\frac|\\rightarrow|\\text|rac\{|ightarrow|ext\{|\bbake\s+[234]:\d[05]\b',r['id'])
+
+    def test_cooking_copy_keeps_urls_and_card_references(self):
+        if not Path('data/production/recipe-copyedit.json').is_file():
+            self.skipTest('Private recipe copyedit is unavailable')
+        book=compile_book()
+        recipes={recipe['id']:recipe for recipe in book['recipes']}
+        self.assertEqual(recipes['bakeless-1974']['title'], 'No-Bake Pineapple Wafer Cake')
+        self.assertIn('1974', recipes['bakeless-1974']['source_title'])
+        cake=recipes['bee-sting-cake']
+        self.assertEqual(cake['steps'][-2]['segments'], ['0727-22'])
+        self.assertEqual(cake['steps'][-1]['segments'], ['0727-23'])
+        for recipe in book['recipes']:
+            for view in [recipe,*recipe.get('versions',[])]:
+                for row in view['steps']:
+                    self.assertTrue(row['text'][0].isupper(), (recipe['id'], row))
+                    self.assertIn(row['text'][-1], '.!?', (recipe['id'], row))
+                    self.assertTrue(row['segments'])

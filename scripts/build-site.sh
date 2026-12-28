@@ -16,6 +16,7 @@ for page in "$source"/recipes/*.html; do
     sed 's|<a class="local-photo" href="\.\./\.\./\.\./photos/IMG_[0-9][0-9][0-9][0-9]\.JPG" target="_blank" rel="noreferrer">Full original photo ↗</a>||g' "$page" > "$output/recipes/$(basename "$page")"
 done
 cp "$source"/assets/*.jpg "$source/assets/kitchen.css" "$source"/assets/kitchen-*.css "$source"/assets/recipe-*.js \
+    "$source"/assets/catalog-*.js "$source"/assets/feedback-*.js \
     "$source/assets/catalog.js" "$source/assets/recipe.js" "$source/assets/feedback.js" "$output/assets/"
 
 cat > "$output/_headers" <<'EOF'
@@ -24,7 +25,7 @@ cat > "$output/_headers" <<'EOF'
 EOF
 
 cat > "$output/_routes.json" <<'EOF'
-{"version":1,"include":["/api/family-note/*"],"exclude":[]}
+{"version":1,"include":["/api/family-note/*","/api/favorites"],"exclude":[]}
 EOF
 
 cat > "$output/404.html" <<'EOF'

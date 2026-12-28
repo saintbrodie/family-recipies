@@ -97,6 +97,34 @@ if(previous && document.querySelector('.back')){
  back.textContent='← Back to results';
 }
 
+const familyButton=document.getElementById('family-favorite');
+if(feedback.hosted && familyButton){
+ const recipe=familyButton.closest('article').id;
+ const familyStatus=document.getElementById('family-favorite-hint');
+ const render=state=>{
+  const selected=state.selected.includes(recipe);
+  const count=state.counts[recipe]||0;
+  familyButton.setAttribute('aria-pressed',String(selected));
+  familyStatus.textContent=count?`${count} family ${count===1?'vote':'votes'}`:'Mark a recipe your family made often.';
+ };
+ familyButton.parentElement.hidden=false;
+ async function refreshFamily(){
+  try{
+   render(await feedback.familyFavorites({voter:true}));
+   familyButton.disabled=false;
+  }catch(error){familyStatus.textContent=error.message}
+ }
+ familyButton.addEventListener('click',async()=>{
+  const selected=familyButton.getAttribute('aria-pressed')!=='true';
+  familyButton.disabled=true;
+  try{render(await feedback.familyFavorites({vote:{recipe,selected}}))}
+  catch(error){familyStatus.textContent=error.message}
+  finally{familyButton.disabled=false}
+ });
+ window.addEventListener('pageshow',event=>{if(event.persisted)refreshFamily()});
+ refreshFamily();
+}
+
 async function setupFeedback(){
  const favorite=document.getElementById('favorite');
  if(!favorite)return;

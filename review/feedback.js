@@ -68,6 +68,17 @@ const feedback = (() => {
   return body.note;
  }
 
+ async function familyFavorites({voter = false, vote} = {}) {
+  const path = '/api/favorites' + (voter ? '?voter=1' : '');
+  const response = await fetch(path, vote ? {
+   method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(vote)
+  } : {cache: 'no-store'});
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok || !body.counts || !Array.isArray(body.selected))
+   throw Error(body.error || 'Family favorites are unavailable.');
+  return body;
+ }
+
  async function update(change) {
   if (local) return request(change);
   const state = await load();
@@ -109,7 +120,7 @@ const feedback = (() => {
   return {notes: file.notes.map(canonicalNote), favorites: (file.favorites || []).map(recipeId)};
  }
 
- return {load, update, local, hosted, hostedNote, download, readFile, empty, setAliases};
+ return {load, update, local, hosted, hostedNote, familyFavorites, download, readFile, empty, setAliases};
 })();
 
 (() => {
