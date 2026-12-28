@@ -32,7 +32,7 @@ cat > "$output/404.html" <<'EOF'
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found · The Fairmont kitchen</title>
+<title>Page not found · The Cards We Keep</title>
 <h1>Page not found</h1>
 <p><a href="/">Back to the recipes</a></p>
 </html>

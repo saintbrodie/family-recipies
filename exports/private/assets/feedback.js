@@ -105,7 +105,7 @@ const feedback = (() => {
   if (file?.version !== 1 || !Array.isArray(file.notes) || !file.notes.every(validNote) ||
       (file.favorites !== undefined && (!Array.isArray(file.favorites) ||
        !file.favorites.every(id => typeof id === 'string' && id.length < 150 && slug.test(id)))))
-   throw Error('Choose a revision note downloaded from the Fairmont Kitchen.');
+   throw Error('Choose a revision note downloaded from the recipe site.');
   return {notes: file.notes.map(canonicalNote), favorites: (file.favorites || []).map(recipeId)};
  }
 

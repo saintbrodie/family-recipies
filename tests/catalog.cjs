@@ -43,7 +43,9 @@ const assert=require('node:assert/strict');
   assert.equal(await page.locator('#category').inputValue(),'Desserts');
   await page.locator('#clear').click();
   await page.locator('#needs-help').click();
-  assert(await page.locator('.card').count()>=1);
+  const needsHelp=await page.locator('#data').evaluate(e=>JSON.parse(e.textContent).rows.filter(r=>r.needs_help).length);
+  assert.equal(await page.locator('.card').count(),Math.min(needsHelp,12));
+  if(!needsHelp)assert(await page.locator('.empty').isVisible());
   await page.locator('#clear').click();
   await page.locator('#text-size').click();
   assert(await page.evaluate(()=>document.documentElement.classList.contains('large-text')));
@@ -85,8 +87,9 @@ const assert=require('node:assert/strict');
    await page.evaluate(()=>Promise.all([...document.querySelectorAll('figure img')].map(img=>img.decode())));
    count+=await page.evaluate(()=>{
     for(const b of document.querySelectorAll('[data-refs]')){
-     b.click();const n=b.dataset.refs.split(' ').length;
-     if(document.querySelectorAll('.hit').length!==n||document.querySelectorAll('figure i').length!==n)throw Error(b.dataset.refs);
+     b.click();const refs=b.dataset.refs.split(' ');
+     const highlights=refs.filter(id=>!document.getElementById('line-'+id).closest('.source').querySelector('figure').dataset.withheld).length;
+     if(document.querySelectorAll('.hit').length!==refs.length||document.querySelectorAll('figure i').length!==highlights)throw Error(b.dataset.refs);
     }
     return document.querySelectorAll('[data-refs]').length
    });

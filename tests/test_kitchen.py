@@ -46,6 +46,35 @@ class KitchenTest(unittest.TestCase):
         with patch('kitchen.latest',return_value=changed),self.assertRaises(ValueError):
             reviewed_pages(self.book)
 
+    def test_cooking_review_links_estimates_variants_and_historical_sources(self):
+        if not Path('data/production/cooking-review.json').is_file():
+            self.skipTest('Private cooking review is unavailable')
+        book = compile_book()
+        recipes = {recipe['id']: recipe for recipe in book['recipes']}
+        cake = recipes['eggless-milkless-cake']
+        self.assertEqual(cake['cooking_review'], 'ready')
+        self.assertEqual(cake['notes'][cake['steps'][-1]['note']]['kind'], 'Estimate')
+        candy = recipes['hard-jack-candy-half-recipe']
+        sugar = candy['ingredients'][0]
+        self.assertEqual(sugar['segments'], ['0766-02'])
+        self.assertEqual(candy['notes'][sugar['note']]['kind'], 'Estimate')
+        region = next(line['box'] for line in candy['original'] if line['id'] == '0766-02')
+        self.assertNotEqual(region, [0, 0, 1, 1])
+        cheesecake = recipes['cheesecake']
+        self.assertEqual(cheesecake['variations'][0]['segments'], ['0615-02'])
+        self.assertIn('325°F', ' '.join(step['text'] for step in cheesecake['steps']))
+        salsa = recipes['spicy-salsa']
+        self.assertEqual(salsa['status'], 'historical')
+        self.assertEqual(salsa['adaptation'], 'Cook and serve version')
+        self.assertGreater(len(salsa['steps']), 1)
+        self.assertIn('review-choice-salsa', salsa['notes']['review-adaptation']['sources'])
+        self.assertIn('refrigerate', salsa['steps'][-1]['text'])
+        self.assertIn('hot water bath', ' '.join(line['text'] for line in salsa['original']))
+        easter = recipes['easter-bread']
+        self.assertEqual(easter['cooking_review'], 'ready')
+        self.assertIn('2 doz eggs', ' '.join(line['text'] for line in easter['original']))
+        self.assertTrue(all(recipe['steps'] for recipe in recipes.values() if recipe.get('adaptation')))
+
     def test_production_quality_and_layout_css(self):
         css=Path('review/kitchen.css').read_text()
         for rule in ('.opening{display:grid','.grid{display:grid','.source{display:grid'):
@@ -60,7 +89,11 @@ class KitchenTest(unittest.TestCase):
         self.assertEqual([r['segments'] for r in cookies['ingredients']],
                          [['0440-02'],['0440-03'],['0440-03']])
         wheat=by_id['wheat-bread-half-recipe']
-        self.assertIn('incomplete',wheat['notes'])
+        if wheat.get('adaptation'):
+            self.assertIn('review-adaptation',wheat['notes'])
+            self.assertIn('350°F',wheat['steps'][-1]['text'])
+        else:
+            self.assertIn('incomplete',wheat['notes'])
         self.assertIn(('¾','cup'),[(r['quantity'],r['unit']) for r in wheat['ingredients']])
         self.assertIn('cinnamon',[r['item'] for r in by_id['blackberry-cake']['ingredients']])
         self.assertGreaterEqual(len(full['recipes']),190)

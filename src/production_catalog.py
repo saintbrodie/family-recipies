@@ -219,10 +219,14 @@ def collect(book,pages,companions):
     config=read('data/production/recipe-groups.json')
     edits_file=Path('config/production-card-edits.json')
     card_edits=read(edits_file) if edits_file.is_file() else {}
+    private_edits=Path('data/production/card-edits.json')
+    if private_edits.is_file():
+        card_edits.update(read(private_edits))
     production={i:latest(i) for i in review_ids() if i not in ids and i not in pages}
     if not production:return
     printed={'0386','0387','0388','0389','0390','0391','0392','0393','0394','0420','0433','0486','0488',
              '0497','0498','0499','0500','0504','0515','0524','0525','0526','0704'}
+    printed.update(config.get('printed',[]))
     for i in production.keys() & printed:
         production[i]['kind']='print'
     # IMG_0526's OCR read the neighboring advertisement. Preserve that output
@@ -281,7 +285,11 @@ def collect(book,pages,companions):
     def version(doc,keys,title):
         lines=[s for key in keys for s in source_line(key)]
         ingredients,steps=cooking_rows(lines,title,keys[0],card_edits)
-        doc.setdefault('versions',[]).append(dict(title=title,photo_ids=keys,ingredients=ingredients,steps=steps))
+        card=card_edits.get(keys[0],{})
+        version=dict(title=title,photo_ids=keys,ingredients=ingredients,steps=steps)
+        if card.get('note'):
+            version['note']=card['note']
+        doc.setdefault('versions',[]).append(version)
 
     for slug, roots in config['pilot_copies'].items():
         doc=next(d for d in book['recipes'] if d['id']==slug)
@@ -300,8 +308,10 @@ def collect(book,pages,companions):
                     for s in raw:
                         if s['id']=='0600-02':s['text']='1 lb. vanilla wafers'
                         if s['id']=='0600-03':s['text']='1 can (#2) crushed pineapple (do not drain)'
-            else:
+            elif not card_edits.get(i,{}).get('copy_only'):
                 version(doc,keys,title_for(i))
+            else:
+                doc.setdefault('duplicate_photos',[]).extend(keys)
             attach(doc,keys)
             notes_for(doc,keys)
 
@@ -395,7 +405,8 @@ def collect(book,pages,companions):
     pages.update(production)
 
 def make(book,i,title,lines,keys,notes_for,archival,card_edits,suffix=''):
-    kind=category(title)
+    card=card_edits.get(i,{})
+    kind=card.get('category') or category(title)
     status='archive record' if archival else 'production draft'
     historical=(kind=='Preserves' or bool(re.search(r'salt rising|salt risin\b|pepperoni and hot|peppers.*(?:weiners|wieners)|hot stuff peppers',title,re.I)))
     cooking_lines=[s for s in lines if '-v' in s['id']] if i=='0526' else lines
@@ -409,7 +420,11 @@ def make(book,i,title,lines,keys,notes_for,archival,card_edits,suffix=''):
     if i=='0704':
         doc['credit']='P. A. Preston · named on the card'
     notes_for(doc,keys)
-    incomplete=card_edits.get(i,{}).get('incomplete')
+    if card.get('yield'):
+        doc['yield']=card['yield']
+    if card.get('note'):
+        doc['notes']['card-note']=dict(kind='Card note',text=card['note'],sources=[])
+    incomplete=card.get('incomplete')
     if not archival and not historical and (incomplete or not ing or not steps):
         doc['notes']['incomplete']=dict(kind='Incomplete source',text=incomplete or 'Some ingredients or directions are missing from the available transcription. Read the original cards before cooking.',sources=[])
     book['ephemera' if archival else 'recipes'].append(doc)

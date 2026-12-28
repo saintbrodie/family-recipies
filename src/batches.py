@@ -1,4 +1,4 @@
-"""Check incoming JPEGs without replacing the original inventory or the pilot."""
+"""Check incoming JPEG and MPO originals without replacing the inventory or pilot."""
 import argparse, re
 from PIL import Image
 from references import Path, read, save, sha, latest, validate, digest
@@ -21,10 +21,16 @@ def scan(register=False):
         fingerprint=sha(p)
         if fingerprint in hashes:raise ValueError(f'{p} duplicates {hashes[fingerprint]}')
         with Image.open(p) as im:
-            if im.format!='JPEG':raise ValueError('Expected JPEG: '+str(p))
+            if im.format not in ('JPEG','MPO'):raise ValueError('Expected JPEG or MPO: '+str(p))
             im.load()
-            additions.append(dict(file=str(p),sha256=fingerprint,size=im.size,
-                                  orientation=im.getexif().get(274),bytes=p.stat().st_size))
+            row=dict(file=str(p),sha256=fingerprint,size=im.size,
+                     orientation=im.getexif().get(274),bytes=p.stat().st_size)
+            if im.format=='MPO':
+                row.update(format='MPO',frames=im.n_frames,ocr_frame=0)
+                for frame in range(1, im.n_frames):
+                    im.seek(frame)
+                    im.load()
+            additions.append(row)
         hashes[fingerprint]=str(p)
     if register and additions:save(catalog,inventory+additions)
     return additions

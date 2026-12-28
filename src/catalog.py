@@ -8,6 +8,7 @@ from PIL import Image
 from common import read
 
 ROLES={'credited':'Recipe by','named':'Named on source','printed':'Printed by','writer':'Written by'}
+SITE_NAME='The Cards We Keep'
 def attribute(book,pages):
     directory=read('data/people.json')
     people=directory['people']
@@ -56,10 +57,10 @@ def nav(active,prefix=''):
     links=[('Fairmont','Recipes'),('Authors','Authors &amp; sources'),('Story','Family story')]
     items=''.join(f'<a href="{prefix}{key}.html"'+(' aria-current="page"' if key==active else '')+f'>{label}</a>' for key,label in links)
     toggle='<button class="text-toggle" id="text-size" type="button" aria-pressed="false" title="Switch to larger print"><span aria-hidden="true">Aa</span> Larger text</button>'
-    return f'''<header><div class="mast"><a class="brand" href="{prefix}Fairmont.html"><svg aria-hidden="true" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 8h28M13 4h20M6 12h34a3 3 0 0 1 3 3v23a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z M9 22h13M9 28h20M9 34h11"/><path fill="currentColor" d="M33 25l-4-4c-3-4 2-6 4-3 2-3 7-1 4 3Z"/></svg>The Fairmont kitchen</a><nav aria-label="Main">{items}</nav>{toggle}</div></header>'''
+    return f'''<header><div class="mast"><a class="brand" href="{prefix}Fairmont.html"><svg aria-hidden="true" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 8h28M13 4h20M6 12h34a3 3 0 0 1 3 3v23a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z M9 22h13M9 28h20M9 34h11"/><path fill="currentColor" d="M33 25l-4-4c-3-4 2-6 4-3 2-3 7-1 4 3Z"/></svg>{h(SITE_NAME)}</a><nav aria-label="Main">{items}</nav>{toggle}</div></header>'''
 
 def page(title,active,body,prefix='',script='',description='Family recipes from Fairmont, West Virginia.'):
-    return template('kitchen.html',title=h(title),description=h(description),prefix=prefix,nav=nav(active,prefix),body=body,script=script)
+    return template('kitchen.html',title=h(title),site_name=h(SITE_NAME),description=h(description),prefix=prefix,nav=nav(active,prefix),body=body,script=script)
 
 def search_row(doc,book):
     associations=list(dict.fromkeys(link['person'] for link in doc['people']))
@@ -76,7 +77,8 @@ def search_row(doc,book):
     for i in doc.get('related',[]):words.extend(s['text'] for s in book['companions'][i]['segments'])
     words += ['IMG_'+i for i in doc['photo_ids']+doc.get('related',[])]
     cooking_blob=' '.join([*[r['item'] for r in doc['ingredients']],*[r['text'] for r in doc['steps']]])
-    needs_help=('incomplete' in doc['notes']) or any(mark in cooking_blob for mark in ('[unclear]','[illegible]','[ingredient unclear]'))
+    needs_help=(doc.get('cooking_review')=='needs clarification' or 'incomplete' in doc['notes']
+                or any(mark in cooking_blob for mark in ('[unclear]','[illegible]','[ingredient unclear]')))
     return dict(id=doc['id'],title=doc['title'],category=doc['category'],caption=caption,
                 format=doc['format'],people=associations,needs_help=needs_help,text=' '.join(words))
 
