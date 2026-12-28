@@ -10,7 +10,11 @@ trap 'exit 1' HUP INT TERM
 
 npx --yes wrangler d1 execute fairmont-family-feedback --remote --json \
     --command "SELECT id, recipe, contributor, context, revision, created_at, updated_at FROM family_notes ORDER BY updated_at DESC" \
-    > "$temporary"
+    > "$temporary" || {
+        wrangler_status=$?
+        printf '%s\n' 'Could not export family notes. Check your Wrangler sign-in and try again.' >&2
+        exit "$wrangler_status"
+    }
 
 node -e '
   let result;
