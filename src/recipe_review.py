@@ -14,10 +14,15 @@ def apply_copyedit(book, companions, bibliography):
     for slug, edit in edition['recipes'].items():
         doc = recipes[slug]
         if 'title' in edit:
-            doc['source_title'] = doc['title']
+            doc['source_title'] = edit.get('source_title', doc['title'])
             doc['title'] = edit['title']
         if 'yield' in edit:
             doc['yield'] = edit['yield']
+        archived_sources = set()
+        for name in edit.get('archive_notes', []):
+            note = doc['notes'].pop(name)
+            doc.setdefault('reading_notes', {})[name] = note
+            archived_sources.update(note['sources'])
         for name, note in edit.get('notes', {}).items():
             doc['notes'][name] = note
             for key in note['sources']:
@@ -25,6 +30,8 @@ def apply_copyedit(book, companions, bibliography):
                     raise ValueError(f'Missing copyedit citation for {slug}: {key}')
                 if key not in doc['sources']:
                     doc['sources'].append(key)
+        active_sources = {key for note in doc['notes'].values() for key in note['sources']}
+        doc['sources'] = [key for key in doc['sources'] if key not in archived_sources - active_sources]
         available = {line['id'] for line in doc['original']}
         for photo in doc.get('related', []):
             available.update(line['id'] for line in companions[photo]['segments'])
@@ -42,6 +49,11 @@ def apply_copyedit(book, companions, bibliography):
                 view[field] = patch[field]
             if view is not doc and 'title' in patch:
                 view['title'] = patch['title']
+        for view in [doc, *doc.get('versions', [])]:
+            for field in ('ingredients', 'steps', 'variations'):
+                for row in view.get(field, []):
+                    if 'note' in row and row['note'] not in doc['notes']:
+                        raise ValueError(f'Missing {field} note in {slug}: {row["note"]}')
 
 
 def apply_cooking_review(book, companions, bibliography):

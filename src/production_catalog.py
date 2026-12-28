@@ -275,12 +275,12 @@ def collect(book,pages,companions):
     def notes_for(doc,keys):
         for i in keys:
             if d:=edits.get(i):
-                doc['notes'][f'photo-{i}']=dict(kind=f'Source notes · IMG_{i}',text=d['note'],sources=[])
+                reading_notes=doc.setdefault('reading_notes',{})
+                reading_notes[f'photo-{i}']=dict(kind=f'Source notes · IMG_{i}',text=d['note'],sources=[])
                 for index,research in enumerate(d.get('research',[]),1):
                     key=f'research-{i}-{index}'
                     extra_sources[key]=[f'Comparison for IMG_{i}',research['url']]
-                    doc['notes'][key]=dict(kind='Cooking estimate',text=research['proposal'],sources=[key])
-                    doc['sources'].append(key)
+                    reading_notes[key]=dict(kind='Cooking estimate',text=research['proposal'],sources=[key])
 
     def version(doc,keys,title):
         lines=[s for key in keys for s in source_line(key)]
@@ -422,7 +422,7 @@ def make(book,i,title,lines,keys,notes_for,archival,card_edits,suffix=''):
              ingredients=ing,steps=steps,variations=[],notes={},sources=[],status=status,story='',
              production=True)
     if i=='0704':
-        doc['credit']='P. A. Preston · named on the card'
+        doc['credit']='PA Preston · named on the card'
     notes_for(doc,keys)
     if card.get('yield'):
         doc['yield']=card['yield']
