@@ -101,16 +101,14 @@ main{padding-bottom:4rem}
 .lead{margin:2rem 0 1.25rem}
 h1{font-size:clamp(2.1rem,4.6vw,3.7rem);margin:0 0 .55rem}
 .lead p{max-width:48rem}
-.home-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:stretch;margin:clamp(1.2rem,3.3vw,2.6rem) 0 clamp(1.5rem,4vw,3.25rem);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+.home-intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch;margin:clamp(1.2rem,3.3vw,2.6rem) 0 clamp(1.5rem,4vw,3.25rem);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
 .home-copy{align-self:center;padding:clamp(1.25rem,4.5vw,4rem)}
 .home-copy h1{font-size:clamp(2.55rem,6.2vw,5.1rem);line-height:.99;margin:.5rem 0 1.25rem;letter-spacing:-.046em}
 .home-copy p+p:not(.home-place){margin-top:.9rem}
 .home-copy .home-place{font:650 .78rem/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
 .home-copy .action{margin-top:1.4rem}
-.home-photo{display:grid;justify-items:center;align-content:center;gap:.7rem;padding:clamp(1.1rem,3vw,2.35rem);background:#e9e1cc;border-inline-start:1px solid var(--line);text-align:center}
-.home-photo a{display:block;width:min(100%,18rem);box-shadow:0 7px 20px #39291027;transform:rotate(-2deg)}
-.home-photo img{display:block;width:100%;height:auto;aspect-ratio:1263 / 1550}
-.home-photo .by{font-size:.8rem}
+.home-photo{display:grid;place-items:center;padding:clamp(.5rem,1.3vw,1.15rem);background:radial-gradient(ellipse at 45% 40%,#f8f1df,#e9dfc7);border-inline-start:1px solid var(--line)}
+.home-photo img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 12px #3a29132b)}
 #filters{display:grid;grid-template-columns:minmax(18rem,1fr) auto;gap:.65rem}
 .filter-more{display:grid;grid-template-columns:auto auto;gap:.65rem}
 select,input,.tools,.caption,.people,.crumb,.browse,#pager{color:var(--ink);font:normal .94rem/1.45 system-ui,sans-serif}
@@ -203,7 +201,6 @@ select,button{cursor:pointer}
 .lead p{font-size:.9rem}
 .home-intro{grid-template-columns:1fr}
 .home-photo{border-inline-start:0;border-top:1px solid var(--line)}
-.home-photo a{width:min(100%,12rem)}
 .grid,.opening,.source{grid-template-columns:1fr;gap:1.1rem}
 .recipe-header{grid-template-columns:1fr}
 .recipe-page .recipe-heading{padding:1.1rem var(--recipe-padding) .65rem}

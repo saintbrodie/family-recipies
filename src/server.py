@@ -53,7 +53,7 @@ class Review(BaseHTTPRequestHandler):
             return
         elif re.fullmatch(
             r'/family/(?:(?:index|Fairmont|Authors|Story)\.html|recipes/[a-z0-9-]+(?:\.html)?|'
-            r'assets/(?:[a-z0-9-]+\.jpg|kitchen(?:-[a-f0-9]{12})?\.css|'
+            r'assets/(?:[a-z0-9-]+\.jpg|recipe-box-hero\.webp|kitchen(?:-[a-f0-9]{12})?\.css|'
             r'(?:catalog|recipe|feedback|featured|cards)(?:-[a-f0-9]{12})?\.js))',path
         ):
             root=Path('exports/private').resolve()

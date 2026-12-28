@@ -324,6 +324,7 @@ def publish_local(book,folder):
     edges={}
     thumbs={}
     kept_assets={'kitchen.css','catalog.js','recipe.js','feedback.js'}
+    catalog.write(assets/'recipe-box-hero.webp',Path('review/recipe-box-hero.webp').read_bytes())
     for doc in book['recipes']:thumbs.setdefault(doc['photo_ids'][0],[]).append(doc)
     for key in book['photos']:
         withheld=key in book.get('withheld_photos',set())

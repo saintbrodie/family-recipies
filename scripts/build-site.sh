@@ -16,7 +16,7 @@ for page in "$source"/recipes/*.html; do
 done
 cp "$source"/assets/*.jpg "$source/assets/kitchen.css" "$source"/assets/kitchen-*.css "$source"/assets/recipe-*.js \
     "$source"/assets/catalog-*.js "$source"/assets/feedback-*.js "$source"/assets/featured-*.js \
-    "$source"/assets/cards-*.js "$source/assets/recipe-ids.json" \
+    "$source"/assets/cards-*.js "$source/assets/recipe-ids.json" "$source/assets/recipe-box-hero.webp" \
     "$source/assets/catalog.js" "$source/assets/recipe.js" "$source/assets/feedback.js" "$output/assets/"
 
 cat > "$output/_headers" <<'EOF'
