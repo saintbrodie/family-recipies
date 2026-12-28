@@ -3,6 +3,7 @@ from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from kitchen import compile_book, reviewed_pages
+from production_catalog import inline_method
 from references import read, latest, reading_copy, clean_text, ids
 from score_pilot import present
 
@@ -46,6 +47,9 @@ class KitchenTest(unittest.TestCase):
         with patch('kitchen.latest',return_value=changed),self.assertRaises(ValueError):
             reviewed_pages(self.book)
 
+    def test_cream_cheese_abbreviation_is_not_a_direction(self):
+        self.assertIsNone(inline_method('8 oz Phil. Cream Cheese'))
+
     def test_cooking_review_links_estimates_variants_and_historical_sources(self):
         if not Path('data/production/cooking-review.json').is_file():
             self.skipTest('Private cooking review is unavailable')
@@ -74,6 +78,15 @@ class KitchenTest(unittest.TestCase):
         self.assertEqual(easter['cooking_review'], 'ready')
         self.assertIn('2 doz eggs', ' '.join(line['text'] for line in easter['original']))
         self.assertTrue(all(recipe['steps'] for recipe in recipes.values() if recipe.get('adaptation')))
+        amish = recipes['amish-cake']
+        self.assertEqual(amish['cooking_review'], 'ready')
+        self.assertEqual(amish['ingredients'][0]['unit'], '(20-oz) can')
+        cream_cheese = next(row for row in amish['ingredients'] if 'cream cheese' in row['item'])
+        self.assertEqual((cream_cheese['quantity'], cream_cheese['unit'], cream_cheese['segments']),
+                         ('8', 'oz', ['0577-02']))
+        self.assertIn('350°F', amish['steps'][0]['text'])
+        self.assertIn('40 minutes', amish['steps'][2]['text'])
+        self.assertTrue(all(amish['notes'][step['note']]['kind'] == 'Estimate' for step in amish['steps']))
 
     def test_production_quality_and_layout_css(self):
         css=Path('review/kitchen.css').read_text()

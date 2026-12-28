@@ -96,6 +96,20 @@ const assert=require('node:assert/strict');
    await width();
   }
   if(total>19){
+   await open('recipes/amish-cake.html');
+   const preview=page.locator('.recipe-header .card-preview img');
+   assert(await preview.evaluate(async img=>{await img.decode();return img.clientHeight>=140}));
+   assert.equal(await page.locator('.recipe-header aside').count(),0);
+   assert.match((await page.locator('.grid ul').allTextContents()).join(' '),/1 \(20-oz\) can crushed pineapple.*8 oz brick-style cream cheese/);
+   assert.equal(await page.locator('.grid ol li').count(),5);
+   assert(await page.locator('.grid ol .tag').first().isVisible());
+   await page.getByRole('button',{name:'Card back ↗'}).click();
+   assert.equal(await page.locator('#dialog-count').textContent(),'Card 2 of 2');
+   await page.locator('dialog img').evaluate(img=>img.decode());
+   await page.keyboard.press('Escape');
+   await open('recipes/baked-cod-or-haddock.html');
+   assert.equal(await page.locator('a[href*="foodsafety.gov"], .recipe-header aside').count(),0);
+   assert.match(await page.locator('.grid ol').textContent(),/145°F/);
    await page.evaluate(()=>localStorage.setItem('fairmont-feedback-v1',JSON.stringify({
     favorites:['img-0440'],notes:{},received:[]
    })));

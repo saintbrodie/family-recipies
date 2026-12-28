@@ -62,7 +62,7 @@ def ingredient(text,ids,section,finalize=True):
 
 # Measurements, times and names often end in periods on the source cards.
 ABBREVIATION = re.compile(
-    r"(?:\b(?:oz|lbs?|tbsp|tsp|teas|teasp|pkg|pkgs|approx|med|lg|sm|pt|qt|st|mr|mrs|ms|dr|c|t|f)|(?:\b[A-Z]\.)+[A-Z])\.$",
+    r"(?:\b(?:oz|lbs?|tbsp|tsp|teas|teasp|pkg|pkgs|approx|med|lg|sm|pt|qt|st|mr|mrs|ms|dr|phil|c|t|f)|(?:\b[A-Z]\.)+[A-Z])\.$",
     re.I,
 )
 TIME_ABBREVIATION = re.compile(r"\b(?:min|mins|hr|hrs|sec|secs)\.$",re.I)
